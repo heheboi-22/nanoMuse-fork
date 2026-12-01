@@ -1,3 +1,4 @@
+import { getToken } from "../api";
 import type { ThreadMeta } from "../types";
 
 export const DEFAULT_VISIBLE_PER_GROUP = 5;
@@ -182,4 +183,25 @@ export function groupSideThreads(threads: ThreadMeta[]): ChannelGroup[] {
       if (pa !== pb) return pa - pb;
       return a.label.localeCompare(b.label);
     });
+}
+
+async function postPinRequest(url: string): Promise<{ ok: boolean; threads: ThreadMeta[] }> {
+  const token = getToken();
+  const headers: Record<string, string> = {};
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const res = await fetch(url, { method: "POST", headers });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const detail = typeof data?.detail === "string" ? data.detail : "Could not update Main Chat pin.";
+    throw new Error(detail);
+  }
+  return data as { ok: boolean; threads: ThreadMeta[] };
+}
+
+export function pinThreadAsMain(id: string): Promise<{ ok: boolean; threads: ThreadMeta[] }> {
+  return postPinRequest(`/api/threads/${encodeURIComponent(id)}/pin`);
+}
+
+export function unpinMainThread(): Promise<{ ok: boolean; threads: ThreadMeta[] }> {
+  return postPinRequest("/api/threads/main/unpin");
 }

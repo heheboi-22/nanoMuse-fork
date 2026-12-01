@@ -385,5 +385,28 @@ def test_session_channel_detection_and_thread_meta(tmp_path: Path):
     assert created["channel"] == "side_chats"
     assert created["source"] == "web"
 
+    # Pin a side chat (s_sys) as Main Chat -> persists across restarts and swaps main
+    pinned_threads = svc.pin_main_thread("h_s_sys")
+    pinned_metas = {t.id: t.meta() for t in pinned_threads}
+    assert pinned_metas["main"]["title"] == "System"
+    assert pinned_metas["main"].get("pinned") is True
+    assert "h_s_main" in pinned_metas
+    assert "h_s_sys" not in pinned_metas
+
+    svc2 = HermesMuseService(
+        settings,
+        client=FakeHermesClient(),
+        client_config=HermesClientConfig(hermes_home=tmp_path, transport="stdio"),
+    )
+    reloaded_metas = {t.id: t.meta() for t in svc2.visible_threads()}
+    assert reloaded_metas["main"]["title"] == "System"
+    assert reloaded_metas["main"].get("pinned") is True
+
+    # Unpin -> reverts back to latest session (s_main)
+    unpinned_metas = {t.id: t.meta() for t in svc2.unpin_main_thread()}
+    assert unpinned_metas["main"]["title"] == "Main Chat"
+    assert unpinned_metas["main"].get("pinned") is None
+    assert "h_s_sys" in unpinned_metas
+
 
 

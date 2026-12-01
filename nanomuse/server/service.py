@@ -349,6 +349,7 @@ class Thread:
     # optional channel/source metadata (populated by external adapters such as Hermes)
     source: str = ""
     channel: str = ""
+    pinned: bool = False
 
     def meta(self) -> dict[str, Any]:
         meta: dict[str, Any] = {
@@ -374,6 +375,8 @@ class Thread:
             meta["source"] = self.source
         if self.channel:
             meta["channel"] = self.channel
+        if self.pinned:
+            meta["pinned"] = True
         return meta
 
 

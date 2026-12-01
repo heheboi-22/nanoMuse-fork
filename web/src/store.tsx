@@ -480,6 +480,11 @@ function applyWs(state: AppState, msg: WsMessage): AppState {
     }
     case "thread":
       return { ...state, threads: upsertThread(state.threads, msg.thread) };
+    case "threads": {
+      const events = { ...state.events };
+      delete events.main;
+      return { ...state, threads: msg.threads, events };
+    }
     case "thread_deleted": {
       const events = { ...state.events };
       delete events[msg.thread];

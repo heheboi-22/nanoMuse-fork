@@ -291,6 +291,8 @@ export interface ThreadMeta {
   channel?: string;
   /** raw session source from Hermes metadata (e.g. "web", "telegram", "cron") */
   source?: string;
+  /** true when this thread is explicitly pinned as Main Chat */
+  pinned?: boolean;
   /** a chat addressed to another device of the account: what is typed here runs there */
   device?: string;
   device_name?: string;
@@ -1520,6 +1522,7 @@ export type WsMessage =
   | { kind: "stream_end"; thread: string; id: string; discard?: boolean }
   | { kind: "status"; status: Status }
   | { kind: "thread"; thread: ThreadMeta }
+  | { kind: "threads"; threads: ThreadMeta[] }
   | { kind: "thread_deleted"; thread: string }
   | { kind: "thread_cleared"; thread: string }
   /** a synced message deleted on another device (contract C7 tombstone) */

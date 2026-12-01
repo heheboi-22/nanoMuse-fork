@@ -162,6 +162,49 @@ class HermesStateStore:
         con.row_factory = sqlite3.Row
         return con
 
+    def _row_to_session(self, r: sqlite3.Row) -> dict[str, Any]:
+        sid = str(r["id"])
+        raw_source = str(r["source"] or "").strip()
+        title = str(r["title"] or r["display_name"] or "").strip()
+        channel = detect_session_channel(raw_source, title=title, session_id=sid)
+        source = raw_source or ("hermes" if channel == "side_chats" else channel)
+        if not title:
+            title = f"{source} · {sid[:12]}"
+        created = _ts_iso(r["started_at"])
+        updated = _ts_iso(r["last_activity_at"] or r["ended_at"] or r["started_at"])
+        return {
+            "id": sid,
+            "source": source,
+            "channel": channel,
+            "title": title,
+            "created_at": created,
+            "updated_at": updated,
+            "message_count": int(r["message_count"] or 0),
+            "model": str(r["model"] or ""),
+        }
+
+    def get_session(self, session_id: str) -> dict[str, Any] | None:
+        con = self._connect()
+        if con is None:
+            return None
+        try:
+            row = con.execute(
+                """
+                SELECT id, source, title, display_name, started_at, ended_at,
+                       last_activity_at, message_count, model, archived
+                FROM sessions
+                WHERE id = ? AND COALESCE(archived, 0) = 0
+                LIMIT 1
+                """,
+                (session_id,),
+            ).fetchone()
+            return self._row_to_session(row) if row is not None else None
+        except Exception as exc:
+            logger.debug("Reading Hermes state.db session {} failed: {}", session_id, exc)
+            return None
+        finally:
+            con.close()
+
     def list_sessions(self, limit: int = 50) -> list[dict[str, Any]]:
         con = self._connect()
         if con is None:
@@ -180,28 +223,7 @@ class HermesStateStore:
                 """,
                 (limit,),
             ).fetchall()
-            out: list[dict[str, Any]] = []
-            for r in rows:
-                sid = str(r["id"])
-                raw_source = str(r["source"] or "").strip()
-                title = str(r["title"] or r["display_name"] or "").strip()
-                channel = detect_session_channel(raw_source, title=title, session_id=sid)
-                source = raw_source or ("hermes" if channel == "side_chats" else channel)
-                if not title:
-                    title = f"{source} · {sid[:12]}"
-                created = _ts_iso(r["started_at"])
-                updated = _ts_iso(r["last_activity_at"] or r["ended_at"] or r["started_at"])
-                out.append({
-                    "id": sid,
-                    "source": source,
-                    "channel": channel,
-                    "title": title,
-                    "created_at": created,
-                    "updated_at": updated,
-                    "message_count": int(r["message_count"] or 0),
-                    "model": str(r["model"] or ""),
-                })
-            return out
+            return [self._row_to_session(r) for r in rows]
         except Exception as exc:
             logger.debug("Reading Hermes state.db sessions failed: {}", exc)
             return []

@@ -657,6 +657,26 @@ def create_app(settings: Settings, service: MuseService | None = None) -> FastAP
             raise HTTPException(409, "thread is busy")
         return {"ok": True}
 
+    @app.post("/api/threads/{thread_id}/pin", dependencies=dep)
+    async def pin_thread(thread_id: str) -> dict[str, Any]:
+        _thread_or_404(thread_id)
+        pin_fn = getattr(svc, "pin_main_thread", None)
+        if pin_fn is None:
+            raise HTTPException(400, "pinning main chat is not supported in this engine")
+        try:
+            threads = pin_fn(thread_id)
+        except ValueError as exc:
+            raise HTTPException(400, str(exc)) from None
+        return {"ok": True, "threads": [t.meta() for t in threads]}
+
+    @app.post("/api/threads/main/unpin", dependencies=dep)
+    async def unpin_main_thread() -> dict[str, Any]:
+        unpin_fn = getattr(svc, "unpin_main_thread", None)
+        if unpin_fn is None:
+            raise HTTPException(400, "unpinning main chat is not supported in this engine")
+        threads = unpin_fn()
+        return {"ok": True, "threads": [t.meta() for t in threads]}
+
     @app.get("/api/threads/{thread_id}/events", dependencies=dep)
     async def thread_events(
         thread_id: str, limit: int = Query(200, ge=1, le=1000), before: str | None = None

@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import json
 import os
+from pathlib import Path
 from typing import Any
 
 from nanomuse.config import Settings
@@ -87,21 +89,81 @@ class HermesMuseService(MuseService):
         self._hermes_status: dict[str, Any] = {"state": "idle", "detail": ""}
         self._bg_tasks: set[asyncio.Task[Any]] = set()
         self._hydrated_threads: set[str] = set()
+        self._pinned_main_file: Path = self.settings.data_dir / "hermes_pinned_main.json"
+        self._pinned_main_sid: str = self._load_pinned_main_sid()
         self._sync_hermes_threads(initial=True)
+
+    def _load_pinned_main_sid(self) -> str:
+        try:
+            if self._pinned_main_file.is_file():
+                data = json.loads(self._pinned_main_file.read_text(encoding="utf-8"))
+                if isinstance(data, dict):
+                    return str(data.get("session_id") or "").strip()
+        except Exception as exc:
+            logger.debug("Reading pinned main session failed: {}", exc)
+        return ""
+
+    def _save_pinned_main_sid(self, sid: str) -> None:
+        self._pinned_main_sid = sid.strip()
+        try:
+            self._pinned_main_file.parent.mkdir(parents=True, exist_ok=True)
+            if self._pinned_main_sid:
+                self._pinned_main_file.write_text(
+                    json.dumps({"session_id": self._pinned_main_sid}),
+                    encoding="utf-8",
+                )
+            elif self._pinned_main_file.exists():
+                self._pinned_main_file.unlink()
+        except OSError as exc:
+            logger.debug("Saving pinned main session failed: {}", exc)
 
     def _sync_hermes_threads(self, *, initial: bool = False) -> None:
         """Populate ``self.threads`` from Hermes ``~/.hermes/state.db`` sessions."""
         remote = self.hermes_state.list_sessions(limit=40)
         if not remote:
             return
+
+        # Resolve which session occupies MAIN_THREAD: pinned session if present, else latest
+        main_sid = ""
+        is_pinned_main = False
+        if self._pinned_main_sid:
+            if any(s["id"] == self._pinned_main_sid for s in remote):
+                main_sid = self._pinned_main_sid
+                is_pinned_main = True
+            else:
+                pinned_sess = self.hermes_state.get_session(self._pinned_main_sid)
+                if pinned_sess is not None:
+                    remote = [pinned_sess, *remote]
+                    main_sid = self._pinned_main_sid
+                    is_pinned_main = True
+        if not main_sid:
+            main_sid = remote[0]["id"]
+
         if initial:
             # Drop stale native nanoMuse threads so only real Hermes sessions show up
             main_thread = self.threads.get(MAIN_THREAD)
             self.threads = {MAIN_THREAD: main_thread} if main_thread is not None else {}
 
-        for idx, sess in enumerate(remote):
+        # If the session bound to MAIN_THREAD changed, drop stale cached timeline/binding so it rehydrates cleanly
+        prev_main_sid = self.hermes_sessions.thread_to_stored_sid.get(MAIN_THREAD)
+        if prev_main_sid and prev_main_sid != main_sid:
+            self._hydrated_threads.discard(MAIN_THREAD)
+            old_live = self.hermes_sessions.thread_to_sid.pop(MAIN_THREAD, None)
+            if old_live:
+                self.hermes_sessions.sid_to_thread.pop(old_live, None)
+        # Drop the old side-chat entry for the newly promoted main session
+        promoted_tid = f"h_{main_sid}"
+        if promoted_tid in self.threads:
+            self.threads.pop(promoted_tid, None)
+            self._hydrated_threads.discard(promoted_tid)
+            self.hermes_sessions.thread_to_stored_sid.pop(promoted_tid, None)
+            old_side_live = self.hermes_sessions.thread_to_sid.pop(promoted_tid, None)
+            if old_side_live:
+                self.hermes_sessions.sid_to_thread.pop(old_side_live, None)
+
+        for sess in remote:
             stored_sid = sess["id"]
-            tid = MAIN_THREAD if idx == 0 else f"h_{stored_sid}"
+            tid = MAIN_THREAD if stored_sid == main_sid else f"h_{stored_sid}"
             source = str(sess.get("source") or "").strip()
             raw_title = str(sess.get("title") or "").strip()
             channel = str(sess.get("channel") or "").strip() or detect_session_channel(
@@ -132,13 +194,37 @@ class HermesMuseService(MuseService):
 
             thread.source = effective_source
             thread.channel = channel
+            thread.pinned = tid == MAIN_THREAD and is_pinned_main
 
             if tid not in self._hydrated_threads:
                 events = self.hermes_state.load_events(stored_sid, tid, limit=300)
-                if events:
-                    thread.timeline.events = events
-                    thread.timeline._index = {e["id"]: e for e in events}
+                thread.timeline.events = events
+                thread.timeline._index = {e["id"]: e for e in events}
                 self._hydrated_threads.add(tid)
+
+    def pin_main_thread(self, thread_id: str) -> list[Thread]:
+        """Pin an existing Hermes side chat as ``MAIN_THREAD``."""
+        if thread_id == MAIN_THREAD:
+            stored_sid = self.hermes_sessions.thread_to_stored_sid.get(MAIN_THREAD)
+            if not stored_sid:
+                raise ValueError("main chat has no backing Hermes session yet")
+        else:
+            stored_sid = self.hermes_sessions.thread_to_stored_sid.get(thread_id)
+            if not stored_sid and thread_id.startswith("h_"):
+                stored_sid = thread_id[2:]
+            if not stored_sid:
+                raise ValueError("send a message first before pinning this chat as Main Chat")
+        self._save_pinned_main_sid(stored_sid)
+        threads = self.visible_threads()
+        self.bus.publish({"kind": "threads", "threads": [t.meta() for t in threads]})
+        return threads
+
+    def unpin_main_thread(self) -> list[Thread]:
+        """Clear the pinned Main Chat so the latest session becomes ``MAIN_THREAD``."""
+        self._save_pinned_main_sid("")
+        threads = self.visible_threads()
+        self.bus.publish({"kind": "threads", "threads": [t.meta() for t in threads]})
+        return threads
 
     def create_thread(self, title: str = "New chat") -> Thread:
         thread = super().create_thread(title)

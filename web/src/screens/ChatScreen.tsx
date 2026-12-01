@@ -1,4 +1,4 @@
-import { ArrowUp, ChevronDown, Clock, FileText, Hash, Loader2, Mail, Menu, MessageSquare, MessageSquarePlus, Monitor, MonitorSmartphone, Moon, Phone, Plus, Radio, Send, Smartphone, Square, Table2, Terminal, Trash2, Wand2, X } from "lucide-react";
+import { ArrowUp, ChevronDown, Clock, FileText, Hash, Loader2, Mail, Menu, MessageSquare, MessageSquarePlus, Monitor, MonitorSmartphone, Moon, Phone, Pin, PinOff, Plus, Radio, Send, Smartphone, Square, Table2, Terminal, Trash2, Wand2, X } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { api, fileUrl } from "../api";
 import { AllowanceHeadsUp } from "../components/AllowanceWays";
@@ -22,7 +22,7 @@ import { MuseSheet } from "./MuseSheet";
 import { countDay, countTask, StarNudgeOnce } from "../components/StarNudge";
 import { noteStopped, StopAskCard, Thumbs, useStopAsk } from "../components/Feedback";
 import { useShowSteps } from "../steps";
-import { DEFAULT_VISIBLE_PER_GROUP, cleanThreadTitle, groupSideThreads } from "../components/sidebar-groups";
+import { DEFAULT_VISIBLE_PER_GROUP, cleanThreadTitle, groupSideThreads, pinThreadAsMain, unpinMainThread } from "../components/sidebar-groups";
 
 export function ChatScreen() {
   const { state, send, sendViaCloud, decide, loadEvents, openFile, toast, setDrawer, setTab } = useStore();
@@ -1200,6 +1200,26 @@ export function ThreadList({
     }
   };
 
+  const pinAsMain = async (id: string) => {
+    try {
+      const res = await pinThreadAsMain(id);
+      dispatch({ type: "ws", msg: { kind: "threads", threads: res.threads } });
+      onPick("main");
+    } catch (e) {
+      toast((e as Error).message);
+    }
+  };
+
+  const unpinMain = async () => {
+    try {
+      const res = await unpinMainThread();
+      dispatch({ type: "ws", msg: { kind: "threads", threads: res.threads } });
+      onPick("main");
+    } catch (e) {
+      toast((e as Error).message);
+    }
+  };
+
   const compactRow = (th: ThreadMeta, channelKey = "side_chats") => {
     const isActive = th.id === active;
     const displayTitle = th.id === "main" ? t(th.title) : cleanThreadTitle(th, channelKey) || t("New chat");
@@ -1213,7 +1233,9 @@ export function ThreadList({
       >
         <button type="button" onClick={() => onPick(th.id)} className="min-w-0 flex-1 text-left">
           <div className={cx("flex items-center gap-1.5 truncate text-[13px] leading-snug", isActive ? "font-medium" : "font-normal")}>
-            {th.device ? (
+            {th.id === "main" && th.pinned ? (
+              <Pin size={12} className="shrink-0 text-accent/80" />
+            ) : th.device ? (
               <span className="shrink-0 text-accent">{kindOf(th.device) === "computer" ? <Monitor size={13} /> : <Smartphone size={13} />}</span>
             ) : th.remote_from ? (
               <MonitorSmartphone size={13} className="shrink-0 text-muted" />
@@ -1225,6 +1247,28 @@ export function ThreadList({
             {t("{n} events", { n: th.events })}{th.queued ? ` · ${t("{n} queued", { n: th.queued })}` : ""} · {timeShort(th.updated_at)}
           </div>
         </button>
+        {state.engine === "hermes" && th.id === "main" && th.pinned && (
+          <button
+            type="button"
+            aria-label="Unpin Main Chat"
+            title="Unpin Main Chat"
+            onClick={() => void unpinMain()}
+            className="shrink-0 rounded-md p-1 text-muted opacity-0 transition hover:bg-surface-2 hover:text-fg focus:opacity-100 group-hover:opacity-100"
+          >
+            <PinOff size={13} />
+          </button>
+        )}
+        {state.engine === "hermes" && th.id !== "main" && (
+          <button
+            type="button"
+            aria-label="Pin as Main Chat"
+            title="Pin as Main Chat"
+            onClick={() => void pinAsMain(th.id)}
+            className="shrink-0 rounded-md p-1 text-muted opacity-0 transition hover:bg-surface-2 hover:text-accent focus:opacity-100 group-hover:opacity-100"
+          >
+            <Pin size={13} />
+          </button>
+        )}
         <button
           type="button"
           aria-label={t("Clear")}
