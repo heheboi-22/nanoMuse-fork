@@ -2239,6 +2239,80 @@ def create_app(settings: Settings, service: MuseService | None = None) -> FastAP
             target, media_type=media, headers=headers, filename=target.name if download else None
         )
 
+    # ------------------------------------------------------------------ read-only host filesystem (Hermes)
+    @app.get("/api/host-fs/list", dependencies=dep)
+    async def host_fs_list(
+        path: str = Query("/"),
+        show_hidden: bool = Query(False),
+        limit: int = Query(500, ge=1, le=2000),
+    ) -> dict[str, Any]:
+        hfs = getattr(svc, "hermes_host_fs", None)
+        if hfs is None:
+            raise HTTPException(404, "host filesystem browser is only available in Hermes mode")
+        try:
+            return await asyncio.to_thread(hfs.list_dir, path, show_hidden=show_hidden, limit=limit)
+        except FileNotFoundError as exc:
+            raise HTTPException(404, str(exc)) from None
+        except PermissionError as exc:
+            raise HTTPException(403, str(exc)) from None
+        except OSError as exc:
+            raise HTTPException(400, str(exc)) from None
+
+    @app.get("/api/host-fs/text", dependencies=dep)
+    async def host_fs_text(path: str = Query(...)) -> dict[str, Any]:
+        hfs = getattr(svc, "hermes_host_fs", None)
+        if hfs is None:
+            raise HTTPException(404, "host filesystem browser is only available in Hermes mode")
+        try:
+            return await asyncio.to_thread(hfs.read_text, path)
+        except FileNotFoundError as exc:
+            raise HTTPException(404, str(exc)) from None
+        except IsADirectoryError as exc:
+            raise HTTPException(400, str(exc)) from None
+        except PermissionError as exc:
+            raise HTTPException(403, str(exc)) from None
+        except OSError as exc:
+            raise HTTPException(400, str(exc)) from None
+
+    @app.get("/api/host-fs/raw/{path:path}", dependencies=dep_or_signed)
+    async def host_fs_raw(path: str, download: bool = False) -> Response:
+        hfs = getattr(svc, "hermes_host_fs", None)
+        if hfs is None:
+            raise HTTPException(404, "host filesystem browser is only available in Hermes mode")
+        try:
+            _, target = hfs.resolve_raw_file("/" + path.lstrip("/"))
+        except FileNotFoundError as exc:
+            raise HTTPException(404, str(exc)) from None
+        except IsADirectoryError as exc:
+            raise HTTPException(400, str(exc)) from None
+        except PermissionError as exc:
+            raise HTTPException(403, str(exc)) from None
+        media, _ = mimetypes.guess_type(str(target))
+        if media is None or target.suffix.lower() in (
+            ".md",
+            ".txt",
+            ".log",
+            ".csv",
+            ".json",
+            ".py",
+            ".yaml",
+            ".yml",
+            ".toml",
+            ".conf",
+            ".sh",
+        ):
+            media = (
+                "text/plain; charset=utf-8"
+                if target.suffix.lower() != ".json"
+                else "application/json"
+            )
+        headers: dict[str, str] = {}
+        if media.startswith("text/html") or media == "image/svg+xml":
+            headers["Content-Security-Policy"] = "sandbox allow-scripts allow-popups"
+        return FileResponse(
+            target, media_type=media, headers=headers, filename=target.name if download else None
+        )
+
     # ------------------------------------------------------------------ websocket
     @app.websocket("/ws")
     async def websocket(ws: WebSocket) -> None:

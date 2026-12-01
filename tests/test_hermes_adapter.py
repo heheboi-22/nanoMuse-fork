@@ -409,4 +409,44 @@ def test_session_channel_detection_and_thread_meta(tmp_path: Path):
     assert "h_s_sys" in unpinned_metas
 
 
+def test_host_fs_read_only_browser(tmp_path: Path):
+    import pytest
+    from nanomuse.hermes_adapter.host_fs import HermesHostFS
+
+    (tmp_path / "etc").mkdir()
+    (tmp_path / "etc" / "hosts").write_text("127.0.0.1 localhost\n", encoding="utf-8")
+    (tmp_path / "home" / "aorus" / ".hermes").mkdir(parents=True)
+    (tmp_path / "home" / "aorus" / ".hermes" / "MEMORY.md").write_text("# Memory\nHello\n", encoding="utf-8")
+    (tmp_path / ".secret_dot").write_text("hidden", encoding="utf-8")
+    (tmp_path / "bin.dat").write_bytes(b"\x00\x01\x02binary")
+
+    hfs = HermesHostFS(host_root=tmp_path)
+    assert hfs.normalize_virtual_path("../../etc/hosts") == "/etc/hosts"
+
+    root_listing = hfs.list_dir("/", show_hidden=False)
+    names = [e["name"] for e in root_listing["entries"]]
+    assert names[:2] == ["etc", "home"]
+    assert ".secret_dot" not in names
+    assert root_listing["read_only"] is True
+    assert any(s["path"] == "/home/aorus/.hermes" for s in root_listing["shortcuts"])
+
+    root_with_hidden = hfs.list_dir("/", show_hidden=True)
+    assert ".secret_dot" in [e["name"] for e in root_with_hidden["entries"]]
+
+    md = hfs.read_text("/home/aorus/.hermes/MEMORY.md")
+    assert md["binary"] is False
+    assert "# Memory" in md["text"]
+
+    truncated = hfs.read_text("/etc/hosts", max_bytes=5)
+    assert truncated["truncated"] is True
+    assert truncated["text"] == "127.0"
+
+    binary = hfs.read_text("/bin.dat")
+    assert binary["binary"] is True
+    assert binary["text"] == ""
+
+    with pytest.raises(PermissionError):
+        hfs.resolve_raw_file("/dev/zero")
+
+
 

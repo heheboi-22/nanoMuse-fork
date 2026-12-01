@@ -17,6 +17,7 @@ from nanomuse.hermes_adapter.client import HermesClient, HermesClientConfig
 from nanomuse.hermes_adapter.connections import HermesConnectionsBridge
 from nanomuse.hermes_adapter.feed import HermesFeedBridge
 from nanomuse.hermes_adapter.goals_cron import HermesGoalsCronBridge
+from nanomuse.hermes_adapter.host_fs import HermesHostFS
 from nanomuse.hermes_adapter.memory import HermesMemoryBridge
 from nanomuse.hermes_adapter.sessions import HermesSessionBridge
 from nanomuse.hermes_adapter.skills import HermesSkillsBridge
@@ -86,6 +87,7 @@ class HermesMuseService(MuseService):
         )
         self.hermes_connections = HermesConnectionsBridge(self.hermes_config.hermes_home)
         self.hermes_state = HermesStateStore(self.hermes_config.hermes_home)
+        self.hermes_host_fs = HermesHostFS()
         self._hermes_status: dict[str, Any] = {"state": "idle", "detail": ""}
         self._bg_tasks: set[asyncio.Task[Any]] = set()
         self._hydrated_threads: set[str] = set()

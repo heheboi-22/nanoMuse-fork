@@ -23,6 +23,7 @@ services:
       - NODE_PATH=/usr/local/lib/node_modules:/usr/local/lib/node_modules/@openai/codex/node_modules
       - NANOMUSE_ENGINE=${NANOMUSE_ENGINE:-hermes}
       - HERMES_HOME=/host/hermes
+      - HERMES_HOST_ROOT=/host/fs
       - HERMES_WS_URL=${HERMES_WS_URL:-ws://host.docker.internal:9119/api/ws}
       - HERMES_AGENT_DIR=/usr/local/lib/hermes-agent
       - HERMES_BIN=/usr/local/bin/hermes
@@ -65,6 +66,7 @@ services:
       - ~/.hermes:/host/hermes
       - /usr/local/lib/hermes-agent:/usr/local/lib/hermes-agent:ro
       - /usr/local/bin/hermes:/usr/local/bin/hermes:ro
+      - /:/host/fs:ro
     # Uncomment to make the container filesystem immutable apart from the mounts.
     # read_only: true
     # tmpfs: [/tmp]

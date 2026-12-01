@@ -3,11 +3,19 @@ import { useEffect, useRef, useState } from "react";
 import { api, fileUrl } from "../api";
 import { intlLocale, t, useT } from "../i18n";
 import { fileKind } from "../util";
+import { hostFsRawUrl, hostFsText, isHostFsPath, stripHostFsPrefix } from "./host-fs-api";
 import { Markdown } from "./Markdown";
 import { useFocusTrap } from "./useFocusTrap";
 
+const VIDEO_EXT = /\.(mp4|webm|mov|mkv)$/i;
+const AUDIO_EXT = /\.(mp3|wav|ogg|flac|m4a)$/i;
+
+function mediaUrlFor(path: string, download = false): string {
+  return isHostFsPath(path) ? hostFsRawUrl(stripHostFsPrefix(path), download) : fileUrl(path, download);
+}
+
 /**
- * In-app viewer for what the agent made: pages, images, documents, code, data.
+ * In-app viewer for what the agent made: pages, images, documents, code, data, plus read-only host files.
  *
  * HTML is rendered from fetched text in a sandboxed iframe without `allow-same-origin`,
  * so an artifact's script runs in an opaque origin: it cannot read the access token or
@@ -25,7 +33,9 @@ export function FileViewer({ path, onClose }: { path: string | null; onClose: ()
   }, [path, onClose]);
 
   if (!path) return null;
-  const name = path.split("/").pop() ?? path;
+  const hostMode = isHostFsPath(path);
+  const displayPath = hostMode ? stripHostFsPrefix(path) : path;
+  const name = displayPath.split("/").pop() || displayPath;
   const kind = fileKind(name);
   return (
     <div ref={root} role="dialog" aria-modal="true" aria-label={name} className="fixed inset-0 z-[60] flex flex-col bg-bg">
@@ -34,12 +44,19 @@ export function FileViewer({ path, onClose }: { path: string | null; onClose: ()
           <X size={20} />
         </button>
         <div className="flex-1 min-w-0">
-          <div className="font-semibold text-[15px] truncate">{name}</div>
-          <div className="text-[12px] text-muted truncate">{path}</div>
+          <div className="flex items-center gap-2">
+            <span className="font-semibold text-[15px] truncate">{name}</span>
+            {hostMode && (
+              <span className="shrink-0 rounded-full bg-surface-2 px-2 py-0.5 text-[10.5px] font-medium text-muted">
+                Read-only
+              </span>
+            )}
+          </div>
+          <div className="text-[12px] text-muted truncate">{displayPath}</div>
         </div>
         {kind !== "html" && (
           <a
-            href={fileUrl(path)}
+            href={mediaUrlFor(path)}
             target="_blank"
             rel="noreferrer noopener"
             aria-label={t("Open in a new tab")}
@@ -48,57 +65,88 @@ export function FileViewer({ path, onClose }: { path: string | null; onClose: ()
             <ExternalLink size={19} />
           </a>
         )}
-        <a href={fileUrl(path, true)} aria-label={t("Download")} className="p-2 rounded-full text-muted hover:bg-surface-2">
+        <a href={mediaUrlFor(path, true)} aria-label={t("Download")} className="p-2 rounded-full text-muted hover:bg-surface-2">
           <Download size={19} />
         </a>
       </header>
       <div className="min-h-0 flex-1 overflow-auto">
-        <Body path={path} kind={kind} />
+        <Body path={path} displayPath={displayPath} kind={kind} />
       </div>
     </div>
   );
 }
 
-function Body({ path, kind }: { path: string; kind: ReturnType<typeof fileKind> }) {
+function Body({ path, displayPath, kind }: { path: string; displayPath: string; kind: ReturnType<typeof fileKind> }) {
   const t = useT();
   if (kind === "image") {
     return (
       <div className="flex h-full items-center justify-center p-3">
-        <img src={fileUrl(path)} alt={path} className="max-h-full max-w-full rounded-2xl object-contain" />
+        <img src={mediaUrlFor(path)} alt={displayPath} className="max-h-full max-w-full rounded-2xl object-contain" />
+      </div>
+    );
+  }
+  if (VIDEO_EXT.test(displayPath)) {
+    return (
+      <div className="flex h-full items-center justify-center p-4">
+        <video src={mediaUrlFor(path)} controls className="max-h-full max-w-full rounded-2xl bg-black" />
+      </div>
+    );
+  }
+  if (AUDIO_EXT.test(displayPath)) {
+    return (
+      <div className="flex h-full items-center justify-center p-6">
+        <audio src={mediaUrlFor(path)} controls className="w-full max-w-[520px]" />
       </div>
     );
   }
   if (kind === "pdf") {
-    return <iframe title={path} src={fileUrl(path)} className="h-full w-full bg-white" />;
+    return <iframe title={displayPath} src={mediaUrlFor(path)} className="h-full w-full bg-white" />;
   }
   if (kind === "html") return <HtmlBody path={path} />;
   if (kind === "event") return <EventBody path={path} />;
-  if (kind === "text" || kind === "code" || kind === "data") return <TextBody path={path} kind={kind} />;
+  if (kind === "text" || kind === "code" || kind === "data" || isHostFsPath(path)) {
+    return <TextBody path={path} displayPath={displayPath} kind={kind} />;
+  }
   return (
     <div className="p-8 text-center text-muted text-[14px]">
       {t("No preview for this file type.")}{" "}
-      <a href={fileUrl(path, true)} className="text-accent font-medium">
+      <a href={mediaUrlFor(path, true)} className="text-accent font-medium">
         {t("Download it")}
       </a>
     </div>
   );
 }
 
-function useFileText(path: string): { text: string | null; error: string | null } {
+function useFileText(path: string): { text: string | null; binary: boolean; truncated: boolean; error: string | null } {
   const [text, setText] = useState<string | null>(null);
+  const [binary, setBinary] = useState(false);
+  const [truncated, setTruncated] = useState(false);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     let alive = true;
     setText(null);
+    setBinary(false);
+    setTruncated(false);
     setError(null);
-    api.fileText(path)
-      .then((t) => alive && setText(t))
-      .catch((e: Error) => alive && setError(e.message));
+    if (isHostFsPath(path)) {
+      hostFsText(stripHostFsPrefix(path))
+        .then((res) => {
+          if (!alive) return;
+          setBinary(res.binary);
+          setTruncated(res.truncated);
+          setText(res.text);
+        })
+        .catch((e: Error) => alive && setError(e.message));
+    } else {
+      api.fileText(path)
+        .then((t) => alive && setText(t))
+        .catch((e: Error) => alive && setError(e.message));
+    }
     return () => {
       alive = false;
     };
   }, [path]);
-  return { text, error };
+  return { text, binary, truncated, error };
 }
 
 function HtmlBody({ path }: { path: string }) {
@@ -221,20 +269,52 @@ function eventWhen(ev: IcsEvent): string {
   return sameDay ? `${day(ev.start)} ${time(ev.start)}–${time(ev.end)}` : `${day(ev.start)} ${time(ev.start)} – ${day(ev.end)} ${time(ev.end)}`;
 }
 
-function TextBody({ path, kind }: { path: string; kind: "text" | "code" | "data" }) {
-  const { text, error } = useFileText(path);
+function TextBody({ path, displayPath, kind }: { path: string; displayPath: string; kind: ReturnType<typeof fileKind> }) {
+  const t = useT();
+  const { text, binary, truncated, error } = useFileText(path);
   if (error) return <Failed error={error} />;
   if (text === null) return <Loading />;
-  if (kind === "text" && /\.md$/i.test(path)) {
+  if (binary) {
     return (
-      <div className="mx-auto max-w-[720px] px-5 py-4">
-        <Markdown text={text} />
+      <div className="p-8 text-center text-muted text-[14px]">
+        {t("No preview for this file type.")}{" "}
+        <a href={mediaUrlFor(path, true)} className="text-accent font-medium">
+          {t("Download it")}
+        </a>
       </div>
     );
   }
-  if (kind === "data" && /\.csv$/i.test(path)) return <CsvTable text={text} />;
+  const notice = truncated ? (
+    <div className="border-b border-border bg-surface-2/60 px-4 py-2 text-[12px] text-muted">
+      Showing first 2 MB of this file.{" "}
+      <a href={mediaUrlFor(path, true)} className="text-accent font-medium">
+        {t("Download it")}
+      </a>
+    </div>
+  ) : null;
+  if (/\.md$/i.test(displayPath)) {
+    return (
+      <>
+        {notice}
+        <div className="mx-auto max-w-[740px] px-6 py-6">
+          <Markdown text={text} />
+        </div>
+      </>
+    );
+  }
+  if (kind === "data" && /\.csv$/i.test(displayPath)) {
+    return (
+      <>
+        {notice}
+        <CsvTable text={text} />
+      </>
+    );
+  }
   return (
-    <pre className="whitespace-pre-wrap break-words px-4 py-3 font-mono text-[12.5px] leading-relaxed">{text}</pre>
+    <>
+      {notice}
+      <pre className="whitespace-pre-wrap break-words px-5 py-4 font-mono text-[12.5px] leading-relaxed">{text}</pre>
+    </>
   );
 }
 

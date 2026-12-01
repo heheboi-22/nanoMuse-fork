@@ -143,7 +143,7 @@ export default function App() {
         {!state.lite && <DesktopRemoteHint />}
         {/* `tabbar-room` keeps the screens, the chat's composer included, above the floating bar;
             a wide window has the sidebar instead and gives the room back. */}
-        <main className={cx("tabbar-room mx-auto min-h-0 w-full flex-1 wide:max-w-[900px]", !state.lite && "wide:pb-0")}>
+        <main className={cx("tabbar-room mx-auto min-h-0 w-full flex-1", state.tab === "library" ? "wide:max-w-none" : "wide:max-w-[900px]", !state.lite && "wide:pb-0")}>
           <Suspense fallback={<Loading />}>
             {state.tab === "chat" && <ChatScreen />}
             {state.tab === "feed" && <FeedScreen />}
