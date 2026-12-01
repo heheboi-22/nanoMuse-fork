@@ -14,7 +14,7 @@ function mkThread(overrides: Partial<ThreadMeta> & { id: string; title: string }
 }
 
 describe("sidebar-groups", () => {
-  it("pins System first, groups channels by priority, hides empty groups, and sorts newest first", () => {
+  it("groups channels by priority, keeps System in Side Chats, hides empty groups, and sorts newest first", () => {
     const threads: ThreadMeta[] = [
       mkThread({ id: "main", title: "Main chat", updated_at: "2026-12-01T12:00:00Z" }),
       mkThread({ id: "h_cli", title: "Local debug", channel: "cli", source: "cli", updated_at: "2026-12-01T09:00:00Z" }),
@@ -22,14 +22,14 @@ describe("sidebar-groups", () => {
       mkThread({ id: "h_cron2", title: "[cron] Evening Digest", source: "", updated_at: "2026-12-01T11:00:00Z" }),
       mkThread({ id: "h_tg1", title: "[telegram] Alice", channel: "telegram", source: "telegram", updated_at: "2026-12-01T10:00:00Z" }),
       mkThread({ id: "h_side", title: "Trip notes", channel: "side_chats", source: "web", updated_at: "2026-12-01T08:00:00Z" }),
-      mkThread({ id: "h_sys", title: "System", updated_at: "2026-12-01T06:00:00Z" }),
+      mkThread({ id: "h_sys", title: "System", source: "tui", updated_at: "2026-12-01T09:30:00Z" }),
       mkThread({ id: "h_wa", title: "Family group", source: "whatsapp", updated_at: "2026-12-01T05:00:00Z" }),
     ];
 
-    const { pinnedSystem, groups } = groupSideThreads(threads);
-    expect(pinnedSystem.map((t) => t.id)).toEqual(["h_sys"]);
+    const groups = groupSideThreads(threads);
     expect(groups.map((g) => g.key)).toEqual(["side_chats", "telegram", "cron", "cli", "whatsapp"]);
     expect(groups.map((g) => g.label)).toEqual(["Side Chats", "Telegram", "Cron", "CLI", "WhatsApp"]);
+    expect(groups[0].items.map((t) => t.id)).toEqual(["h_sys", "h_side"]);
     expect(groups[2].items.map((t) => t.id)).toEqual(["h_cron2", "h_cron1"]);
   });
 

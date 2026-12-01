@@ -44,7 +44,6 @@ _CHANNEL_ALIASES: dict[str, str] = {
     "email": "email",
     "mail": "email",
     "matrix": "matrix",
-    "system": "system",
 }
 
 _GENERIC_SOURCES = {"", "hermes", "unknown", "default", "web", "tui", "app", "nanomuse", "direct", "chat", "local"}
@@ -66,9 +65,6 @@ def detect_session_channel(
     title_str = (title or "").strip()
     title_lower = title_str.lower()
     sid_lower = (session_id or "").strip().lower()
-
-    if title_lower in {"system", "[system]"} or sid_lower in {"system", "h_system"}:
-        return "system"
 
     # Explicit non-generic source takes priority
     if src_norm and src_norm not in _GENERIC_SOURCES:

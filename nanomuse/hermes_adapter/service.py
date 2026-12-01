@@ -109,7 +109,7 @@ class HermesMuseService(MuseService):
             )
             effective_source = source or ("hermes" if channel == "side_chats" else channel)
             prefix_tag = f"[{effective_source}]"
-            if effective_source in {"tui", "web", "hermes"} or channel in {"side_chats", "system"}:
+            if effective_source in {"tui", "web", "hermes"} or channel == "side_chats":
                 title = raw_title
             elif raw_title.lower().startswith(prefix_tag.lower()):
                 title = raw_title

@@ -38,7 +38,6 @@ const CHANNEL_ALIASES: Record<string, string> = {
   email: "email",
   mail: "email",
   matrix: "matrix",
-  system: "system",
 };
 
 const CHANNEL_LABELS: Record<string, string> = {
@@ -82,24 +81,7 @@ function normalizeToken(raw: string): string {
     .replace(/^_+|_+$/g, "");
 }
 
-export function isSystemThread(th: ThreadMeta): boolean {
-  const title = (th.title || "").trim().toLowerCase();
-  const id = (th.id || "").trim().toLowerCase();
-  const chan = normalizeToken(th.channel || "");
-  const src = normalizeToken(th.source || "");
-  return (
-    title === "system" ||
-    title === "[system]" ||
-    id === "system" ||
-    id === "h_system" ||
-    chan === "system" ||
-    src === "system"
-  );
-}
-
 export function resolveThreadChannel(th: ThreadMeta): string {
-  if (isSystemThread(th)) return "system";
-
   const rawChan = normalizeToken(th.channel || "");
   if (rawChan && !GENERIC_SOURCES.has(rawChan)) {
     return CHANNEL_ALIASES[rawChan] ?? rawChan;
@@ -176,28 +158,18 @@ function compareUpdatedDesc(a: ThreadMeta, b: ThreadMeta): number {
   return (b.updated_at || "").localeCompare(a.updated_at || "");
 }
 
-export function groupSideThreads(threads: ThreadMeta[]): {
-  pinnedSystem: ThreadMeta[];
-  groups: ChannelGroup[];
-} {
-  const pinnedSystem: ThreadMeta[] = [];
+export function groupSideThreads(threads: ThreadMeta[]): ChannelGroup[] {
   const buckets = new Map<string, ThreadMeta[]>();
 
   for (const th of threads) {
     if (th.id === "main") continue;
-    if (isSystemThread(th)) {
-      pinnedSystem.push(th);
-      continue;
-    }
     const key = resolveThreadChannel(th);
     const list = buckets.get(key);
     if (list) list.push(th);
     else buckets.set(key, [th]);
   }
 
-  pinnedSystem.sort(compareUpdatedDesc);
-
-  const groups: ChannelGroup[] = [...buckets.entries()]
+  return [...buckets.entries()]
     .filter(([, items]) => items.length > 0)
     .map(([key, items]) => ({
       key,
@@ -210,6 +182,4 @@ export function groupSideThreads(threads: ThreadMeta[]): {
       if (pa !== pb) return pa - pb;
       return a.label.localeCompare(b.label);
     });
-
-  return { pinnedSystem, groups };
 }

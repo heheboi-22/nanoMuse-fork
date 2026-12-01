@@ -330,7 +330,7 @@ def test_session_channel_detection_and_thread_meta(tmp_path: Path):
     assert detect_session_channel("", "[cron] Disk Check") == "cron"
     assert detect_session_channel(None, "telegram · 123456") == "telegram"
     assert detect_session_channel("", "Discord · general") == "discord"
-    assert detect_session_channel("", "System") == "system"
+    assert detect_session_channel("tui", "System") == "side_chats"
 
     db = tmp_path / "state.db"
     con = sqlite3.connect(db)
@@ -362,7 +362,7 @@ def test_session_channel_detection_and_thread_meta(tmp_path: Path):
     assert sessions["s_tg"]["source"] == "telegram"
     assert sessions["s_cron"]["channel"] == "cron"
     assert sessions["s_cron"]["source"] == "cron"
-    assert sessions["s_sys"]["channel"] == "system"
+    assert sessions["s_sys"]["channel"] == "side_chats"
 
     settings = Settings()
     settings.data_dir = tmp_path / "data"
@@ -379,7 +379,7 @@ def test_session_channel_detection_and_thread_meta(tmp_path: Path):
     assert metas["h_s_cron"]["channel"] == "cron"
     assert metas["h_s_cron"]["source"] == "cron"
     assert metas["h_s_cron"]["title"] == "[cron] Daily Digest"
-    assert metas["h_s_sys"]["channel"] == "system"
+    assert metas["h_s_sys"]["channel"] == "side_chats"
 
     created = svc.create_thread("New Side Topic").meta()
     assert created["channel"] == "side_chats"

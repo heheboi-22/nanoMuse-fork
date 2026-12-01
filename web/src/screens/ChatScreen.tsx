@@ -1,4 +1,4 @@
-import { ArrowUp, ChevronDown, Clock, Cpu, FileText, Hash, Loader2, Mail, Menu, MessageSquare, MessageSquarePlus, Monitor, MonitorSmartphone, Moon, Phone, Plus, Radio, Send, Smartphone, Square, Table2, Terminal, Trash2, Wand2, X } from "lucide-react";
+import { ArrowUp, ChevronDown, Clock, FileText, Hash, Loader2, Mail, Menu, MessageSquare, MessageSquarePlus, Monitor, MonitorSmartphone, Moon, Phone, Plus, Radio, Send, Smartphone, Square, Table2, Terminal, Trash2, Wand2, X } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { api, fileUrl } from "../api";
 import { AllowanceHeadsUp } from "../components/AllowanceWays";
@@ -1145,7 +1145,7 @@ export function ThreadList({
   const devices: HubDevice[] = (state.hub?.devices ?? []).filter((d) => !d.this && d.kind !== "web" && d.online);
   const kindOf = (id: string) => state.hub?.devices.find((d) => d.id === id)?.kind ?? "phone";
 
-  const { pinnedSystem, groups } = useMemo(() => groupSideThreads(threads), [threads]);
+  const groups = useMemo(() => groupSideThreads(threads), [threads]);
 
   const toggleCollapse = (key: string) => {
     setCollapsedGroups((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -1200,7 +1200,7 @@ export function ThreadList({
     }
   };
 
-  const compactRow = (th: ThreadMeta, channelKey = "side_chats", pinned = false) => {
+  const compactRow = (th: ThreadMeta, channelKey = "side_chats") => {
     const isActive = th.id === active;
     const displayTitle = th.id === "main" ? t(th.title) : cleanThreadTitle(th, channelKey) || t("New chat");
     return (
@@ -1213,9 +1213,7 @@ export function ThreadList({
       >
         <button type="button" onClick={() => onPick(th.id)} className="min-w-0 flex-1 text-left">
           <div className={cx("flex items-center gap-1.5 truncate text-[13px] leading-snug", isActive ? "font-medium" : "font-normal")}>
-            {pinned ? (
-              <Cpu size={13} className="shrink-0 text-fg/55" />
-            ) : th.device ? (
+            {th.device ? (
               <span className="shrink-0 text-accent">{kindOf(th.device) === "computer" ? <Monitor size={13} /> : <Smartphone size={13} />}</span>
             ) : th.remote_from ? (
               <MonitorSmartphone size={13} className="shrink-0 text-muted" />
@@ -1302,12 +1300,6 @@ export function ThreadList({
             </button>
           </div>
 
-          {pinnedSystem.length > 0 && (
-            <ul className="mb-1.5 space-y-0.5">
-              {pinnedSystem.map((th) => compactRow(th, "system", true))}
-            </ul>
-          )}
-
           {groups.length > 0 ? (
             <div className="space-y-1.5">
               {groups.map((group) => {
@@ -1357,9 +1349,7 @@ export function ThreadList({
               })}
             </div>
           ) : (
-            pinnedSystem.length === 0 && (
-              <p className="px-2.5 py-2 text-[12px] text-muted">{t("A side chat keeps one topic apart from the rest.")}</p>
-            )
+            <p className="px-2.5 py-2 text-[12px] text-muted">{t("A side chat keeps one topic apart from the rest.")}</p>
           )}
         </>
       ) : (
