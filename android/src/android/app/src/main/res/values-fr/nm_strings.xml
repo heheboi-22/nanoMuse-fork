@@ -1580,4 +1580,6 @@
     <string name="nm_server_recording">Enregistrement</string>
     <string name="nm_tab_spaces">Espaces</string>
     <string name="nm_server_message_in">Message dans %1$s…</string>
+    <string name="nm_drawer_pin_main">Épingler comme chat principal</string>
+    <string name="nm_drawer_unpin_main">Désépingler le chat principal</string>
 </resources>

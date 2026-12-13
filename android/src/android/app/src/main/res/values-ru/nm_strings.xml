@@ -1587,4 +1587,6 @@
     <string name="nm_server_recording">Запись</string>
     <string name="nm_tab_spaces">Пространства</string>
     <string name="nm_server_message_in">Сообщение в %1$s…</string>
+    <string name="nm_drawer_pin_main">Закрепить как главный чат</string>
+    <string name="nm_drawer_unpin_main">Открепить главный чат</string>
 </resources>

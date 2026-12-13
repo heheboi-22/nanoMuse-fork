@@ -620,6 +620,41 @@ object HermesServerStore {
         }
     }
 
+    /**
+     * Pin a side chat as the main chat (or unpin back to newest). The server
+     * remaps thread "main" to the pinned session, so cached main events are
+     * dropped and reloaded; the drawer lands on the new main chat.
+     */
+    fun pinThreadAsMain(threadId: String) {
+        scope.launch {
+            runCatching { client.pinThread(threadId) }
+                .onSuccess { threads -> applyPinResult(threads) }
+                .onFailure { err -> _state.update { it.copy(error = err.message) } }
+        }
+    }
+
+    fun unpinMainThread() {
+        scope.launch {
+            runCatching { client.unpinMainThread() }
+                .onSuccess { threads -> applyPinResult(threads) }
+                .onFailure { err -> _state.update { it.copy(error = err.message) } }
+        }
+    }
+
+    private fun applyPinResult(threads: List<HermesThreadMeta>) {
+        _state.update { st ->
+            st.copy(
+                threads = if (threads.isNotEmpty()) threads else st.threads,
+                events = st.events - HermesStatus.MAIN_THREAD,
+                streams = st.streams - HermesStatus.MAIN_THREAD,
+                activeThread = HermesStatus.MAIN_THREAD,
+                error = null,
+            )
+        }
+        loadThreadEvents(HermesStatus.MAIN_THREAD)
+        refreshState()
+    }
+
     fun deleteThread(threadId: String) {
         scope.launch {
             runCatching { client.deleteThread(threadId) }

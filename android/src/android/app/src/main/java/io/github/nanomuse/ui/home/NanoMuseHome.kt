@@ -451,6 +451,16 @@ fun NanoMuseHome(
                     onDeleteHermesThread = { tid ->
                         io.github.nanomuse.server.HermesServerStore.deleteThread(tid)
                     },
+                    onPinHermesThread = { tid ->
+                        closeDrawer()
+                        io.github.nanomuse.server.HermesServerStore.pinThreadAsMain(tid)
+                        tab = HomeTab.CHAT
+                    },
+                    onUnpinHermesMain = {
+                        closeDrawer()
+                        io.github.nanomuse.server.HermesServerStore.unpinMainThread()
+                        tab = HomeTab.CHAT
+                    },
                     showDevices = !directCfg.enabled || directFeatures.devices,
                 )
             }

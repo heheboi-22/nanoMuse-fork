@@ -1583,4 +1583,6 @@
     <string name="nm_server_recording">Înregistrare</string>
     <string name="nm_tab_spaces">Spații</string>
     <string name="nm_server_message_in">Mesaj în %1$s…</string>
+    <string name="nm_drawer_pin_main">Fixează ca chat principal</string>
+    <string name="nm_drawer_unpin_main">Anulează fixarea</string>
 </resources>

@@ -1575,4 +1575,6 @@
     <string name="nm_server_recording">Merekam</string>
     <string name="nm_tab_spaces">Spaces</string>
     <string name="nm_server_message_in">Pesan di %1$s…</string>
+    <string name="nm_drawer_pin_main">Pin jadi chat utama</string>
+    <string name="nm_drawer_unpin_main">Lepas pin chat utama</string>
 </resources>

@@ -1579,4 +1579,6 @@
     <string name="nm_server_recording">Nag-record</string>
     <string name="nm_tab_spaces">Spaces</string>
     <string name="nm_server_message_in">Mensahe sa %1$s…</string>
+    <string name="nm_drawer_pin_main">I-pin bilang main chat</string>
+    <string name="nm_drawer_unpin_main">I-unpin ang main chat</string>
 </resources>

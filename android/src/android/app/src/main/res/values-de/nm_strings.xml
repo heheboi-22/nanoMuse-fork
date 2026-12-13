@@ -1579,4 +1579,6 @@
     <string name="nm_server_recording">Aufnahme</string>
     <string name="nm_tab_spaces">Spaces</string>
     <string name="nm_server_message_in">Nachricht in %1$s…</string>
+    <string name="nm_drawer_pin_main">Als Hauptchat anheften</string>
+    <string name="nm_drawer_unpin_main">Hauptchat lösen</string>
 </resources>

@@ -1580,4 +1580,6 @@
     <string name="nm_server_recording">Gravando</string>
     <string name="nm_tab_spaces">Espaços</string>
     <string name="nm_server_message_in">Mensagem em %1$s…</string>
+    <string name="nm_drawer_pin_main">Fixar como chat principal</string>
+    <string name="nm_drawer_unpin_main">Desafixar chat principal</string>
 </resources>

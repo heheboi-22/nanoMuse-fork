@@ -82,6 +82,19 @@ class HermesServerClient(
         postJson("/api/threads/${enc(threadId)}/clear", JSONObject())
     }
 
+    /** Pin a side chat as the main chat; returns the refreshed thread list. */
+    suspend fun pinThread(threadId: String): List<HermesThreadMeta> = withContext(Dispatchers.IO) {
+        HermesThreadMeta.listFromJson(
+            postJson("/api/threads/${enc(threadId)}/pin", JSONObject()).optJSONArray("threads"),
+        )
+    }
+
+    suspend fun unpinMainThread(): List<HermesThreadMeta> = withContext(Dispatchers.IO) {
+        HermesThreadMeta.listFromJson(
+            postJson("/api/threads/main/unpin", JSONObject()).optJSONArray("threads"),
+        )
+    }
+
     suspend fun events(
         threadId: String,
         limit: Int = 200,

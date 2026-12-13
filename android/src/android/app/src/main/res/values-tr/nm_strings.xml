@@ -1579,4 +1579,6 @@
     <string name="nm_server_recording">Kaydediliyor</string>
     <string name="nm_tab_spaces">Alanlar</string>
     <string name="nm_server_message_in">%1$s içinde mesaj…</string>
+    <string name="nm_drawer_pin_main">Ana sohbet olarak sabitle</string>
+    <string name="nm_drawer_unpin_main">Sabitlemeyi kaldır</string>
 </resources>

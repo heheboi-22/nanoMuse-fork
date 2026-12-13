@@ -1575,4 +1575,6 @@
     <string name="nm_server_recording">録音中</string>
     <string name="nm_tab_spaces">スペース</string>
     <string name="nm_server_message_in">%1$s にメッセージ…</string>
+    <string name="nm_drawer_pin_main">メインチャットにピン留め</string>
+    <string name="nm_drawer_unpin_main">ピンを外す</string>
 </resources>

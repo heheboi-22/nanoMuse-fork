@@ -1575,4 +1575,6 @@
     <string name="nm_server_recording">녹음 중</string>
     <string name="nm_tab_spaces">스페이스</string>
     <string name="nm_server_message_in">%1$s에 메시지…</string>
+    <string name="nm_drawer_pin_main">메인 채팅으로 고정</string>
+    <string name="nm_drawer_unpin_main">고정 해제</string>
 </resources>

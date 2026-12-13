@@ -1587,4 +1587,6 @@
     <string name="nm_server_recording">Nagrywanie</string>
     <string name="nm_tab_spaces">Przestrzenie</string>
     <string name="nm_server_message_in">Wiadomość w %1$s…</string>
+    <string name="nm_drawer_pin_main">Przypnij jako główny czat</string>
+    <string name="nm_drawer_unpin_main">Odepnij główny czat</string>
 </resources>

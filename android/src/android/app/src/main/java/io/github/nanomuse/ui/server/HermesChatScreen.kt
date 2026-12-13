@@ -1085,7 +1085,6 @@ private fun HermesEventItem(
                     }
                     LinkPreviewCard(text = event.text)
                 }
-                MessageTimestamp(ts = event.ts)
             }
         }
         is HermesTimelineEvent.Assistant -> {
@@ -1136,7 +1135,6 @@ private fun HermesEventItem(
                 event.files.forEach { attachment ->
                     HermesAttachmentView(attachment = attachment, alignEnd = false)
                 }
-                MessageTimestamp(ts = event.ts)
             }
         }
         is HermesTimelineEvent.Tool -> {
@@ -1193,16 +1191,6 @@ private fun HermesEventItem(
             )
         }
     }
-}
-
-@Composable
-private fun MessageTimestamp(ts: String) {
-    val millis = parseIsoMillis(ts) ?: return
-    Text(
-        text = SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(millis)),
-        fontSize = 11.sp,
-        color = ChatColors.secondaryText.copy(alpha = 0.75f),
-    )
 }
 
 @Composable
@@ -1273,7 +1261,6 @@ private fun QuestionCard(
                 }
             }
         }
-        MessageTimestamp(ts = event.ts)
     }
 }
 
@@ -1344,8 +1331,7 @@ private fun HermesQueuedBubble(
             }
         }
         Text(
-            text = stringResource(R.string.nm_server_queued) + " · " +
-                SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(queued.tsMillis)),
+            text = stringResource(R.string.nm_server_queued),
             fontSize = 11.sp,
             color = ChatColors.secondaryText.copy(alpha = 0.75f),
         )

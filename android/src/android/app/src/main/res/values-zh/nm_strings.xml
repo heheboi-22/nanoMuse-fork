@@ -1551,4 +1551,6 @@
     <string name="nm_server_recording">录音中</string>
     <string name="nm_tab_spaces">空间</string>
     <string name="nm_server_message_in">在 %1$s 中发消息…</string>
+    <string name="nm_drawer_pin_main">置顶为主聊天</string>
+    <string name="nm_drawer_unpin_main">取消置顶</string>
 </resources>

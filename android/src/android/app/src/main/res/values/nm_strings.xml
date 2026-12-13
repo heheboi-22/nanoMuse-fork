@@ -1559,4 +1559,6 @@
     <string name="nm_server_recording">Recording</string>
     <string name="nm_tab_spaces">Spaces</string>
     <string name="nm_server_message_in">Message in %1$s…</string>
+    <string name="nm_drawer_pin_main">Pin as main chat</string>
+    <string name="nm_drawer_unpin_main">Unpin main chat</string>
 </resources>

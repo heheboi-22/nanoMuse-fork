@@ -96,6 +96,9 @@ data class HermesThreadMeta(
     val updatedAt: String = "",
     val channel: String = "",
     val source: String = "",
+    /** True when this (main) thread is a pinned side chat. */
+    val pinned: Boolean = false,
+    val mainOf: String = "",
 ) {
     val isMain: Boolean get() = id == HermesStatus.MAIN_THREAD
 
@@ -107,6 +110,8 @@ data class HermesThreadMeta(
             updatedAt = obj.optString("updated_at", ""),
             channel = obj.optString("channel", ""),
             source = obj.optString("source", ""),
+            pinned = obj.optBoolean("pinned", false),
+            mainOf = obj.optString("main_of", ""),
         )
 
         fun listFromJson(arr: JSONArray?): List<HermesThreadMeta> {

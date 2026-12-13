@@ -35,6 +35,7 @@ import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.Forum
 import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Smartphone
@@ -114,6 +115,8 @@ fun SideChatDrawer(
     activeHermesThread: String = io.github.nanomuse.server.HermesStatus.MAIN_THREAD,
     onOpenHermesThread: (String) -> Unit = {},
     onDeleteHermesThread: (String) -> Unit = {},
+    onPinHermesThread: (String) -> Unit = {},
+    onUnpinHermesMain: () -> Unit = {},
     showDevices: Boolean = true,
 ) {
     val scope = rememberCoroutineScope()
@@ -180,6 +183,10 @@ fun SideChatDrawer(
         } else {
             currentSessionId == null || currentSessionId == mainSessionId
         }
+        val hermesMainMeta = hermesThreads.firstOrNull { it.isMain }
+        val mainPinned = directServerEnabled && hermesMainMeta?.pinned == true
+        var mainMenu by remember { mutableStateOf(false) }
+        Box {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
@@ -187,13 +194,20 @@ fun SideChatDrawer(
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(12.dp))
                 .background(if (mainSelected) nmRowSelected else Color.Transparent)
-                .clickable(onClick = onOpenMain)
+                .combinedClickable(
+                    onClick = onOpenMain,
+                    onLongClick = { if (mainPinned) mainMenu = true },
+                )
                 .padding(horizontal = 14.dp, vertical = 13.dp),
         ) {
             Icon(Icons.Outlined.Home, contentDescription = null, modifier = Modifier.size(22.dp), tint = nmInk)
             Spacer(Modifier.size(14.dp))
             Text(
-                text = stringResource(R.string.nm_drawer_main_chat),
+                text = if (mainPinned && !hermesMainMeta?.title.isNullOrBlank()) {
+                    hermesMainMeta.title
+                } else {
+                    stringResource(R.string.nm_drawer_main_chat)
+                },
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Medium,
                 color = nmInk,
@@ -202,9 +216,24 @@ fun SideChatDrawer(
                 overflow = TextOverflow.Ellipsis,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (mainPinned) {
+                    Icon(
+                        Icons.Outlined.PushPin,
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp),
+                        tint = nmMuted,
+                    )
+                }
                 io.github.nanomuse.ui.chat.ChatRunningIndicator(mainSessionId, nmMuted)
                 io.github.nanomuse.ui.chat.UnreadReplyDot(mainSessionId)
             }
+        }
+        DropdownMenu(expanded = mainMenu, onDismissRequest = { mainMenu = false }) {
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.nm_drawer_unpin_main)) },
+                onClick = { mainMenu = false; onUnpinHermesMain() },
+            )
+        }
         }
 
         // nanoMuse: Devices — the account's other Muses, one tap away like a chat (docs/every-device.md)
@@ -433,6 +462,13 @@ fun SideChatDrawer(
                                     )
                                 }
                                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                                    DropdownMenuItem(
+                                        text = { Text(stringResource(R.string.nm_drawer_pin_main)) },
+                                        leadingIcon = {
+                                            Icon(Icons.Outlined.PushPin, contentDescription = null)
+                                        },
+                                        onClick = { menu = false; onPinHermesThread(thread.id) },
+                                    )
                                     DropdownMenuItem(
                                         text = { Text(stringResource(R.string.nm_server_delete_thread)) },
                                         onClick = { menu = false; onDeleteHermesThread(thread.id) },
