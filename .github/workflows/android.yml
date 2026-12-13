@@ -107,7 +107,7 @@ jobs:
               echo "keyAlias=nanomuse"
               echo "keyPassword=$KEYSTORE_PASSWORD"
             } > android/keystore.properties
-            echo "persistent signing key restored"
+            echo "persistent signing key restored"; ls -la android/keystore.properties android/nanomuse.jks
           else
             echo "no signing secret; ephemeral debug key"
           fi
@@ -118,7 +118,7 @@ jobs:
           export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION"
           # No --build-cache here: a cached package task would reuse an APK
           # signed with whatever key the cache was warmed with.
-          ./gradlew :app:assembleDebug -Pnm.versionCode=$((1000 + GITHUB_RUN_NUMBER)) --console=plain --no-daemon
+          ./gradlew :app:signingReport :app:assembleDebug -Pnm.versionCode=$((1000 + GITHUB_RUN_NUMBER)) --console=plain --no-daemon --no-configuration-cache
 
       - name: Badging
         run: |
