@@ -4,6 +4,7 @@ import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -925,15 +926,25 @@ private fun HermesTurnDetailContent(
                     }
                     Spacer(Modifier.width(14.dp))
                     Column(Modifier.weight(1f)) {
+                        val stepCommand =
+                            io.github.nanomuse.server.HermesToolText.parseArgs(stepItem.argsJson).body
+                        val stepTitle = io.github.nanomuse.server.HermesToolText
+                            .shortTitle(stepItem.tool, stepItem.title, stepCommand)
                         Text(
-                            text = stepItem.title.ifBlank { stepItem.tool },
+                            text = stepTitle,
                             fontSize = 15.5.sp,
                             lineHeight = 21.sp,
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
-                        val detail = stepItem.summary.ifBlank { stepItem.tool }
-                        if (detail.isNotBlank() && detail != stepItem.title) {
+                        val detail = io.github.nanomuse.server.HermesToolText
+                            .clean(stepItem.summary)
+                            .ifBlank {
+                                io.github.nanomuse.server.HermesToolText
+                                    .parseOutput(stepItem.output).body
+                            }
+                            .lineSequence().take(2).joinToString(" ").trim()
+                        if (detail.isNotBlank() && detail != stepTitle) {
                             Spacer(Modifier.height(2.dp))
                             Text(
                                 text = detail,
@@ -965,6 +976,16 @@ private fun HermesStepDetailContent(
     onBack: () -> Unit,
 ) {
     val clipboard = LocalClipboardManager.current
+    val toolText = io.github.nanomuse.server.HermesToolText
+    val args = remember(step.id) { toolText.parseArgs(step.argsJson) }
+    val output = remember(step.id) { toolText.parseOutput(step.output) }
+    val title = toolText.shortTitle(step.tool, step.title, args.body)
+    // Summary under the title only when it adds something the cards below
+    // do not already say, and never as raw JSON.
+    val summary = toolText.clean(step.summary).trim().takeIf {
+        it.isNotBlank() && it != title && it != args.body.trim() &&
+            it != output.body.trim()
+    }
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -989,83 +1010,120 @@ private fun HermesStepDetailContent(
         }
         Spacer(Modifier.height(18.dp))
         Text(
-            text = step.title.ifBlank { step.tool },
-            fontSize = 25.sp,
-            lineHeight = 31.sp,
+            text = title,
+            fontSize = 21.sp,
+            lineHeight = 27.sp,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface,
         )
-        if (step.summary.isNotBlank() && step.summary != step.title) {
-            Spacer(Modifier.height(12.dp))
+        if (summary != null) {
+            Spacer(Modifier.height(10.dp))
             Text(
-                text = step.summary,
-                fontSize = 16.sp,
-                lineHeight = 23.sp,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.9f),
+                text = summary,
+                fontSize = 15.sp,
+                lineHeight = 21.sp,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.88f),
             )
         }
-        if (step.argsJson.isNotBlank()) {
+        if (args.body.isNotBlank()) {
             Spacer(Modifier.height(18.dp))
-            Surface(
-                color = MuseTones.canvas,
-                shape = RoundedCornerShape(16.dp),
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(start = 16.dp, end = 8.dp, top = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            text = step.tool,
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.Medium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.weight(1f),
-                        )
-                        Box(
-                            modifier = Modifier
-                                .size(36.dp)
-                                .clip(CircleShape)
-                                .clickable { clipboard.setText(AnnotatedString(step.argsJson)) },
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(
-                                Icons.Outlined.ContentCopy,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(17.dp),
-                            )
-                        }
-                    }
-                    HorizontalDivider(color = MuseTones.hairline)
-                    Text(
-                        text = step.argsJson,
-                        fontSize = 13.5.sp,
-                        lineHeight = 19.sp,
-                        fontFamily = FontFamily.Monospace,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.padding(16.dp),
-                    )
-                }
-            }
+            HermesStepCard(
+                label = step.tool,
+                body = args.body,
+                meta = args.meta,
+                horizontalScrollBody = true,
+                onCopy = { clipboard.setText(AnnotatedString(args.body)) },
+            )
         }
-        if (step.output.isNotBlank()) {
+        if (output.body.isNotBlank() || output.meta.isNotEmpty()) {
             Spacer(Modifier.height(14.dp))
-            Surface(
-                color = MuseTones.canvas,
-                shape = RoundedCornerShape(16.dp),
-                modifier = Modifier.fillMaxWidth(),
+            HermesStepCard(
+                label = "Output",
+                body = output.body,
+                meta = output.meta,
+                horizontalScrollBody = false,
+                onCopy = { clipboard.setText(AnnotatedString(output.body)) },
+            )
+        }
+    }
+}
+
+/** Monospace card for a step's command/output, with copy and small metadata. */
+@Composable
+private fun HermesStepCard(
+    label: String,
+    body: String,
+    meta: List<String>,
+    horizontalScrollBody: Boolean,
+    onCopy: () -> Unit,
+) {
+    Surface(
+        color = MuseTones.canvas,
+        shape = RoundedCornerShape(16.dp),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = 16.dp, end = 8.dp, top = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = step.output,
+                    text = label,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.weight(1f),
+                )
+                if (body.isNotBlank()) {
+                    Box(
+                        modifier = Modifier
+                            .size(36.dp)
+                            .clip(CircleShape)
+                            .clickable { onCopy() },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            Icons.Outlined.ContentCopy,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(17.dp),
+                        )
+                    }
+                }
+            }
+            HorizontalDivider(color = MuseTones.hairline)
+            if (body.isNotBlank()) {
+                Text(
+                    text = body,
                     fontSize = 13.5.sp,
                     lineHeight = 19.sp,
                     fontFamily = FontFamily.Monospace,
                     color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.padding(16.dp),
+                    softWrap = !horizontalScrollBody,
+                    modifier = Modifier
+                        .then(
+                            if (horizontalScrollBody) {
+                                Modifier.horizontalScroll(rememberScrollState())
+                            } else {
+                                Modifier
+                            },
+                        )
+                        .padding(16.dp),
+                )
+            }
+            if (meta.isNotEmpty()) {
+                Text(
+                    text = meta.joinToString("  ·  "),
+                    fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(
+                        start = 16.dp,
+                        end = 16.dp,
+                        bottom = 12.dp,
+                        top = if (body.isBlank()) 12.dp else 0.dp,
+                    ),
                 )
             }
         }
@@ -1096,7 +1154,7 @@ private fun HermesApprovalsPane(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(
-                    text = ev.summary.ifBlank { ev.tool },
+                    text = io.github.nanomuse.server.HermesToolText.clean(ev.summary).ifBlank { ev.tool },
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurface,

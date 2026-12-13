@@ -732,3 +732,147 @@ data class HermesFeedPostsSnapshot(
     }
 }
 
+
+/**
+ * Turns raw tool payloads into text a person can read. Hermes tools report
+ * args/output as JSON (`{"command": "...", "timeout": 30}`,
+ * `{"output": "line1\nline2", "exit_code": 0}`); showing that verbatim —
+ * escaped quotes, literal \n and all — is what made the activity detail
+ * unreadable. Everything user-facing goes through here.
+ */
+object HermesToolText {
+    /** `\\n`/`\\t`/`\\"` literals become the real characters. */
+    fun unescape(raw: String): String {
+        if (!raw.contains('\\')) return raw
+        val sentinel = '\u0001'
+        return raw
+            .replace("\\\\", sentinel.toString())
+            .replace("\\n", "\n")
+            .replace("\\r", "\n")
+            .replace("\\t", "\t")
+            .replace("\\\"", "\"")
+            .replace("\\'", "'")
+            .replace(sentinel, '\\')
+    }
+
+    private fun parseObject(raw: String): JSONObject? {
+        val trimmed = raw.trim()
+        if (!trimmed.startsWith("{")) return null
+        return runCatching { JSONObject(trimmed) }.getOrNull()
+    }
+
+    private fun fieldText(obj: JSONObject, vararg keys: String): String? {
+        for (key in keys) {
+            if (!obj.has(key) || obj.isNull(key)) continue
+            val value = obj.opt(key) ?: continue
+            val text = when (value) {
+                is String -> value
+                is JSONObject, is JSONArray -> continue
+                else -> value.toString()
+            }
+            if (text.isNotBlank()) return unescape(text)
+        }
+        return null
+    }
+
+    /** Human text for a summary/output blob; never raw JSON when avoidable. */
+    fun clean(raw: String): String {
+        val trimmed = raw.trim()
+        if (trimmed.isEmpty()) return ""
+        val obj = parseObject(trimmed)
+        if (obj != null) {
+            fieldText(obj, "output", "summary", "result", "text", "message", "content", "error")
+                ?.let { return it.trim() }
+            // No obvious prose field: readable key: value lines, nulls dropped.
+            val lines = obj.keys().asSequence()
+                .filter { !obj.isNull(it) }
+                .mapNotNull { key ->
+                    val value = obj.opt(key) ?: return@mapNotNull null
+                    val text = when (value) {
+                        is String -> unescape(value)
+                        is JSONObject, is JSONArray -> return@mapNotNull null
+                        else -> value.toString()
+                    }
+                    if (text.isBlank()) null else "$key: $text"
+                }
+                .toList()
+            if (lines.isNotEmpty()) return lines.joinToString("\n")
+            return ""
+        }
+        if (trimmed.startsWith("[")) {
+            runCatching { JSONArray(trimmed) }.getOrNull()?.let { arr ->
+                val parts = (0 until arr.length()).mapNotNull { i ->
+                    val value = arr.opt(i) ?: return@mapNotNull null
+                    when (value) {
+                        is String -> unescape(value).takeIf { it.isNotBlank() }
+                        is JSONObject -> clean(value.toString()).takeIf { it.isNotBlank() }
+                        else -> value.toString()
+                    }
+                }
+                if (parts.isNotEmpty()) return parts.joinToString("\n")
+            }
+        }
+        return unescape(trimmed)
+    }
+
+    data class Parsed(val body: String, val meta: List<String>)
+
+    private fun metaOf(obj: JSONObject, exclude: Set<String>): List<String> =
+        obj.keys().asSequence()
+            .filter { it !in exclude && !obj.isNull(it) }
+            .mapNotNull { key ->
+                val value = obj.opt(key) ?: return@mapNotNull null
+                when (value) {
+                    is JSONObject, is JSONArray -> null
+                    is String -> if (value.isBlank() || value.length > 80) null
+                        else "$key: ${unescape(value)}"
+                    else -> "$key: $value"
+                }
+            }
+            .toList()
+
+    /** Args: the command (or closest human field) as body, rest as metadata. */
+    fun parseArgs(argsJson: String): Parsed {
+        val obj = parseObject(argsJson) ?: return Parsed(clean(argsJson), emptyList())
+        val bodyKeys = listOf(
+            "command", "cmd", "script", "code", "query", "prompt",
+            "path", "file_path", "url", "text", "content",
+        )
+        for (key in bodyKeys) {
+            fieldText(obj, key)?.let { body ->
+                return Parsed(body.trim(), metaOf(obj, setOf(key)))
+            }
+        }
+        return Parsed(clean(argsJson), emptyList())
+    }
+
+    /** Output: the output text as body, exit_code/error/etc as metadata. */
+    fun parseOutput(output: String): Parsed {
+        val obj = parseObject(output) ?: return Parsed(clean(output), emptyList())
+        val body = fieldText(obj, "output", "result", "text", "message", "content")
+        if (body != null) {
+            return Parsed(
+                body.trim(),
+                metaOf(obj, setOf("output", "result", "text", "message", "content")),
+            )
+        }
+        return Parsed(clean(output), emptyList())
+    }
+
+    /**
+     * A step title a person can scan. Servers often put the whole shell
+     * command in the title; that belongs in the command card, not the
+     * headline, so long/command-like titles collapse to the tool name.
+     */
+    fun shortTitle(tool: String, title: String, command: String = ""): String {
+        val cleaned = clean(title).lineSequence().firstOrNull()?.trim().orEmpty()
+        val toolLabel = tool.replace('_', ' ').replace('-', ' ')
+            .trim().ifBlank { "Tool" }
+            .replaceFirstChar { it.uppercase() }
+        val commandLike = cleaned.length > 72 ||
+            cleaned.contains(" && ") || cleaned.contains(" | ") ||
+            cleaned.contains("; ") || cleaned.contains("$(") ||
+            (command.isNotBlank() && cleaned == command.lineSequence().firstOrNull()?.trim())
+        return if (cleaned.isBlank() || commandLike) toolLabel else cleaned
+    }
+}
