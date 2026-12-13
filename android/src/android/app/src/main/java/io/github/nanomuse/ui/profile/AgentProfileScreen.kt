@@ -2,7 +2,6 @@ package io.github.nanomuse.ui.profile
 
 import android.content.Intent
 import android.net.Uri
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -23,14 +22,14 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.outlined.List
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.DesktopWindows
 import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.Fingerprint
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Payments
@@ -69,8 +68,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -81,6 +83,7 @@ import com.openminis.app.data.repository.ChatRepository
 import com.openminis.app.scheduled.ScheduledTask
 import com.openminis.app.scheduled.ScheduledTaskStore
 import com.openminis.app.ui.scheduled.formatScheduleSummary
+import com.openminis.app.ui.theme.ChatColors
 import io.github.nanomuse.guard.Grant
 import io.github.nanomuse.guard.Grants
 import io.github.nanomuse.guard.RiskClass
@@ -94,6 +97,7 @@ import io.github.nanomuse.ui.avatar.rememberOwnClipChooser
 import io.github.nanomuse.ui.home.MuseRoundButton
 import io.github.nanomuse.ui.home.MuseTones
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import java.text.DateFormat
 import java.util.Calendar
@@ -790,8 +794,25 @@ private fun HermesTurnDetailContent(
     turn: io.github.nanomuse.server.HermesActivityTurn,
     onOpenChat: () -> Unit,
 ) {
+    var selectedStep by remember(turn.id) {
+        mutableStateOf<io.github.nanomuse.server.HermesActivityToolCall?>(null)
+    }
+    val step = selectedStep
+    if (step != null) {
+        HermesStepDetailContent(step = step, onBack = { selectedStep = null })
+        return
+    }
+
     val isCompleted = !turn.status.equals("running", ignoreCase = true)
     val millis = parseHermesMillis(turn.ts)
+    // Muse's sheet counts up while the turn runs.
+    var nowMs by remember(turn.id) { mutableStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(turn.id, isCompleted) {
+        while (!isCompleted) {
+            delay(1000)
+            nowMs = System.currentTimeMillis()
+        }
+    }
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -804,40 +825,45 @@ private fun HermesTurnDetailContent(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Surface(
-                color = if (isCompleted) Color(0xFF173A26) else Color(0xFF1A3A6E),
+                color = ChatColors.userBubble,
                 shape = RoundedCornerShape(8.dp),
             ) {
                 Text(
-                    text = if (isCompleted) "Completed" else "Running",
-                    color = if (isCompleted) Color(0xFF34D399) else Color(0xFF72B4FF),
-                    fontSize = 12.5.sp,
+                    text = if (isCompleted) "Completed" else "Pending",
+                    color = ChatColors.onUserBubble,
+                    fontSize = 13.sp,
                     fontWeight = FontWeight.Medium,
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                 )
             }
             Spacer(Modifier.weight(1f))
             if (millis != null) {
+                val elapsedSec = ((nowMs - millis).coerceAtLeast(0) / 1000)
                 Text(
-                    text = timeLabel(millis),
-                    fontSize = 13.sp,
+                    text = if (isCompleted) {
+                        timeLabel(millis)
+                    } else {
+                        "%02d:%02d".format(elapsedSec / 60, elapsedSec % 60)
+                    },
+                    fontSize = 14.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(16.dp))
         Text(
             text = turn.title.ifBlank { turn.sessionTitle.ifBlank { "Task" } },
-            fontSize = 22.sp,
-            lineHeight = 28.sp,
+            fontSize = 25.sp,
+            lineHeight = 31.sp,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface,
         )
         if (turn.subtitle.isNotBlank()) {
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(8.dp))
             Text(
                 text = turn.subtitle,
-                fontSize = 14.5.sp,
-                lineHeight = 20.sp,
+                fontSize = 16.sp,
+                lineHeight = 22.sp,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.88f),
             )
         }
@@ -853,117 +879,70 @@ private fun HermesTurnDetailContent(
             )
         }
         if (turn.steps.isNotEmpty()) {
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(22.dp))
             Text(
                 text = (turn.sessionTitle.ifBlank { "MAIN" }).uppercase(),
-                fontSize = 12.5.sp,
+                fontSize = 13.sp,
                 fontWeight = FontWeight.SemiBold,
                 letterSpacing = 0.6.sp,
                 color = MaterialTheme.colorScheme.onSurface,
             )
-            Spacer(Modifier.height(12.dp))
-            var expandedStepKey by remember(turn.id) { mutableStateOf<String?>(null) }
-            turn.steps.forEachIndexed { idx, step ->
-                val stepKey = step.id.ifBlank { "$idx" }
-                val expanded = expandedStepKey == stepKey
-                Surface(
-                    color = if (expanded) MuseTones.fill.copy(alpha = 0.65f) else Color.Transparent,
-                    shape = RoundedCornerShape(12.dp),
+            Spacer(Modifier.height(14.dp))
+            turn.steps.forEachIndexed { idx, stepItem ->
+                Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 3.dp)
                         .clip(RoundedCornerShape(12.dp))
-                        .clickable { expandedStepKey = if (expanded) null else stepKey },
+                        .clickable { selectedStep = stepItem }
+                        .padding(vertical = 7.dp),
                 ) {
-                    Column(modifier = Modifier.padding(horizontal = 8.dp, vertical = 7.dp)) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.Top,
-                        ) {
-                            Icon(
-                                imageVector = Icons.Filled.Check,
-                                contentDescription = null,
-                                tint = Color(0xFF22C55E),
-                                modifier = Modifier
-                                    .padding(top = 2.dp)
-                                    .size(16.dp),
-                            )
-                            Spacer(Modifier.width(12.dp))
-                            Column(Modifier.weight(1f)) {
-                                Text(
-                                    text = step.title.ifBlank { step.tool },
-                                    fontSize = 14.5.sp,
-                                    lineHeight = 20.sp,
-                                    fontWeight = FontWeight.Medium,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                )
-                                val detail = step.summary.ifBlank { step.tool }
-                                if (detail.isNotBlank() && detail != step.title) {
-                                    Spacer(Modifier.height(2.dp))
-                                    Text(
-                                        text = detail,
-                                        fontSize = 13.5.sp,
-                                        lineHeight = 18.sp,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        maxLines = if (expanded) 10 else 2,
-                                        overflow = TextOverflow.Ellipsis,
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Icon(
+                            imageVector = Icons.Filled.Check,
+                            contentDescription = null,
+                            tint = Color(0xFF22C55E),
+                            modifier = Modifier
+                                .padding(top = 2.dp)
+                                .size(18.dp),
+                        )
+                        if (idx < turn.steps.lastIndex) {
+                            // Muse's dotted connector between steps.
+                            Column(
+                                modifier = Modifier.padding(top = 4.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                            ) {
+                                repeat(4) {
+                                    Box(
+                                        Modifier
+                                            .size(2.5.dp)
+                                            .clip(CircleShape)
+                                            .background(MuseTones.hairline),
                                     )
                                 }
                             }
-                            Spacer(Modifier.width(6.dp))
-                            Icon(
-                                imageVector = if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(18.dp),
-                            )
                         }
-                        AnimatedVisibility(visible = expanded) {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(start = 28.dp, top = 8.dp, end = 4.dp, bottom = 2.dp),
-                                verticalArrangement = Arrangement.spacedBy(6.dp),
-                            ) {
-                                Text(
-                                    text = "${step.tool} · ${step.status.name.lowercase()}",
-                                    fontSize = 12.sp,
-                                    fontWeight = FontWeight.Medium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                                if (step.argsJson.isNotBlank()) {
-                                    Surface(
-                                        color = MuseTones.canvas.copy(alpha = 0.7f),
-                                        shape = RoundedCornerShape(8.dp),
-                                        modifier = Modifier.fillMaxWidth(),
-                                    ) {
-                                        Text(
-                                            text = step.argsJson,
-                                            fontSize = 11.5.sp,
-                                            lineHeight = 16.sp,
-                                            fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            modifier = Modifier.padding(8.dp),
-                                        )
-                                    }
-                                }
-                                if (step.output.isNotBlank()) {
-                                    Surface(
-                                        color = MuseTones.canvas.copy(alpha = 0.7f),
-                                        shape = RoundedCornerShape(8.dp),
-                                        modifier = Modifier.fillMaxWidth(),
-                                    ) {
-                                        Text(
-                                            text = step.output,
-                                            fontSize = 11.5.sp,
-                                            lineHeight = 16.sp,
-                                            fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            modifier = Modifier.padding(8.dp),
-                                        )
-                                    }
-                                }
-                            }
+                    }
+                    Spacer(Modifier.width(14.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            text = stepItem.title.ifBlank { stepItem.tool },
+                            fontSize = 15.5.sp,
+                            lineHeight = 21.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                        val detail = stepItem.summary.ifBlank { stepItem.tool }
+                        if (detail.isNotBlank() && detail != stepItem.title) {
+                            Spacer(Modifier.height(2.dp))
+                            Text(
+                                text = detail,
+                                fontSize = 14.sp,
+                                lineHeight = 19.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
                         }
                     }
                 }
@@ -975,6 +954,120 @@ private fun HermesTurnDetailContent(
             modifier = Modifier.fillMaxWidth(),
         ) {
             Text("Buka percakapan")
+        }
+    }
+}
+
+/** One step opened full-screen inside the sheet, the way Muse's activity rows open. */
+@Composable
+private fun HermesStepDetailContent(
+    step: io.github.nanomuse.server.HermesActivityToolCall,
+    onBack: () -> Unit,
+) {
+    val clipboard = LocalClipboardManager.current
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 20.dp)
+            .padding(bottom = 28.dp),
+    ) {
+        Surface(
+            onClick = onBack,
+            shape = CircleShape,
+            color = MuseTones.fill,
+            modifier = Modifier.size(44.dp),
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Icon(
+                    Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = stringResource(R.string.nm_back),
+                    tint = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+        }
+        Spacer(Modifier.height(18.dp))
+        Text(
+            text = step.title.ifBlank { step.tool },
+            fontSize = 25.sp,
+            lineHeight = 31.sp,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+        if (step.summary.isNotBlank() && step.summary != step.title) {
+            Spacer(Modifier.height(12.dp))
+            Text(
+                text = step.summary,
+                fontSize = 16.sp,
+                lineHeight = 23.sp,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.9f),
+            )
+        }
+        if (step.argsJson.isNotBlank()) {
+            Spacer(Modifier.height(18.dp))
+            Surface(
+                color = MuseTones.canvas,
+                shape = RoundedCornerShape(16.dp),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Column {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 16.dp, end = 8.dp, top = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            text = step.tool,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.weight(1f),
+                        )
+                        Box(
+                            modifier = Modifier
+                                .size(36.dp)
+                                .clip(CircleShape)
+                                .clickable { clipboard.setText(AnnotatedString(step.argsJson)) },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                Icons.Outlined.ContentCopy,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(17.dp),
+                            )
+                        }
+                    }
+                    HorizontalDivider(color = MuseTones.hairline)
+                    Text(
+                        text = step.argsJson,
+                        fontSize = 13.5.sp,
+                        lineHeight = 19.sp,
+                        fontFamily = FontFamily.Monospace,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.padding(16.dp),
+                    )
+                }
+            }
+        }
+        if (step.output.isNotBlank()) {
+            Spacer(Modifier.height(14.dp))
+            Surface(
+                color = MuseTones.canvas,
+                shape = RoundedCornerShape(16.dp),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(
+                    text = step.output,
+                    fontSize = 13.5.sp,
+                    lineHeight = 19.sp,
+                    fontFamily = FontFamily.Monospace,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.padding(16.dp),
+                )
+            }
         }
     }
 }

@@ -28,7 +28,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.Stop
@@ -48,6 +48,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -70,8 +71,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.mikepenz.markdown.m3.Markdown
 import com.openminis.app.R
+import com.openminis.app.ui.chat.StreamingMarkdownText
 import com.openminis.app.ui.theme.ChatColors
 import io.github.nanomuse.server.HermesServerStore
 import io.github.nanomuse.server.HermesStatus
@@ -110,10 +111,23 @@ fun HermesChatScreen(
     }
     val stream = state.activeStream
 
-    LaunchedEffect(visibleEvents.size, stream?.text?.length) {
+    val nearBottom by remember {
+        derivedStateOf {
+            val info = listState.layoutInfo
+            val lastVisible = info.visibleItemsInfo.lastOrNull()?.index ?: return@derivedStateOf true
+            lastVisible >= info.totalItemsCount - 2
+        }
+    }
+    LaunchedEffect(visibleEvents.size) {
         val total = visibleEvents.size + (if (stream != null) 1 else 0)
-        if (total > 0) {
+        if (total > 0 && (nearBottom || visibleEvents.lastOrNull() is HermesTimelineEvent.User)) {
             listState.animateScrollToItem(total - 1)
+        }
+    }
+    LaunchedEffect(stream?.text?.length, stream?.reasoning?.length) {
+        if (stream != null && nearBottom) {
+            val total = visibleEvents.size + 1
+            listState.scrollToItem(total - 1, Int.MAX_VALUE)
         }
     }
 
@@ -395,7 +409,7 @@ fun HermesChatScreen(
                         Text(
                             text = stringResource(R.string.nm_composer_placeholder),
                             color = ChatColors.secondaryText,
-                            fontSize = 15.sp,
+                            fontSize = 16.sp,
                         )
                     }
                     BasicTextField(
@@ -403,8 +417,8 @@ fun HermesChatScreen(
                         onValueChange = { input = it },
                         textStyle = TextStyle(
                             color = ChatColors.primaryText,
-                            fontSize = 15.sp,
-                            lineHeight = 20.sp,
+                            fontSize = 16.sp,
+                            lineHeight = 22.sp,
                         ),
                         cursorBrush = SolidColor(MuseTones.action),
                         maxLines = 5,
@@ -438,15 +452,15 @@ fun HermesChatScreen(
                             }
                         },
                         shape = CircleShape,
-                        color = if (input.isNotBlank()) MuseTones.action else MuseTones.fill,
+                        color = if (input.isNotBlank()) ChatColors.userBubble else MuseTones.fill,
                         modifier = Modifier.size(38.dp),
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
-                                Icons.AutoMirrored.Filled.Send,
+                                Icons.Filled.ArrowUpward,
                                 contentDescription = stringResource(R.string.nm_server_send),
-                                tint = if (input.isNotBlank()) MaterialTheme.colorScheme.onPrimary else ChatColors.secondaryText,
-                                modifier = Modifier.size(18.dp),
+                                tint = if (input.isNotBlank()) ChatColors.onUserBubble else ChatColors.secondaryText,
+                                modifier = Modifier.size(19.dp),
                             )
                         }
                     }
@@ -466,38 +480,33 @@ private fun HermesEventItem(
         is HermesTimelineEvent.User -> {
             Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
                 Surface(
-                    color = MuseTones.action,
-                    shape = RoundedCornerShape(20.dp, 20.dp, 6.dp, 20.dp),
+                    color = ChatColors.userBubble,
+                    shape = RoundedCornerShape(18.dp),
                     modifier = Modifier.widthIn(max = 316.dp),
                 ) {
                     Text(
                         text = event.text,
-                        color = androidx.compose.ui.graphics.Color.White,
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                        color = ChatColors.onUserBubble,
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            fontSize = 16.5.sp,
+                            lineHeight = 23.sp,
+                        ),
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
                     )
                 }
             }
         }
         is HermesTimelineEvent.Assistant -> {
             if (event.text.isBlank() && event.reasoning.isBlank()) return
-            Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
-                Surface(
-                    color = MuseTones.bubble,
-                    shape = RoundedCornerShape(20.dp, 20.dp, 20.dp, 6.dp),
-                    modifier = Modifier.widthIn(max = 336.dp),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        if (event.reasoning.isNotBlank()) {
-                            ReasoningFold(reasoning = event.reasoning, initiallyExpanded = false)
-                        }
-                        if (event.text.isNotBlank()) {
-                            Markdown(content = event.text)
-                        }
-                    }
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                if (event.reasoning.isNotBlank()) {
+                    ReasoningFold(reasoning = event.reasoning, initiallyExpanded = false)
+                }
+                if (event.text.isNotBlank()) {
+                    StreamingMarkdownText(content = event.text, isStreaming = false)
                 }
             }
         }
@@ -533,7 +542,10 @@ private fun HermesEventItem(
             ) {
                 Text(
                     text = event.text,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        fontSize = 16.5.sp,
+                        lineHeight = 23.sp,
+                    ),
                     color = ChatColors.primaryText,
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
                 )
@@ -572,40 +584,28 @@ private fun HermesEventItem(
 
 @Composable
 private fun HermesStreamingBubble(stream: HermesStream) {
-    Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
-        Surface(
-            color = MuseTones.bubble,
-            shape = RoundedCornerShape(20.dp, 20.dp, 20.dp, 6.dp),
-            modifier = Modifier.widthIn(max = 336.dp),
-        ) {
-            Column(
-                modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                if (stream.reasoning.isNotBlank()) {
-                    ReasoningFold(reasoning = stream.reasoning, initiallyExpanded = !stream.ended && stream.text.isBlank())
-                }
-                if (stream.text.isNotBlank()) {
-                    Markdown(content = stream.text)
-                } else {
-                    TypingDotsRow()
-                }
-            }
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        if (stream.reasoning.isNotBlank()) {
+            ReasoningFold(reasoning = stream.reasoning, initiallyExpanded = !stream.ended && stream.text.isBlank())
+        }
+        if (stream.text.isNotBlank()) {
+            StreamingMarkdownText(content = stream.text, isStreaming = !stream.ended)
+        } else {
+            TypingDotsRow()
         }
     }
 }
 
 @Composable
 private fun HermesTypingIndicatorBubble() {
-    Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
-        Surface(
-            color = MuseTones.bubble,
-            shape = RoundedCornerShape(20.dp, 20.dp, 20.dp, 6.dp),
-        ) {
-            Box(modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)) {
-                TypingDotsRow()
-            }
-        }
+    Box(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        TypingDotsRow()
     }
 }
 
