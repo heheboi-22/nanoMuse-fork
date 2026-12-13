@@ -41,7 +41,7 @@
 
     <!-- First conversation: the scripted opening (see io.github.nanomuse.onboarding) -->
     <string name="nm_intro_hello">こんにちは、nanoMuse です。あなたのスマートフォンの中に住んでいるアシスタントです。いくつかの用事を代わりに引き受けます。</string>
-    <string name="nm_intro_how_i_work">私の働き方について少し:\n\n- 自分のコンピューター（Linux のサンドボックスとブラウザー）を持っているので、コマンドの実行、ウェブサイトを開くこと、フォームの入力ができます。\n- マウントしてもらったファイルや写真を読んで整理し、リマインダーや予定されたタスクを引き受けます。\n- 重要な操作の前には、必ず先にあなたに確認します。\n- すべてはこの端末上で動きます。メッセージは設定したモデルに送られます。nanoMuse Cloud にサインインしていると、この会話はほかの端末にも同期されます。データ管理でオフにできます。</string>
+    <string name="nm_intro_how_i_work">私の働き方について少し:</string>
     <string name="nm_intro_ask_name">始める前に、あなたのことを何とお呼びすればいいですか？</string>
 
     <!-- First conversation: the name chooser -->
@@ -278,7 +278,7 @@
     <string name="nm_sysfile_about_lead">このファイルについて。</string>
     <string name="nm_sysfile_about_soul">これはエージェントのペルソナです: すべての会話で守ろうとする価値観と習慣、名前、答え方のスタイル。nanoMuse に付属するテンプレートから始まり、エージェントが時間とともに手を入れることがあり、そのときは知らせます。いつでも編集できます。この注記はファイルの一部ではありません。</string>
     <string name="nm_sysfile_about_user">エージェントがあなたについての作業メモとして持つファイルです: 名前、呼ばれ方の好み、タイムゾーン、そして役に立つために必要な文脈：今取り組んでいることなど。会話から少しずつ書き足し、毎回の会話の始めに読みます。エージェントの現時点の理解を映すものなので、不完全だったり古かったりすることがあります。ここで何でも編集でき、エージェントは書かれたことに従います。この注記はファイルの一部ではありません。</string>
-    <string name="nm_sysfile_about_memory">エージェントが会話をまたいで持ち続ける長期的なメモです：覚えておく価値のあることをエージェント自身の言葉で、それにほかのアシスタントから取り込んだものを加えたもの。日々の日記はメモリフォルダの隣にあります。メモリがオンのときは毎回の会話の始めに読まれます。この注記はファイルの一部ではありません。</string>
+    <string name="nm_sysfile_about_memory">エージェントが会話をまたいで持ち続ける長期的なメモです：覚えておく価値のあることをエージェント自身の言葉で、それにほかのアシスタントから取り込んだものを加えたもの。日々の日記はメモリフォルダの隣にあります。メモリがオンのときは毎回の会話の始めに読まれます。この注記はファイルの一部ではありません。.</string>
     <string name="nm_sysfile_about_feed">フィードの方向を決める一段落です: もっと読みたいこと、省くこと、投稿の長さ。毎日のフィードルーティンが書く前に読みます。この注記はファイルの一部ではありません。</string>
     <string name="nm_sysfile_about_heartbeat">エージェントが自分で目を覚ますとき: すべてのルーティンと目標の確認、そのスケジュールと前回の実行結果。ルーティンから生成されるためここでは読み取り専用です。変更は目標 → ルーティンから行ってください。この注記はファイルの一部ではありません。</string>
     <string name="nm_sysfile_edit">編集</string>
@@ -366,7 +366,7 @@
     <string name="nm_avatar_pick_body">いつでもさらに 4 枚描けます。描くまでは今の候補が残ります。</string>
     <string name="nm_avatar_use_this">これにする</string>
     <string name="nm_avatar_use_this_hint">次に、表情（作業中、待機中、完了、おっと）をこの画像からバックグラウンドで描きます。</string>
-    <string name="nm_avatar_footer">画像は端末内のアプリ専用領域にあり、ファイルマネージャーからは開けません。メニューの「ギャラリーに保存」で、顔とその表情、クリップを Pictures と Movies の nanoMuse/avatar にコピーできます。顔 1 つにつきプロバイダから 5 枚の画像を使います: 選んだ 1 枚と 4 つの表情です。</string>
+    <string name="nm_avatar_footer">画像は端末内のアプリ専用領域にあり、ファイルマネージャーからは開けません。メニューの「ギャラリーに保存」で、顔とその表情、クリップを Pictures と Movies の nanoMuse/avatar にコピーできます。顔 1 つにつきプロバイダから 5 枚の画像を使います.</string>
     <string name="nm_own_clip_title">自分の動画</string>
     <string name="nm_own_clip_body">自分の短い動画が待機中の顔として再生され、他の状態でも同じ動画が使われます。H.264 の MP4 または MOV、最長 15 秒、最大 30 MB。無音でループ再生されます。</string>
     <string name="nm_own_clip_on">自分の動画が有効で、すべての状態で再生されます。静止画が使われる場所では描かれた画像がそのまま使われます。「標準の顔」で取り除けます。</string>
@@ -493,11 +493,11 @@
     <string name="nm_media_section_chat">チャットモデル</string>
     <string name="nm_media_chat_footer">既定のモデルグループです。すべての会話、フィード、毎日のルーティンがこれで動きます。</string>
     <string name="nm_media_section_image">画像モデル</string>
-    <string name="nm_media_image_footer">アバターの変更（4 枚の候補と表情）と、チャットで頼んだ画像に使います。一覧はプロバイダがこのキーについて報告したもののうち、描画できるモデルに絞ったものです。Alibaba Cloud Model Studio: qwen-image-3.0（描画と表情。1 枚約 ¥0.18）または Pro。OpenAI: gpt-image-1。OpenAI の images エンドポイントを持つプロバイダならどれでも使えます。</string>
+    <string name="nm_media_image_footer">アバターの変更（4 枚の候補と表情）と、チャットで頼んだ画像に使います。一覧はプロバイダがこのキーについて報告したもののうち、描画できるモデルに絞ったものです。Alibaba Cloud Model Studio.</string>
     <string name="nm_media_image_off">設定するまで、アバターの変更も画像の描画もできません。尋ねればエージェントがそう伝えます。</string>
     <string name="nm_media_need_model">下にモデル名を入力してください</string>
     <string name="nm_media_section_video">動画モデル</string>
-    <string name="nm_media_video_footer">アバターを動かし（状態ごとに短いループクリップ）頼んだクリップも作ります。Alibaba Cloud Model Studio: wan2.2-i2v-flash（推奨、480P で 1 秒 ¥0.10）、ほかの Wan モデル、または MiniMax/MiniMax-H3。一覧にはこのキーで使えるものが表示され、それぞれ Model Studio コンソールのモデルカードで一度有効化が必要です。動画 1 秒ごとに課金され、アバター 1 つは数秒のクリップ 4 本です。</string>
+    <string name="nm_media_video_footer">アバターを動かし（状態ごとに短いループクリップ）頼んだクリップも作ります。Alibaba Cloud Model Studio.</string>
     <string name="nm_media_video_off">任意です。なければアバターは静止したままで、クリップは作れません。</string>
     <string name="nm_media_video_off_option">動画モデルなし</string>
     <string name="nm_media_not_set">未設定</string>
@@ -876,8 +876,8 @@
     <string name="nm_cloud_ev_contribute_default">データ管理: 新規アカウントではオン</string>
     <string name="nm_data_title">データ管理</string>
     <string name="nm_data_improve">nanoMuse の AI モデルの改善に協力する</string>
-    <string name="nm_data_why">オンの間、これらのチャットのテキスト（あなたが書いたこと、モデルの答え、モデルが呼ぶことにしたツール）は、コミュニティ自身のオープンモデルの学習データにも入ります。メモリや SOUL（システムプロンプト）、ツールが返した内容、画像、あなたが誰かは含みません。オフにすると以後は入りません。記録そのものは削除するまで残ります。自分のキーでのターンは記録に入り、学習データには決して入りません。</string>
-    <string name="nm_data_record_why">nanoMuse Cloud は、そのモデルとのチャットの各ターンをまるごと、あなたのアカウントの記録として保持します。モデルに送られた内容、モデルの答え、ツールとツールが返した内容、画像はファイルとして保持します。1.0.7 以降のアプリでは、自分のキーで答えたターンも加わります。これはあなたのデータで、読めるのはあなたの端末とリレーを運用する人だけです。</string>
+    <string name="nm_data_why">オンの間、これらのチャットのテキスト（あなたが書いたこと、モデルの答え、モデルが呼ぶことにしたツール）は、コミュニティ自身のオープンモデルの学習データにも入ります。メモリや SOUL（システムプロンプト）、ツールが返した内容、画像、あなたが誰かは含みません。オフにすると以後は入りません。記録そのものは削除するまで残ります。自分のキーでのターンは記録に入り、学習データには決して入りません。..</string>
+    <string name="nm_data_record_why">nanoMuse Cloud は、そのモデルとのチャットの各ターンをまるごと、あなたのアカウントの記録として保持します。モデルに送られた内容、モデルの答え、ツールとツールが返した内容、画像はファイルとして保持します。1.0.7 以降のアプリでは、自分のキーで答えたターンも加わります。これはあなたのデータで、読めるのはあなたの端末とリレーを運用する人だけです。..</string>
     <string name="nm_data_record_held">記録にはこのアカウントの %1$d ターン（うち %2$d ターンは自分のキー）、画像 %3$d 枚があります。</string>
     <string name="nm_data_record_empty">記録にはこのアカウントの内容がまだありません。</string>
     <string name="nm_data_record_keep_days">このリレーはターンを %1$d 日間保持します。</string>
@@ -973,7 +973,7 @@
     <string name="nm_cloud_tokens_line">累計 %1$s トークン · 今日 %2$s</string>
     <string name="nm_cloud_notice_title">無料、オープンソース、非営利</string>
     <string name="nm_cloud_notice_closing">バグを見つけた、機能がほしい、パッチがある？GitHub のリポジトリへどうぞ。</string>
-    <string name="nm_cloud_notice">nanoMuse は非営利のオープンソースコミュニティプロジェクトです：ずっと無料です。モデルには開発者が負担する無料枠が付き、その後は自分のキーを使います。何も売りません。リレーが保持するものはプライバシーポリシーに書かれ、設定 → データ管理はあなたのものです。アカウントはいつでも削除できます。</string>
+    <string name="nm_cloud_notice">nanoMuse は非営利のオープンソースコミュニティプロジェクトです：ずっと無料です。モデルには開発者が負担する無料枠が付き、その後は自分のキーを使います。何も売りません。リレーが保持するものはプライバシーポリシーに書かれ、設定 → データ管理はあなたのものです。アカウントはいつでも削除できます。.</string>
 
     <!-- nanoMuse: devices on the hub -->
     <string name="nm_hub_channel">デバイスからのメッセージ</string>

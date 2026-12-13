@@ -22,7 +22,7 @@
     <string name="nm_star_action">Dar estrela no GitHub</string>
     <string name="nm_star_later">Agora não</string>
     <string name="nm_star_done">Já dei a estrela</string>
-    <string name="nm_star_signed_in">Bem-vindo. O nanoMuse é gratuito, de código aberto e sem fins lucrativos: um agente pessoal para quem quiser rodá-lo. Se isso vale algo para você, uma estrela no GitHub é como a próxima pessoa vai encontrá-lo.</string>
+    <string name="nm_star_signed_in">Bem-vindo. O nanoMuse é gratuito, de código aberto e sem fins lucrativos: um agente pessoal para quem quiser rodá-lo.</string>
     <plurals name="nm_star_tasks">
         <item quantity="one">%1$d tarefa concluída. Se o nanoMuse ajudou, uma estrela no GitHub diz isso a quem o constrói.</item>
         <item quantity="other">%1$d tarefas concluídas. Se o nanoMuse é útil, uma estrela no GitHub ajuda a próxima pessoa a encontrá-lo.</item>
@@ -35,7 +35,7 @@
     </plurals>
     <string name="nm_star_goal_done">Meta alcançada. Se o nanoMuse ajudou você a chegar lá, uma estrela no GitHub diz isso a quem o constrói.</string>
     <string name="nm_star_new_look">Um rosto novo, desenhado para você. Se gosta do rumo do nanoMuse, uma estrela no GitHub ajuda mais pessoas a encontrá-lo.</string>
-    <string name="nm_star_exhausted">A cota gratuita acabou. Obrigado por chegar até aqui. Se o nanoMuse mereceu, uma estrela no GitHub mantém o projeto à vista para a próxima pessoa.</string>
+    <string name="nm_star_exhausted">A cota gratuita acabou. Obrigado por chegar até aqui.</string>
     <string name="nm_chat_menu_rename">Renomear conversa</string>
 
     <!-- Foreground-service notification title while no tool is running -->
@@ -43,7 +43,7 @@
 
     <!-- First conversation: the scripted opening (see io.github.nanomuse.onboarding) -->
     <string name="nm_intro_hello">Oi, eu sou o nanoMuse, o assistente que mora no seu celular. Deixe comigo algumas das suas tarefas.</string>
-    <string name="nm_intro_how_i_work">Um pouco sobre como eu trabalho:\n\n- Tenho meu próprio computador (um sandbox Linux e um navegador), então posso rodar comandos, abrir sites e preencher formulários.\n- Posso ler e organizar os arquivos e fotos que você montar para mim, e cuidar de lembretes e tarefas agendadas.\n- Antes de qualquer passo que importe, eu pergunto a você primeiro.\n- Tudo roda neste celular. Suas mensagens vão para o modelo que você configurou; com o nanoMuse Cloud, esta conversa também acompanha você nos seus outros aparelhos; em Controles de dados dá para desligar isso.</string>
+    <string name="nm_intro_how_i_work">Um pouco sobre como eu trabalho:</string>
     <string name="nm_intro_ask_name">Antes de começar, como devo chamar você?</string>
 
     <!-- First conversation: the name chooser -->
@@ -88,7 +88,7 @@
     <string name="nm_goals_routines">Rotinas</string>
     <string name="nm_goals_routines_empty">Nada agendado ainda. Uma rotina é algo que eu faço por você em um horário definido, todo dia ou nos dias que você escolher.</string>
     <string name="nm_goals_create">Criar uma meta</string>
-    <string name="nm_goals_create_body">Escolha uma categoria e me conte a meta que você tem em mente. Vou montar um plano com você e ir melhorando conforme avançamos.</string>
+    <string name="nm_goals_create_body">Escolha uma categoria e me conte a meta que você tem em mente.</string>
     <string name="nm_goal_cat_health">Saúde</string>
     <string name="nm_goal_cat_relationships">Relacionamentos</string>
     <string name="nm_goal_cat_finance">Finanças</string>
@@ -205,7 +205,7 @@
     <string name="nm_grants_revoke">Revogar</string>
     <string name="nm_grants_revoke_confirm">Revogar esta aprovação? Na próxima vez que surgir, você será perguntado de novo.</string>
     <string name="nm_risk_remember_money">Lembrar e executar da próxima vez em %1$s</string>
-    <string name="nm_risk_remember_money_note">Confirmado com o bloqueio de tela. Pagamentos neste app ou site passam então a rodar sem cartão; aparecem primeiro em Configurações → Permissões, onde você pode revogar a qualquer momento.</string>
+    <string name="nm_risk_remember_money_note">Confirmado com o bloqueio de tela. Pagamentos neste app ou site passam então a rodar sem cartão.</string>
     <string name="nm_risk_remember_money_needs_lock">Para lembrar pagamentos, defina antes um bloqueio de tela (Configurações → Segurança): lembrar um pagamento é confirmado com ele.</string>
     <string name="nm_risk_lock_title">Confirme que é você</string>
     <string name="nm_risk_lock_subtitle">O nanoMuse vai lembrar as aprovações de pagamento em %1$s e executá-las sem perguntar.</string>
@@ -213,7 +213,7 @@
     <string name="nm_risk_tier_highest">Roda sem perguntar · pagamentos</string>
     <string name="nm_risk_tier_confirm">Lembrado pelo cartão · excluir e enviar</string>
     <string name="nm_risk_tier_notice">Roda e depois avisa · instalações</string>
-    <string name="nm_grants_footer_tiers">Agrupadas por importância. Pagamentos vêm primeiro: rodam sem cartão, só no app ou site que você confirmou com o bloqueio de tela. Excluir e enviar foram lembrados pelo cartão com “Sempre permitir para …”. Instalações nunca perguntam; você é avisado depois. Toque em qualquer linha para revogar; na próxima vez que surgir, você será perguntado de novo.</string>
+    <string name="nm_grants_footer_tiers">Agrupadas por importância. Pagamentos vêm primeiro: rodam sem cartão, só no app ou site que você confirmou com o bloqueio de tela.</string>
 
     <!-- 0.1.5: feed -->
     <string name="nm_tab_feed">Feed</string>
@@ -222,7 +222,7 @@
     <string name="nm_feed_prompt">Escreva o feed de hoje.</string>
     <string name="nm_feed_default_preferences">Monte um feed sobre o que me interessa. Curto e direto, fácil de passar os olhos, sem caça-cliques.</string>
     <string name="nm_feed_intro_title">Sobre o feed</string>
-    <string name="nm_feed_intro_desc">Posts curtos que seu agente escreve para você a partir do que lembra: seus arquivos de memória, a última semana do diário, suas metas. A frase abaixo orienta cada post daqui em diante; edite quando quiser.</string>
+    <string name="nm_feed_intro_desc">Posts curtos que seu agente escreve para você a partir do que lembra: seus arquivos de memória, a última semana do diário, suas metas.</string>
     <string name="nm_feed_edit">Editar</string>
     <string name="nm_feed_got_it">Entendi</string>
     <string name="nm_feed_save">Salvar</string>
@@ -246,10 +246,10 @@
     <string name="nm_feed_type_memory">Memória</string>
     <string name="nm_feed_type_note">Nota</string>
     <string name="nm_feed_empty_title">Nada no feed ainda</string>
-    <string name="nm_feed_empty_body">Às %1$s, o feed procura relações entre suas metas e suas anotações recentes. Se encontrar algo útil, você verá um rascunho, uma lista de tarefas ou uma pergunta aqui.</string>
+    <string name="nm_feed_empty_body">Às %1$s, o feed procura relações entre suas metas e suas anotações recentes.</string>
     <string name="nm_feed_nothing_new">Não há nada novo para preparar no momento.</string>
     <string name="nm_feed_empty_how_title">Oriente com uma frase</string>
-    <string name="nm_feed_empty_how_body">Toque nos controles no canto superior direito para me dizer do que quer mais, desligar a rotina diária ou pedir que eu escreva o primeiro dia agora.</string>
+    <string name="nm_feed_empty_how_body">Toque nos controles no canto superior direito para me dizer do que quer mais, desligar a rotina diária ou pedir que eu escreva o primeiro dia agora..</string>
     <string name="nm_feed_card_posted">Adicionado ao seu feed</string>
     <string name="nm_feed_card_open">Abrir</string>
     <string name="nm_feed_day_today">%1$s %2$s</string>
@@ -278,13 +278,13 @@
     <string name="nm_sysfiles_sort_recent">Alterados recentemente</string>
     <string name="nm_sysfiles_sort_toggle">Mudar a ordem</string>
     <string name="nm_sysfiles_open_memory">Abrir memória</string>
-    <string name="nm_sysfiles_footer">Estes arquivos são do agente: quem ele é, o que sabe sobre você, o que lembra, o que escreve para você e quando acorda. Ficam no armazenamento do seu celular; o agente os lê e edita pelo shell em /var/minis/memory, e você pode editar qualquer coisa aqui.</string>
+    <string name="nm_sysfiles_footer">Estes arquivos são do agente: quem ele é, o que sabe sobre você, o que lembra, o que escreve para você e quando acorda.</string>
     <string name="nm_sysfile_about_lead">Sobre este arquivo.</string>
-    <string name="nm_sysfile_about_soul">Esta é a persona do agente: os valores e hábitos que ele tenta manter em toda conversa, seu nome e o estilo em que responde. Começa de um modelo que vem com o nanoMuse; o agente pode refiná-la com o tempo e avisa quando o faz. Você pode editá-la a qualquer momento. Esta nota não faz parte do arquivo.</string>
-    <string name="nm_sysfile_about_user">O agente mantém este arquivo como suas anotações de trabalho sobre você: seu nome, como prefere ser chamado, seu fuso horário e o contexto de que ele precisa para ser útil, como aquilo em que você está trabalhando. Ele o preenche com o tempo a partir das suas conversas e o lê no início de cada uma. Reflete o entendimento atual do agente, então pode estar incompleto ou desatualizado. Você pode editar qualquer coisa aqui, e o agente seguirá o que você escrever. Esta nota não faz parte do arquivo.</string>
-    <string name="nm_sysfile_about_memory">Notas duradouras que o agente guarda entre conversas: o que vale lembrar, nas palavras dele, mais o que você importou de outro assistente. O diário dia a dia fica ao lado, na pasta de memória. Lido no início de toda conversa quando a memória está ligada. Esta nota não faz parte do arquivo.</string>
-    <string name="nm_sysfile_about_feed">Um parágrafo que orienta o feed: do que você quer mais, o que pular, que tamanho os posts devem ter. A rotina diária do feed o lê antes de escrever. Esta nota não faz parte do arquivo.</string>
-    <string name="nm_sysfile_about_heartbeat">Quando o agente acorda por conta própria: cada rotina e cada checagem de meta, com o horário e como foi a última execução. Gerado a partir das rotinas, então aqui é só leitura; altere-as em Metas → Rotinas. Esta nota não faz parte do arquivo.</string>
+    <string name="nm_sysfile_about_soul">Esta é a persona do agente: os valores e hábitos que ele tenta manter em toda conversa, seu nome e o estilo em que responde.</string>
+    <string name="nm_sysfile_about_user">O agente mantém este arquivo como suas anotações de trabalho sobre você.</string>
+    <string name="nm_sysfile_about_memory">Notas duradouras que o agente guarda entre conversas: o que vale lembrar, nas palavras dele, mais o que você importou de outro assistente.</string>
+    <string name="nm_sysfile_about_feed">Um parágrafo que orienta o feed: do que você quer mais, o que pular, que tamanho os posts devem ter.</string>
+    <string name="nm_sysfile_about_heartbeat">Quando o agente acorda por conta própria: cada rotina e cada checagem de meta, com o horário e como foi a última execução.</string>
     <string name="nm_sysfile_edit">Editar</string>
     <string name="nm_sysfile_copy">Copiar conteúdo</string>
     <string name="nm_sysfile_share">Compartilhar</string>
@@ -302,7 +302,7 @@
 
     <!-- 0.1.5: memory import -->
     <string name="nm_import_title">Importar memória</string>
-    <string name="nm_import_intro">Traga o que outro assistente já sabe sobre você. Peça a ele com o prompt abaixo, cole a resposta aqui, e ela é acrescentada ao GLOBAL.md em “Importado”, onde seu agente a lê no início de toda conversa.</string>
+    <string name="nm_import_intro">Traga o que outro assistente já sabe sobre você. Peça a ele com o prompt abaixo, cole a resposta aqui, e ela é acrescentada ao GLOBAL.md em “Importado”, onde seu agente a lê no início de toda conversa...</string>
     <string name="nm_import_step1">Pergunte ao seu outro assistente</string>
     <string name="nm_import_step2">Cole a resposta</string>
     <string name="nm_import_prompt">Por favor, reúna tudo o que você lembra sobre mim em uma lista concisa de tópicos: quem eu sou, como prefiro ser chamado, onde moro e meu fuso horário, o que faço, no que estou trabalhando agora, minhas preferências e hábitos, e qualquer coisa que lhe pediram para sempre ou nunca fazer. Texto simples, sem títulos, sem segredos ou senhas.</string>
@@ -341,7 +341,7 @@
     <string name="nm_avatar_moods_partial">%1$d de %2$d humores desenhados; os demais usam a imagem principal.</string>
     <string name="nm_avatar_retry">Tentar de novo</string>
     <string name="nm_avatar_describe_title">Descreva um rosto novo</string>
-    <string name="nm_avatar_describe_body">Uma frase basta: o que é, o que veste, que sensação passa. Escolha um estilo, e seu modelo de imagem desenha quatro opções.</string>
+    <string name="nm_avatar_describe_body">Uma frase basta: o que é, o que veste, que sensação passa.</string>
     <string name="nm_avatar_preset_moss_name">Mensageiro de musgo</string>
     <string name="nm_avatar_preset_moss_description">um pequeno mensageiro coberto de musgo, com orelhas de folha e bolsa de lona sem marcas</string>
     <string name="nm_avatar_preset_tide_name">Inventor das marés</string>
@@ -370,10 +370,10 @@
     <string name="nm_avatar_pick_body">Você pode desenhar mais quatro quando quiser; os antigos ficam guardados até lá.</string>
     <string name="nm_avatar_use_this">Usar este</string>
     <string name="nm_avatar_use_this_hint">Os humores (trabalhando, esperando, concluído, ops) são desenhados a partir dele em seguida, em segundo plano.</string>
-    <string name="nm_avatar_footer">As imagens ficam no armazenamento próprio do app neste celular, que nenhum gerenciador de arquivos abre. “Salvar na galeria”, no menu, copia o rosto, seus humores e seus clipes para Pictures e Movies em nanoMuse/avatar. Cada rosto custa cinco imagens do seu provedor: a que você escolheu mais quatro humores.</string>
+    <string name="nm_avatar_footer">As imagens ficam no armazenamento próprio do app neste celular, que nenhum gerenciador de arquivos abre.</string>
     <string name="nm_own_clip_title">Seu próprio clipe</string>
-    <string name="nm_own_clip_body">Um vídeo curto seu toca como o rosto em repouso, e os outros humores recorrem a ele. MP4 ou MOV com vídeo H.264, de até 15 segundos e 30 MB; toca sem som, em repetição.</string>
-    <string name="nm_own_clip_on">Seu clipe está ativo e toca em todos os humores; onde uma imagem parada é mostrada, as desenhadas continuam em uso. “Rosto padrão” o remove.</string>
+    <string name="nm_own_clip_body">Um vídeo curto seu toca como o rosto em repouso, e os outros humores recorrem a ele.</string>
+    <string name="nm_own_clip_on">Seu clipe está ativo e toca em todos os humores; onde uma imagem parada é mostrada, as desenhadas continuam em uso.</string>
     <string name="nm_own_clip_local">O clipe fica neste telefone. Não é enviado ao nanoMuse Cloud nem sincronizado com seus outros dispositivos.</string>
     <string name="nm_own_clip_choose">Escolher um clipe</string>
     <string name="nm_own_clip_replace">Substituir o clipe</string>
@@ -418,15 +418,15 @@
     <string name="nm_version_failed">Não foi possível verificar, toque para tentar de novo</string>
     <string name="nm_appearance_section_home">Início</string>
     <string name="nm_appearance_header_model_title">Mostrar o modelo sob o nome</string>
-    <string name="nm_appearance_header_model_footer">O Muse mostra só o nome. Ligue isto para ver o grupo de modelos e provedor · modelo embaixo; toque neles para trocar. Desligado, o modelo fica em ••• → Modelo e em Configurações.</string>
+    <string name="nm_appearance_header_model_footer">O Muse mostra só o nome. Ligue isto para ver o grupo de modelos e provedor · modelo embaixo; toque neles para trocar.</string>
     <string name="nm_appearance_section_chat">Conversa</string>
     <string name="nm_appearance_steps_title">Mostrar os passos do agente</string>
-    <string name="nm_appearance_steps_footer">Desligado, a conversa mostra só as respostas, e a linha sob o rosto diz o que o agente está fazendo agora. Ligado, cada passo aparece na conversa: cada ferramenta usada, o raciocínio e uma barra sobre o campo de mensagem que abre os detalhes do passo.</string>
+    <string name="nm_appearance_steps_footer">Desligado, a conversa mostra só as respostas, e a linha sob o rosto diz o que o agente está fazendo agora.</string>
     <string name="nm_chat_menu_model">Modelo</string>
     <string name="nm_model_switched">Trocado para %1$s nesta conversa</string>
     <string name="nm_model_switched_sticky">Trocado para %1$s; novas conversas também o usam</string>
     <string name="nm_picker_more_models">Mais modelos na sua conta</string>
-    <string name="nm_picker_more_models_note">Fora do menu, mas utilizáveis com sua conta; cobrados como o modelo mais próximo do menu. A tela é lida com um destes só quando você o escolhe.</string>
+    <string name="nm_picker_more_models_note">Fora do menu, mas utilizáveis com sua conta; cobrados como o modelo mais próximo do menu.</string>
     <string name="nm_attach_commands">Comandos</string>
     <string name="nm_composer_placeholder">Mensagem</string>
 
@@ -493,15 +493,15 @@
 
     <!-- 0.1.10 · Motion -->
     <string name="nm_media_title">Modelos de imagem e vídeo</string>
-    <string name="nm_media_intro">Três modelos, cada um escolhido por conta própria: o modelo de chat com que você conversa, um modelo de imagem para o avatar e as imagens, e um modelo de vídeo que faz o avatar se mover. Uma chave do Alibaba Cloud Model Studio cobre os três.</string>
+    <string name="nm_media_intro">Três modelos, cada um escolhido por conta própria.</string>
     <string name="nm_media_section_chat">Modelo de chat</string>
     <string name="nm_media_chat_footer">O grupo de modelos padrão. Toda conversa, o feed e as rotinas diárias rodam nele.</string>
     <string name="nm_media_section_image">Modelo de imagem</string>
-    <string name="nm_media_image_footer">Mudanças de avatar, as quatro opções e as poses, e qualquer imagem que você pedir na conversa. A lista é o que seu provedor informa para esta chave, filtrada para modelos que desenham. Alibaba Cloud Model Studio: qwen-image-3.0 (desenha e posa; ¥0,18 por imagem) ou o nível Pro. OpenAI: gpt-image-1. Qualquer provedor com o endpoint de imagens da OpenAI funciona.</string>
+    <string name="nm_media_image_footer">Mudanças de avatar, as quatro opções e as poses, e qualquer imagem que você pedir na conversa.</string>
     <string name="nm_media_image_off">Até definir um, o avatar não pode ser mudado e nenhuma imagem pode ser desenhada. O agente avisará se você pedir.</string>
     <string name="nm_media_need_model">Digite o nome de um modelo abaixo</string>
     <string name="nm_media_section_video">Modelo de vídeo</string>
-    <string name="nm_media_video_footer">Faz o avatar se mover (um clipe curto em loop para cada estado) e qualquer clipe que você pedir. Alibaba Cloud Model Studio: wan2.2-i2v-flash (recomendado, ¥0,10 por segundo em 480P), outro modelo Wan ou MiniMax/MiniMax-H3; a lista mostra os que esta chave pode usar, cada um ativado uma vez na página do modelo no console do Model Studio. Cobrado por segundo de vídeo; um avatar leva quatro clipes de alguns segundos.</string>
+    <string name="nm_media_video_footer">Faz o avatar se mover (um clipe curto em loop para cada estado) e qualquer clipe que você pedir.</string>
     <string name="nm_media_video_off">Opcional. Sem um, o avatar fica parado e nenhum clipe pode ser feito.</string>
     <string name="nm_media_video_off_option">Sem modelo de vídeo</string>
     <string name="nm_media_not_set">Não definido</string>
@@ -529,9 +529,9 @@
     <string name="nm_hands_on">Ligado</string>
     <string name="nm_hands_off">Desligado</string>
     <string name="nm_hands_this_phone">este celular</string>
-    <string name="nm_hands_intro">Para apps sem API, ele usa o celular como você: uma captura de tela, depois toques, digitação e deslizes. Skills, comandos e o navegador vêm primeiro; a tela é o último recurso. Desligado até você ligar.</string>
+    <string name="nm_hands_intro">Para apps sem API, ele usa o celular como você: uma captura de tela, depois toques, digitação e deslizes.</string>
     <string name="nm_hands_switch">Deixar o agente usar a tela</string>
-    <string name="nm_hands_switch_footer">Enquanto trabalha, uma cápsula no topo da tela mostra cada passo e um botão Parar. Logins, senhas e códigos ficam sempre com você.</string>
+    <string name="nm_hands_switch_footer">Enquanto trabalha, uma cápsula no topo da tela mostra cada passo e um botão Parar.</string>
     <string name="nm_hands_preview_show">Ver tela</string>
     <string name="nm_hands_preview_hide">Ocultar</string>
     <string name="nm_hands_preview_pause">Pausar</string>
@@ -542,8 +542,8 @@
     <string name="nm_hands_preview_wait">Aguardando a tela em segundo plano</string>
     <string name="nm_hands_wireless_title">Configurar a tela em segundo plano</string>
     <string name="nm_hands_wireless_settings">Abrir as configurações do telefone</string>
-    <string name="nm_hands_wireless_prepare">Conecte o telefone ao Wi-Fi e ative a depuração sem fio nas opções do desenvolvedor. Se não encontrar essas opções, toque sete vezes em Número da versão em Sobre o telefone.</string>
-    <string name="nm_hands_wireless_pair_help">Em Depuração sem fio, toque em Parear dispositivo com código de pareamento. Mantenha a caixa de diálogo aberta em tela dividida e digite aqui a porta e o código de seis dígitos.</string>
+    <string name="nm_hands_wireless_prepare">Conecte o telefone ao Wi-Fi e ative a depuração sem fio nas opções do desenvolvedor.</string>
+    <string name="nm_hands_wireless_pair_help">Em Depuração sem fio, toque em Parear dispositivo com código de pareamento.</string>
     <string name="nm_hands_wireless_connect_help">Digite a porta após os dois-pontos na página principal de Depuração sem fio. A caixa de diálogo de pareamento mostra uma porta diferente.</string>
     <string name="nm_hands_wireless_auto_port">Deixe em branco para procurar a porta neste telefone.</string>
     <string name="nm_hands_wireless_code">Código de pareamento de seis dígitos</string>
@@ -553,7 +553,7 @@
     <string name="nm_hands_wireless_pair_error">Falha no pareamento. Abra um novo código e confira a porta.</string>
     <string name="nm_hands_wireless_connect_error">Não foi possível conectar. Confira a depuração sem fio e a porta na página principal.</string>
     <string name="nm_hands_wireless_notification">Inserir o código pela notificação</string>
-    <string name="nm_hands_wireless_notification_help">Abra o código de pareamento nas configurações do sistema e responda aqui com os seis dígitos. Para especificar a porta, digite a porta antes do código, separada por um espaço.</string>
+    <string name="nm_hands_wireless_notification_help">Abra o código de pareamento nas configurações do sistema e responda aqui com os seis dígitos.</string>
     <string name="nm_hands_wireless_notification_disabled">As notificações estão indisponíveis. Permita o envio nas configurações ou digite aqui o código em tela dividida.</string>
     <string name="nm_hands_wireless_notification_again">Nenhum código válido foi recebido. Solicite outra notificação ou digite o código aqui.</string>
     <string name="nm_hands_wireless_forget">Esquecer este pareamento</string>
@@ -562,7 +562,7 @@
     <string name="nm_hands_background_screen">Tela em segundo plano</string>
     <string name="nm_hands_background_detail">O assistente usa um aplicativo compatível em uma tela separada enquanto você continua usando o celular. A tarefa termina se você precisar assumir o controle.</string>
     <string name="nm_hands_background_unsupported">Requer Android 14 ou posterior e um celular que abra aplicativos em uma tela secundária.</string>
-    <string name="nm_hands_background_input_rejected">O Android não conseguiu enviar comandos ao aplicativo em segundo plano. Verifique as permissões de entrada por depuração ou assuma o controle no celular.</string>
+    <string name="nm_hands_background_input_rejected">O Android não conseguiu enviar comandos ao aplicativo em segundo plano.</string>
     <string name="nm_hands_background_protected">Esta tela precisa da sua atenção. Abra o aplicativo.</string>
     <string name="nm_hands_background_secret">Abra o aplicativo e insira os dados confidenciais por conta própria.</string>
     <string name="nm_hands_status_off">Desligado; o agente avisará quando uma tarefa precisar da tela</string>
@@ -571,7 +571,7 @@
     <string name="nm_hands_status_working">Trabalhando na tela agora</string>
     <string name="nm_hands_stop_run">Parar o que ele está fazendo</string>
     <string name="nm_hands_section_needs">Do que ele precisa</string>
-    <string name="nm_hands_needs_footer">O serviço de acessibilidade tira a captura de tela e executa os gestos; ele não lê o conteúdo da tela. Sobrepor a outros apps é para a cápsula.</string>
+    <string name="nm_hands_needs_footer">O serviço de acessibilidade tira a captura de tela e executa os gestos; ele não lê o conteúdo da tela.</string>
     <string name="nm_hands_need_a11y">Serviço de acessibilidade</string>
     <string name="nm_hands_need_a11y_fix">Ative o nanoMuse em Apps instalados nas configurações de acessibilidade</string>
     <string name="nm_hands_need_overlay">Sobrepor a outros apps</string>
@@ -585,7 +585,7 @@
     <string name="nm_hands_need_ok">Pronto</string>
     <string name="nm_hands_need_set_up">Configurar</string>
     <string name="nm_hands_section_model">Modelo das mãos</string>
-    <string name="nm_hands_model_footer">Cada passo envia uma captura de tela a este modelo; é uma configuração separada do modelo de chat. Modelos de visão menores servem bem aqui e custam menos. Um modelo do catálogo mais amplo do Cloud só é usado quando você o escolhe.</string>
+    <string name="nm_hands_model_footer">Cada passo envia uma captura de tela a este modelo; é uma configuração separada do modelo de chat.</string>
     <string name="nm_hands_why_chosen">escolhido aqui</string>
     <string name="nm_hands_why_default">o padrão das mãos com sua própria chave</string>
     <string name="nm_hands_why_chat">o modelo de chat que você escolheu</string>
@@ -642,7 +642,7 @@
     <!-- Reach (0.1.13): the phone drives your computer -->
     <string name="nm_pc_title">Computadores</string>
     <string name="nm_pc_none_short">Nenhum</string>
-    <string name="nm_pc_intro">Diga aqui, feito no seu computador: um comando, um arquivo, uma página no navegador dele, uma olhada na tela dele, ou uma tarefa inteira para o nanoMuse de lá. O celular comanda o computador, nunca o contrário; toda aprovação é decidida aqui primeiro.</string>
+    <string name="nm_pc_intro">Diga aqui, feito no seu computador: um comando, um arquivo, uma página no navegador dele, uma olhada na tela dele, ou uma tarefa inteira para o nanoMuse de lá.</string>
     <string name="nm_pc_hub_title">O jeito fácil: nanoMuse Desktop, mesma conta</string>
     <string name="nm_pc_hub_body">Instale o nanoMuse Desktop no computador e entre com a conta deste celular; ele aparece em Conta → Dispositivos em segundos.</string>
     <string name="nm_pc_hub_download">Baixar o nanoMuse Desktop</string>
@@ -650,7 +650,7 @@
     <string name="nm_pc_section_paired">Computadores nesta conta</string>
     <string name="nm_pc_none">Nenhum computador ainda</string>
     <string name="nm_pc_none_footer">Até um computador entrar com esta conta, o agente avisará quando uma tarefa for do seu computador.</string>
-    <string name="nm_pc_paired_footer">Toque em um computador para conferir se ele responde. Um computador que falta aqui quase sempre entrou com outra conta; a dica acima é a certa.</string>
+    <string name="nm_pc_paired_footer">Toque em um computador para conferir se ele responde. Um computador que falta aqui quase sempre entrou com outra conta.</string>
     <string name="nm_pc_last_seen">visto %1$s</string>
     <string name="nm_pc_offline">offline</string>
     <string name="nm_pc_online">online</string>
@@ -664,11 +664,11 @@
     <string name="nm_risk_desc_on_computer">No computador “%1$s”, não neste celular.</string>
     <string name="nm_risk_preview_computer">Comando no computador</string>
     <string name="nm_risk_title_device">Permitir que “%1$s” opere este celular?</string>
-    <string name="nm_risk_desc_device">“%1$s”, outro dispositivo da sua conta, quer %2$s neste celular. O que exatamente está abaixo. “Sempre” deixa esse dispositivo fazer coisas assim aqui sem perguntar; desfaça em Permissões.</string>
+    <string name="nm_risk_desc_device">“%1$s”, outro dispositivo da sua conta, quer %2$s neste celular.</string>
     <string name="nm_risk_preview_device">O que o dispositivo pediu</string>
     <string name="nm_risk_title_scheduled">Permitir que %1$s faça esta etapa em “%2$s”?</string>
-    <string name="nm_risk_desc_scheduled">A tarefa agendada “%1$s” está rodando em “%2$s” e espera sua resposta. A etapa roda lá, não neste celular.</string>
-    <string name="nm_risk_desc_scheduled_app">A tarefa agendada “%1$s” está rodando em “%2$s” e quer agir em %3$s. Ela espera sua resposta; a etapa roda lá, não neste celular.</string>
+    <string name="nm_risk_desc_scheduled">A tarefa agendada “%1$s” está rodando em “%2$s” e espera sua resposta.</string>
+    <string name="nm_risk_desc_scheduled_app">A tarefa agendada “%1$s” está rodando em “%2$s” e quer agir em %3$s.</string>
     <string name="nm_risk_preview_scheduled">A etapa no computador</string>
     <string name="nm_risk_allow_task">Sempre nesta tarefa</string>
     <string name="nm_risk_task_remembered_toast">Guardado em “%1$s”: esta tarefa para de perguntar lá. Revogue em Configurações → Permissões naquele computador.</string>
@@ -683,11 +683,11 @@
     <!-- nanoMuse: the first-run pages -->
     <string name="nm_welcome_tagline">Um agente pessoal de código aberto para todos os seus dispositivos.</string>
     <string name="nm_welcome_email">Entrar (grátis)</string>
-    <string name="nm_welcome_fine_print">Uma conta mantém seus dispositivos juntos e traz o uso gratuito do modelo; nada é cobrado. Sua própria chave de API pode ser adicionada logo depois.</string>
+    <string name="nm_welcome_fine_print">Uma conta mantém seus dispositivos juntos e traz o uso gratuito do modelo; nada é cobrado.</string>
     <string name="nm_setup_source_title">Qual modelo responde?</string>
     <string name="nm_setup_source_sub">Sua conta já traz um. Você também pode adicionar sua própria chave de API e trocar a qualquer momento.</string>
     <string name="nm_setup_source_cloud">Usar o modelo do nanoMuse Cloud</string>
-    <string name="nm_setup_source_cloud_sub">DeepSeek para o chat e Qwen para as mãos, com uma cota gratuita por conta paga pelo desenvolvedor. Nada a configurar.</string>
+    <string name="nm_setup_source_cloud_sub">DeepSeek para o chat e Qwen para as mãos, com uma cota gratuita por conta paga pelo desenvolvedor.</string>
     <string name="nm_setup_source_own_sub">OpenAI, Anthropic, DeepSeek, Bailian e outros endpoints compatíveis com OpenAI. A chave fica neste celular.</string>
     <string name="nm_setup_source_fine_print">Os dois não competem: o modelo do Cloud continua disponível, e cada grupo de modelos escolhe o seu.</string>
     <string name="nm_setup_password_title">Defina uma senha</string>
@@ -700,9 +700,9 @@
     <string name="nm_welcome_feat_hands_sub">Reserva o trem, pede a comida, procura algo em um app; você acompanha e pode parar a qualquer momento</string>
     <string name="nm_welcome_feat_reach">Alcance: seus computadores, daqui</string>
     <string name="nm_welcome_feat_reach_sub">Instale o nanoMuse Desktop em um Mac, Windows ou Linux, entre com a mesma conta e passe trabalho a ele pelo celular</string>
-    <string name="nm_welcome_notice">O nanoMuse é um projeto comunitário de código aberto, sem fins lucrativos: gratuito, para sempre. O modelo vem com uma cota gratuita paga pelo desenvolvedor; depois dela, sua própria chave. Nada é vendido; o que o relay guarda está na política de privacidade, e Configurações → Controles de dados é seu.</string>
+    <string name="nm_welcome_notice">O nanoMuse é um projeto comunitário de código aberto, sem fins lucrativos: gratuito, para sempre.</string>
     <string name="nm_welcome_hands_title">Deixe-o usar seu celular</string>
-    <string name="nm_welcome_hands_sub">Com duas permissões ele pode abrir apps, tocar e digitar por você. Uma cápsula com cada passo e um botão Parar fica na tela; logins, senhas e códigos são sempre seus.</string>
+    <string name="nm_welcome_hands_sub">Com duas permissões ele pode abrir apps, tocar e digitar por você.</string>
     <string name="nm_welcome_hands_turn_on">Ligar</string>
     <string name="nm_welcome_skip">Pular por enquanto</string>
     <string name="nm_welcome_hands_fine_print">Todo o resto funciona sem isso. Elas ficam em Configurações → Mãos quando você quiser.</string>
@@ -729,7 +729,7 @@
     <string name="nm_cloud_server_now">Servidor: %1$s</string>
     <string name="nm_cloud_server_ok">%1$s respondeu: relay %2$s.</string>
     <string name="nm_cloud_server_bad_url">Digite o endereço do relay, como https://relay.example.org.</string>
-    <string name="nm_cloud_server_https">Use https para um servidor fora da sua própria rede. http serve para um endereço privado (10.x, 192.168.x, 172.16-31.x, localhost, um nome .local ou .ts.net).</string>
+    <string name="nm_cloud_server_https">Use https para um servidor fora da sua própria rede. http serve para um endereço privado (10.x, 192.168.x, 172.16-31.x, localhost, um nome .local ou .ts.net)..</string>
     <string name="nm_lan_only_https">http:// sem criptografia só funciona para endereços da sua própria rede (10.x, 172.16-31.x, 192.168.x, nomes .local); use https:// para %1$s.</string>
     <string name="nm_cloud_server_unreachable">Nenhum relay respondeu em %1$s. Confira o endereço e se o relay está rodando.</string>
     <string name="nm_cloud_server_default">Voltar ao nanoMuse Cloud</string>
@@ -739,7 +739,7 @@
 
     <!-- Text-message codes: said on the sign-in screen before asking, and for the relay's phone_region answer -->
     <string name="nm_cloud_sms_region">Códigos por SMS só chegam a números da China continental. Use um endereço de e-mail em vez disso.</string>
-    <string name="nm_cloud_fine_print">O relay guarda um id de conta, um identificador mascarado, contagens de uso e o nome e a aparência do seu agente; o que mais, e o que você pode desligar, está na política de privacidade.</string>
+    <string name="nm_cloud_fine_print">O relay guarda um id de conta, um identificador mascarado, contagens de uso e o nome e a aparência do seu agente.</string>
     <string name="nm_cloud_not_signed_in">Não conectado</string>
     <string name="nm_cloud_not_signed_in_sub">Entre com um número de celular ou um e-mail para uma cota gratuita. Seus próprios provedores ficam como estão.</string>
     <string name="nm_cloud_sign_in">Entrar</string>
@@ -771,9 +771,9 @@
     <string name="nm_cloud_err_account_deleted">Esta conta foi excluída. Entre de novo para começar uma nova.</string>
     <string name="nm_cloud_err_out_of_tokens">A cota acabou.</string>
     <string name="nm_cloud_err_daily_cap">A cota de tokens de hoje acabou; ela volta amanhã.</string>
-    <string name="nm_cloud_err_allowance">A cota gratuita acabou. Convide um amigo (+¥%1$s para cada um de vocês) ou adicione sua própria chave em Configurações → Provedores; o Alibaba Cloud Bailian é o caminho rápido.</string>
-    <string name="nm_cloud_err_allowance_abroad">A cota gratuita acabou. Convide um amigo (+¥%1$s para cada um de vocês) ou adicione sua própria chave em Configurações → Provedores; o OpenRouter é o caminho rápido: uma conta, uma chave, pague pelo uso.</string>
-    <string name="nm_cloud_warn_line">A cota gratuita está quase no fim: restam ¥%1$s de ¥%2$s. Convide um amigo (+¥%3$s para cada um de vocês) ou adicione sua própria chave, ambos em Conta.</string>
+    <string name="nm_cloud_err_allowance">A cota gratuita acabou. Convide um amigo (+¥%1$s para cada um de vocês) ou adicione sua própria chave em Configurações → Provedores.</string>
+    <string name="nm_cloud_err_allowance_abroad">A cota gratuita acabou. Convide um amigo (+¥%1$s para cada um de vocês) ou adicione sua própria chave em Configurações → Provedores.</string>
+    <string name="nm_cloud_warn_line">A cota gratuita está quase no fim: restam ¥%1$s de ¥%2$s.</string>
     <string name="nm_cloud_err_rate_limited">Pedidos demais de uma vez. Um momento, por favor.</string>
     <string name="nm_cloud_err_unreachable">Não foi possível alcançar o nanoMuse Cloud. Confira a conexão.</string>
     <string name="nm_cloud_err_generic">Algo deu errado.</string>
@@ -785,17 +785,17 @@
     <string name="nm_cloud_err_password_short">A senha precisa ter pelo menos 8 caracteres.</string>
     <string name="nm_cloud_err_password_weak">Essa senha é fácil demais de adivinhar.</string>
     <string name="nm_cloud_err_signup_closed">Os cadastros estão pausados neste relay por enquanto. Uma conta que já existe continua podendo entrar.</string>
-    <string name="nm_cloud_err_domain_limited">Os endereços desse domínio atingiram hoje o limite de cadastros neste relay. Tente de novo amanhã ou use outro endereço.</string>
-    <string name="nm_cloud_err_channel_unsupported">Este relay não envia códigos para esse tipo de endereço. Use o outro tipo (e-mail ou número de telefone) ou entre com a senha.</string>
+    <string name="nm_cloud_err_domain_limited">Os endereços desse domínio atingiram hoje o limite de cadastros neste relay.</string>
+    <string name="nm_cloud_err_channel_unsupported">Este relay não envia códigos para esse tipo de endereço.</string>
     <string name="nm_cloud_err_too_large">Essa mensagem é grande demais para o modelo. Encurte, tire alguns anexos ou comece uma conversa nova.</string>
-    <string name="nm_cloud_err_content_rejected">A verificação de conteúdo do provedor do modelo recusou esta solicitação. Tente outras palavras ou, se continuar acontecendo, comece uma nova conversa: as palavras recusadas podem estar mais acima na conversa.</string>
+    <string name="nm_cloud_err_content_rejected">A verificação de conteúdo do provedor do modelo recusou esta solicitação.</string>
     <string name="nm_cloud_err_provider_busy">O provedor do modelo está ocupado agora. Tente de novo em instantes.</string>
     <string name="nm_cloud_err_provider_busy_wait">O provedor do modelo está ocupado agora. Tente de novo em %1$s.</string>
     <string name="nm_cloud_err_model_not_offered">O nanoMuse Cloud não oferece mais esse modelo. Escolha outro em Ajustes → nanoMuse Cloud.</string>
     <string name="nm_cloud_err_relay_down">O nanoMuse Cloud não respondeu. Tente de novo em instantes.</string>
-    <string name="nm_cloud_err_allowance_paused">O saldo gratuito está pausado neste relay por enquanto, não acabou. Adicione uma chave sua ou entre com um plano que você já paga, em Ajustes → nanoMuse Cloud. Seu login, seus dispositivos e o que resta continuam como estão.</string>
+    <string name="nm_cloud_err_allowance_paused">O saldo gratuito está pausado neste relay por enquanto, não acabou.</string>
     <string name="nm_cloud_err_service_paused">O nanoMuse Cloud está pausado pelo operador por enquanto; seu login e seus dados ficam guardados. Tente de novo mais tarde.</string>
-    <string name="nm_cloud_err_sync_paused">A sincronização de conversas está pausada neste relay por enquanto; o que está salvo fica guardado, e seus dispositivos continuam funcionando por conta própria.</string>
+    <string name="nm_cloud_err_sync_paused">A sincronização de conversas está pausada neste relay por enquanto.</string>
     <string name="nm_cloud_err_hub_paused">A ligação entre dispositivos está pausada neste relay por enquanto; cada dispositivo continua funcionando por conta própria.</string>
     <string name="nm_refusal_relay_says">O relay diz: %1$s</string>
     <string name="nm_refusal_new_chat">Conversa nova</string>
@@ -813,7 +813,7 @@
     <string name="nm_cloud_password_new">Nova senha (8 caracteres ou mais)</string>
     <string name="nm_cloud_password_confirm">Repita a nova senha</string>
     <string name="nm_cloud_password_mismatch">As duas senhas são diferentes.</string>
-    <string name="nm_cloud_password_why">Com uma senha você entra em outro dispositivo sem esperar um código. Logo após entrar com um código, a senha atual pode ficar em branco.</string>
+    <string name="nm_cloud_password_why">Com uma senha você entra em outro dispositivo sem esperar um código.</string>
     <string name="nm_cloud_password_remove">Remover a senha</string>
     <string name="nm_cloud_password_saved">Senha salva.</string>
     <string name="nm_cloud_password_removed">Senha removida.</string>
@@ -852,7 +852,7 @@
     <string name="nm_ways_sub">Dois caminhos para seguir; seu login e seus dispositivos continuam funcionando de qualquer forma.</string>
     <string name="nm_ways_key_title">Usar sua própria chave de modelo</string>
     <string name="nm_ways_key_guide">Guia passo a passo</string>
-    <string name="nm_ways_region_cn">Primeiro o Alibaba Cloud Bailian: uma chave cobre chat, tela, imagens e clipes, e ele cadastra contas da China continental. Cada provedor abaixo diz o que cobre.</string>
+    <string name="nm_ways_region_cn">Primeiro o Alibaba Cloud Bailian: uma chave cobre chat, tela, imagens e clipes, e ele cadastra contas da China continental.</string>
     <string name="nm_ways_region_global">Primeiro OpenRouter ou OpenAI: uma chave, a maioria dos modelos, pagamento por uso. Cada provedor abaixo diz o que cobre.</string>
     <string name="nm_ways_add">Adicionar</string>
     <string name="nm_ways_add_named">Adicionar %1$s</string>
@@ -861,8 +861,8 @@
     <string name="nm_ways_more">Mais provedores</string>
     <string name="nm_ways_less">Menos provedores</string>
     <string name="nm_ways_sub_title">Uma assinatura que você já paga</string>
-    <string name="nm_ways_sub_body">Um plano ChatGPT, Claude ou Kimi pode entrar aqui no lugar de uma chave. Cobre chat e tela, não imagens nem clipes.</string>
-    <string name="nm_ways_chatgpt_note">Os termos da OpenAI cobrem o uso de um plano ChatGPT dentro do próprio Codex da OpenAI; outros apps já tiveram esse acesso cortado (OpenCode, janeiro de 2026). Se parar de funcionar, uma chave de API funciona.</string>
+    <string name="nm_ways_sub_body">Um plano ChatGPT, Claude ou Kimi pode entrar aqui no lugar de uma chave.</string>
+    <string name="nm_ways_chatgpt_note">Os termos da OpenAI cobrem o uso de um plano ChatGPT dentro do próprio Codex da OpenAI.</string>
     <string name="nm_cap_chat">chat</string>
     <string name="nm_cap_screen">tela</string>
     <string name="nm_cap_pictures">imagens</string>
@@ -880,8 +880,8 @@
     <string name="nm_cloud_ev_contribute_default">Controles de dados: ligado para contas novas</string>
     <string name="nm_data_title">Controles de dados</string>
     <string name="nm_data_improve">Ajudar a melhorar os modelos de IA do nanoMuse</string>
-    <string name="nm_data_why">Enquanto isto está ligado, o texto dessas conversas (o que você escreveu, o que o modelo respondeu e as ferramentas que ele escolheu chamar) também entra no conjunto de treino do modelo aberto da própria comunidade: sem a sua memória ou o SOUL (o prompt de sistema), sem o que as ferramentas retornaram, sem imagens e sem quem você é. Desligado, nada mais entra; o registro em si fica até você excluí-lo. Turnos com a sua própria chave ficam no registro, nunca no conjunto de treino.</string>
-    <string name="nm_data_record_why">O nanoMuse Cloud guarda por inteiro cada turno das suas conversas com os modelos dele como o registro da sua conta: o que foi enviado ao modelo, o que ele respondeu, as ferramentas e o que elas retornaram, as imagens como arquivos. A partir do app 1.0.7, os turnos respondidos com a sua própria chave também entram. São dados seus: só os seus dispositivos e quem opera o relay podem lê-los.</string>
+    <string name="nm_data_why">Enquanto isto está ligado, o texto dessas conversas (o que você escreveu, o que o modelo respondeu e as ferramentas que ele escolheu chamar) também entra no conjunto de treino do modelo aberto da própria comunidade..</string>
+    <string name="nm_data_record_why">O nanoMuse Cloud guarda por inteiro cada turno das suas conversas com os modelos dele como o registro da sua conta.</string>
     <string name="nm_data_record_held">O registro guarda %1$d turnos desta conta (%2$d com as suas próprias chaves), com %3$d imagens.</string>
     <string name="nm_data_record_empty">O registro ainda não guarda nada desta conta.</string>
     <string name="nm_data_record_keep_days">Este relay guarda um turno por %1$d dias.</string>
@@ -892,7 +892,7 @@
     <string name="nm_data_on_toast">Ligado. Desligue aqui a qualquer momento.</string>
     <string name="nm_data_off_toast">Desligado. Nada mais entra no conjunto de treino.</string>
     <string name="nm_data_delete">Excluir o registro e as conversas guardadas</string>
-    <string name="nm_data_delete_sub">Remove o registro das conversas desta conta e cada turno de treino guardado dela, esteja a chave ligada ou desligada agora. Desligar a chave mantém o que foi guardado até você excluir aqui.</string>
+    <string name="nm_data_delete_sub">Remove o registro das conversas desta conta e cada turno de treino guardado dela, esteja a chave ligada ou desligada agora.</string>
     <string name="nm_data_delete_confirm">O registro das suas conversas e os turnos de treino guardados são removidos do servidor. Isto não pode ser desfeito.</string>
     <string name="nm_data_deleted">Excluído: %1$d turnos do registro, %2$d arquivos, %3$d turnos de treino.</string>
     <string name="nm_data_sign_in">Entre no nanoMuse Cloud para usar isto.</string>
@@ -933,17 +933,17 @@
     <string name="nm_cloud_ev_upstream_error">O provedor do modelo retornou um erro</string>
     <string name="nm_cloud_sign_out_here">Sair neste celular</string>
     <string name="nm_cloud_sign_out_everywhere">Sair de todos os dispositivos</string>
-    <string name="nm_cloud_sign_out_everywhere_confirm">Todo dispositivo conectado a esta conta perde a chave, este celular incluído. A conta continua; entre de novo quando quiser.</string>
+    <string name="nm_cloud_sign_out_everywhere_confirm">Todo dispositivo conectado a esta conta perde a chave, este celular incluído.</string>
     <string name="nm_cloud_delete_account">Excluir a conta</string>
-    <string name="nm_cloud_delete_account_confirm">A conta, seus logins, uso e histórico são excluídos no relay, e as conversas, a memória, o feed, as metas e o rosto desta conta são removidos deste celular. Isso não pode ser desfeito.</string>
+    <string name="nm_cloud_delete_account_confirm">A conta, seus logins, uso e histórico são excluídos no relay, e as conversas, a memória, o feed, as metas e o rosto desta conta são removidos deste celular..</string>
     <string name="nm_cloud_keep_chats">Manter as conversas desta conta neste aparelho</string>
-    <string name="nm_cloud_keep_chats_sub">Desligado: as conversas, a memória, o feed, as metas e o rosto desta conta são removidos deste celular. Com a sincronização ligada, o relay ainda tem as conversas para o próximo login.</string>
+    <string name="nm_cloud_keep_chats_sub">Desligado: as conversas, a memória, o feed, as metas e o rosto desta conta são removidos deste celular.</string>
     <string name="nm_cloud_sign_in_ended">Seu login neste celular foi encerrado. Entre de novo para continuar; até lá, suas conversas ficam neste aparelho.</string>
 
     <!-- 0.1.20: the coding agents on the account's computers -->
     <string name="nm_coding_title">Agentes de código</string>
-    <string name="nm_coding_intro">Cursor, Codex e Claude Code nos seus computadores: as sessões deles, a última resposta e uma mensagem para qualquer um, daqui. Nada deles é copiado para o celular.</string>
-    <string name="nm_coding_no_computer">Nenhum computador com um agente de código está online. Rode o nanoMuse no computador onde o Cursor, o Codex ou o Claude Code está instalado, conectado com esta conta.</string>
+    <string name="nm_coding_intro">Cursor, Codex e Claude Code nos seus computadores: as sessões deles, a última resposta e uma mensagem para qualquer um, daqui.</string>
+    <string name="nm_coding_no_computer">Nenhum computador com um agente de código está online. Rode o nanoMuse no computador onde o Cursor, o Codex ou o Claude Code está instalado, conectado com esta conta...</string>
     <string name="nm_coding_account_hint">Este celular está conectado como %1$s; o computador precisa usar a mesma conta.</string>
     <string name="nm_coding_refresh">Atualizar</string>
     <string name="nm_coding_all">Todos</string>
@@ -977,7 +977,7 @@
     <string name="nm_cloud_tokens_line">%1$s tokens no total · %2$s hoje</string>
     <string name="nm_cloud_notice_title">Gratuito, código aberto, sem fins lucrativos</string>
     <string name="nm_cloud_notice_closing">Achou um erro, quer um recurso, tem um patch? O repositório no GitHub é o lugar.</string>
-    <string name="nm_cloud_notice">O nanoMuse é um projeto comunitário de código aberto, sem fins lucrativos: gratuito, para sempre. O modelo vem com uma cota gratuita paga pelo desenvolvedor; depois dela, sua própria chave. Nada é vendido; o que o relay guarda está na política de privacidade, e Configurações → Controles de dados é seu. Exclua a conta quando quiser.</string>
+    <string name="nm_cloud_notice">O nanoMuse é um projeto comunitário de código aberto, sem fins lucrativos: gratuito, para sempre.</string>
 
     <!-- nanoMuse: devices on the hub -->
     <string name="nm_hub_channel">Mensagens dos seus dispositivos</string>
@@ -997,9 +997,9 @@
     <string name="nm_devices_title">Dispositivos</string>
     <string name="nm_devices_intro">Todo dispositivo conectado a esta conta (este celular, seus computadores, o console web) pode pedir coisas aos outros, em qualquer rede.</string>
     <string name="nm_devices_join">Acessível pelos seus dispositivos</string>
-    <string name="nm_devices_join_sub">Mantém este celular conectado para que seus outros dispositivos possam pedir coisas a ele. Uma notificação discreta aparece enquanto está ligado.</string>
+    <string name="nm_devices_join_sub">Mantém este celular conectado para que seus outros dispositivos possam pedir coisas a ele.</string>
     <string name="nm_devices_remote_control">Deixar outros dispositivos operarem este celular</string>
-    <string name="nm_devices_remote_control_sub">Shell, arquivos, tela e tarefas para o agente deste celular. Desligado, este celular ainda vê os outros e pode operá-los.</string>
+    <string name="nm_devices_remote_control_sub">Shell, arquivos, tela e tarefas para o agente deste celular.</string>
     <string name="nm_devices_name">Nome deste celular</string>
     <string name="nm_devices_connected">Conectado</string>
     <string name="nm_devices_connecting">Conectando…</string>
@@ -1013,15 +1013,15 @@
     <string name="nm_devices_web_copied">Link copiado</string>
     <string name="nm_devices_forget">Esquecer</string>
     <string name="nm_devices_forget_sub">Tira este dispositivo da lista. Ele volta na próxima vez que entrar com esta conta.</string>
-    <string name="nm_devices_how">Em uma conversa, basta pedir: “no meu Mac, liste a pasta de downloads”, “diga ao meu PC para compilar o projeto e me mandar o log”. As aprovações aparecem neste celular.</string>
+    <string name="nm_devices_how">Em uma conversa, basta pedir: “no meu Mac, liste a pasta de downloads”, “diga ao meu PC para compilar o projeto e me mandar o log”.</string>
     <string name="nm_run_on_title">Executar o chat em</string>
-    <string name="nm_run_on_intro">Onde o agente trabalha. Num servidor, este telefone só mostra a conversa: o turno roda naquele dispositivo, o mesmo runtime que o console web controla, e os arquivos, o shell e as ferramentas ficam lá.</string>
+    <string name="nm_run_on_intro">Onde o agente trabalha. Num servidor, este telefone só mostra a conversa.</string>
     <string name="nm_run_on_local">Este telefone</string>
     <string name="nm_run_on_local_sub">O agente roda aqui, com os arquivos e apps deste telefone.</string>
     <string name="nm_run_on_server">Um servidor</string>
     <string name="nm_run_on_auto">Qualquer computador que esteja online</string>
     <string name="nm_run_on_none">Nenhum outro dispositivo desta conta pode assumir um turno</string>
-    <string name="nm_run_on_hint">Vale para o chat principal. Uma mensagem que começa com @ continua indo para o dispositivo que ela nomeia. O servidor precisa estar online; se não estiver, o turno é recusado em vez de rodar aqui.</string>
+    <string name="nm_run_on_hint">Vale para o chat principal. Uma mensagem que começa com @ continua indo para o dispositivo que ela nomeia.</string>
 
     <!-- 0.1.21: hub and coding errors in words; the devices row when the relay refuses -->
     <string name="nm_hub_err_disconnected">Sem conexão com o hub agora.</string>
@@ -1041,7 +1041,7 @@
 
     <!-- 0.1.32: Settings → Connectors: the services the agent can be let into (the desktop's catalogue) -->
     <string name="nm_connectors_title">Conectores</string>
-    <string name="nm_connectors_intro">Dê ao agente acesso aos serviços que você usa. Cada um é o servidor MCP remoto do próprio fornecedor; a maioria entra com a conta que você já tem, alguns pedem uma chave. Um serviço conectado é uma entrada de servidor MCP que o agente pode usar em qualquer conversa.</string>
+    <string name="nm_connectors_intro">Dê ao agente acesso aos serviços que você usa. Cada um é o servidor MCP remoto do próprio fornecedor.</string>
     <string name="nm_connectors_connected_n">%1$d conectados</string>
     <string name="nm_connectors_manage">Gerenciar em MCP</string>
     <string name="nm_connectors_connected">Conectado</string>
@@ -1050,7 +1050,7 @@
     <string name="nm_connectors_sign_in">Entrar</string>
     <string name="nm_connectors_disconnect">Desconectar</string>
     <string name="nm_connectors_docs">A página do fornecedor sobre este servidor</string>
-    <string name="nm_connectors_how_oauth">Entra com sua conta %1$s no navegador; o nanoMuse se registra sozinho no serviço, então não há nada para digitar. O token fica neste celular.</string>
+    <string name="nm_connectors_how_oauth">Entra com sua conta %1$s no navegador; o nanoMuse se registra sozinho no serviço, então não há nada para digitar.</string>
     <string name="nm_connectors_how_key">Precisa de uma chave do serviço: %1$s. Ela fica só na entrada MCP deste celular.</string>
     <string name="nm_connectors_how_none">Aberto a todos; não precisa entrar.</string>
     <string name="nm_connectors_how_auto">Verifica antes do que o servidor precisa: nada, um login ou uma chave.</string>
@@ -1072,7 +1072,7 @@
     <string name="nm_connectors_elsewhere_only">Conectado em %1$s. Não está no catálogo deste celular; adicione em Seus próprios servidores se precisar dele aqui.</string>
     <string name="nm_connectors_elsewhere_device">outro dispositivo</string>
     <string name="nm_connectors_own_n">%1$d seus · adicione por endereço, comando ou JSON</string>
-    <string name="nm_connectors_how_client">%1$s não registra apps sozinho, então isto leva um minuto de configuração, uma vez: crie um app OAuth seu nas configurações de desenvolvedor dele, dê a ele o endereço de retorno abaixo e cole aqui o client ID do app (e o secret, se houver). Ambos ficam neste celular.</string>
+    <string name="nm_connectors_how_client">%1$s não registra apps sozinho, então isto leva um minuto de configuração, uma vez.</string>
     <string name="nm_connectors_client_developer">Abrir as configurações de desenvolvedor de %1$s</string>
     <string name="nm_connectors_client_redirect">Endereço de retorno (redirect) do app, toque para copiar:</string>
     <string name="nm_connectors_client_copy">Copiar</string>
@@ -1094,7 +1094,7 @@
 
     <!-- Conversation sync between the account's devices (contract C7) -->
     <string name="nm_sync_title">Sincronizar conversas entre meus dispositivos</string>
-    <string name="nm_sync_caption">O texto das suas conversas fica no nanoMuse Cloud para que todo dispositivo mostre as mesmas conversas. Arquivos e imagens ficam no dispositivo em que foram criados.</string>
+    <string name="nm_sync_caption">O texto das suas conversas fica no nanoMuse Cloud para que todo dispositivo mostre as mesmas conversas.</string>
     <string name="nm_sync_sign_in">Entrar para sincronizar</string>
     <string name="nm_sync_on_toast">Ligado. As conversas deste celular estão sendo enviadas.</string>
     <string name="nm_sync_off_toast">Desligado. O que estava guardado foi excluído.</string>
@@ -1107,7 +1107,7 @@
 
     <!-- Contract C9 (0.1.38): side chats stay local unless asked for; the device working on a line -->
     <string name="nm_sync_side_title">Sincronizar também as conversas paralelas</string>
-    <string name="nm_sync_side_sub">Desligado: as conversas paralelas ficam neste aparelho. Ligado: as conversas paralelas deste aparelho vão para a conta e as dos outros aparelhos chegam aqui.</string>
+    <string name="nm_sync_side_sub">Desligado: as conversas paralelas ficam neste aparelho.</string>
     <string name="nm_sync_working">%1$s está cuidando disso…</string>
     <string name="nm_sync_working_step">%1$s está cuidando disso: %2$s</string>
     <string name="nm_sync_waiting">%1$s está esperando você</string>
@@ -1158,7 +1158,7 @@
     <string name="nm_network_test_fail">Não deu para alcançar %1$s pelo proxy: %2$s</string>
     <string name="nm_network_test_status">HTTP %1$d</string>
     <string name="nm_network_invalid">Informe um host e uma porta entre 1 e 65535.</string>
-    <string name="nm_network_proxy_caption">Só passam por ele os pedidos aos provedores que você adicionou com a própria chave e ao plano do ChatGPT. nanoMuse Cloud, seus computadores e a rede local, nunca. Fica só neste telefone.</string>
+    <string name="nm_network_proxy_caption">Só passam por ele os pedidos aos provedores que você adicionou com a própria chave e ao plano do ChatGPT.</string>
     <string name="nm_network_hosts_caption">Passa pelo proxy: %1$s</string>
     <string name="nm_ways_title_day">A parte de hoje da cota gratuita acabou.</string>
     <string name="nm_ways_day_sub">Ela volta com o novo dia; os caminhos abaixo funcionam agora.</string>
@@ -1169,7 +1169,7 @@
     <string name="nm_ways_devices">Dispositivos</string>
     <!-- 0.1.41 Choice: Settings → Models, the "Use it for" card, one turn on the Cloud -->
     <string name="nm_models_title">Modelos</string>
-    <string name="nm_models_intro">Qual modelo faz o quê. Cada linha abre um seletor; ali aparecem o nanoMuse Cloud e os provedores que você adicionou, com os modelos que servem.</string>
+    <string name="nm_models_intro">Qual modelo faz o quê. Cada linha abre um seletor.</string>
     <string name="nm_models_chat_title">Chat</string>
     <string name="nm_models_chat_sub">O modelo que conversa com você.</string>
     <string name="nm_models_hands_title">Operar a tela</string>
@@ -1183,7 +1183,7 @@
     <string name="nm_models_media_more_sub">Digite o nome de um modelo, veja o que para sem cada modelo ou confira de novo quais modelos de vídeo uma chave pode usar.</string>
     <string name="nm_models_cloud_switch">Usar modelos do nanoMuse Cloud</string>
     <string name="nm_models_cloud_on_sub">O nanoMuse Cloud é uma das fontes das linhas abaixo; o que roda nele sai da sua cota.</string>
-    <string name="nm_models_cloud_off_sub">Desligado: nada roda no nanoMuse Cloud a menos que você toque em \"Usar o nanoMuse Cloud desta vez\". Você continua conectado para a sincronização e seus dispositivos.</string>
+    <string name="nm_models_cloud_off_sub">Desligado: nada roda no nanoMuse Cloud a menos que você toque em \"Usar o nanoMuse Cloud desta vez\".</string>
     <string name="nm_models_cloud_off_refused">Adicione primeiro um provedor seu; com o nanoMuse Cloud desligado, nada mais poderia responder.</string>
     <string name="nm_chat_no_model">Nenhum modelo pode responder agora. Escolha um em Configurações › Modelos.</string>
     <string name="nm_cloud_provider_no_delete">Este provedor é a sua conta do nanoMuse Cloud. Desligue-o acima para parar de usar seus modelos; para sair, abra Ajustes › nanoMuse Cloud.</string>
@@ -1217,7 +1217,7 @@
     <string name="nm_a11y_not_liked">Não curtido</string>
     <string name="nm_a11y_post_details">Detalhes da publicação</string>
     <string name="nm_claude_sign_in_unavailable">Esta versão não pode usar o login com Claude. Adicione a Anthropic com uma chave de API.</string>
-    <string name="nm_oauth_rescue_hint">Se o navegador mostra uma página de erro em localhost, seu proxy ou VPN está engolindo o retorno. Adicione localhost à lista de exceções dele, ou copie o endereço da página e cole aqui.</string>
+    <string name="nm_oauth_rescue_hint">Se o navegador mostra uma página de erro em localhost, seu proxy ou VPN está engolindo o retorno.</string>
     <string name="nm_oauth_rescue_placeholder">Cole o endereço aqui</string>
     <string name="nm_oauth_rescue_continue">Continuar</string>
     <string name="nm_oauth_rescue_no_code">Esse endereço não tem um código de login.</string>
@@ -1232,10 +1232,10 @@
     <!-- nanoMuse: backup choices and the headless run (#560, #561) -->
     <string name="nm_backup_chat_files">Arquivos das conversas</string>
     <string name="nm_backup_chat_files_on">Cada anexo, arquivo descarregado e arquivo do espaço de trabalho viaja com as mensagens.</string>
-    <string name="nm_backup_chat_files_off">Só mensagens. Os arquivos são listados, não levados; uma restauração traz as conversas sem eles. Mantém o pacote pequeno para um servidor que recusa envios grandes.</string>
-    <string name="nm_backup_hint_too_large">O servidor recusou o pacote pelo tamanho. Quase sempre é o limite de envio dele (nginx: client_max_body_size); aumente-o, ou faça o backup das conversas sem os arquivos.</string>
+    <string name="nm_backup_chat_files_off">Só mensagens. Os arquivos são listados, não levados; uma restauração traz as conversas sem eles.</string>
+    <string name="nm_backup_hint_too_large">O servidor recusou o pacote pelo tamanho. Quase sempre é o limite de envio dele (nginx.</string>
     <string name="nm_backup_delivery_failed">A entrega falhou.</string>
-    <string name="nm_backup_run_needs_passphrase">A criptografia está ligada e a senha é digitada na página de Backup; uma execução pelo shell não pode pedi-la. Inicie o backup na página, ou desligue a criptografia lá.</string>
+    <string name="nm_backup_run_needs_passphrase">A criptografia está ligada e a senha é digitada na página de Backup; uma execução pelo shell não pode pedi-la.</string>
     <string name="nm_backup_run_started">Backup iniciado pelo shell.</string>
 
     <!-- The line under the typing dots while the model has not said anything yet -->
@@ -1518,14 +1518,14 @@
     <string name="nm_safety_unattended">Sem supervisão</string>
     <string name="nm_safety_cautious_detail">Confirmar ações sensíveis e instalações de software.</string>
     <string name="nm_safety_balanced_detail">Usar as regras habituais e as permissões salvas.</string>
-    <string name="nm_safety_unattended_detail">Executa ações locais sem confirmação de rotina, mesmo na primeira vez. Etapas essenciais, como entrar no navegador ou informar dados ausentes, continuam pedindo sua ajuda. Permissões do sistema e ações protegidas exigem autorização separada.</string>
+    <string name="nm_safety_unattended_detail">Executa ações locais sem confirmação de rotina, mesmo na primeira vez.</string>
     <string name="nm_safety_unattended_upgrade">A configuração anterior continua ativa. Selecione «Sem supervisão» para executar novas ações locais sem confirmação.</string>
     <string name="nm_risk_decline_reason">Motivo da recusa (opcional)</string>
     <string name="nm_risk_previous_decline">Motivo anterior: %1$s</string>
     <string name="nm_hands_capsule_expand">Expandir</string>
     <string name="nm_hands_capsule_collapse">Recolher</string>
     <string name="nm_hands_overlay_section">Janela em segundo plano</string>
-    <string name="nm_hands_overlay_footer">Escolha como a execução em segundo plano aparece sobre outros apps. Você sempre pode acompanhar ou parar pelo chat.</string>
+    <string name="nm_hands_overlay_footer">Escolha como a execução em segundo plano aparece sobre outros apps.</string>
     <string name="nm_hands_overlay_compact_title">Cápsula compacta</string>
     <string name="nm_hands_overlay_compact_sub">Inicia recolhida como uma pequena cápsula com Expandir e Parar</string>
     <string name="nm_hands_overlay_preview_title">Prévia ao vivo</string>
@@ -1547,25 +1547,25 @@
     <string name="nm_voice_input_button_title">Botão de entrada de voz integrado</string>
     <string name="nm_voice_input_button_sub">Desativado por padrão; use o ditado do teclado para converter voz em texto ou ative para abrir o painel de voz integrado</string>
     <string name="nm_psync_title">Sincronizar provedores de API entre meus dispositivos</string>
-    <string name="nm_psync_caption">Seus endpoints de API, modelos e chaves são criptografados em repouso com AES-256-GCM no nanoMuse Cloud para uso em todos os dispositivos conectados. Endereços locais e logins OAuth ficam apenas neste dispositivo.</string>
+    <string name="nm_psync_caption">Seus endpoints de API, modelos e chaves são criptografados em repouso com AES-256-GCM no nanoMuse Cloud para uso em todos os dispositivos conectados..</string>
     <string name="nm_psync_sign_in">Entre para sincronizar.</string>
     <string name="nm_psync_kept">%1$d sincronizados até agora.</string>
     <string name="nm_psync_on_toast">Ativado. Seus provedores de API estão sendo sincronizados.</string>
     <string name="nm_psync_off_toast">Desativado. Os provedores sincronizados foram removidos do nanoMuse Cloud.</string>
-    <string name="nm_psync_off_confirm">Desativar remove imediatamente todos os provedores de API sincronizados do nanoMuse Cloud. Os configurados em cada dispositivo permanecem.</string>
+    <string name="nm_psync_off_confirm">Desativar remove imediatamente todos os provedores de API sincronizados do nanoMuse Cloud.</string>
     <string name="nm_psync_turn_off">Desativar</string>
     <string name="nm_psync_delete">Excluir provedores de API sincronizados</string>
     <string name="nm_psync_delete_sub">Remove as cópias criptografadas do nanoMuse Cloud. Cada dispositivo mantém o que já tem; a sincronização continua ativada.</string>
-    <string name="nm_psync_delete_confirm">Os provedores de API sincronizados e as chaves criptografadas serão removidos do nanoMuse Cloud. As configurações nos seus dispositivos permanecem intactas.</string>
+    <string name="nm_psync_delete_confirm">Os provedores de API sincronizados e as chaves criptografadas serão removidos do nanoMuse Cloud.</string>
     <string name="nm_psync_deleted">Provedores de API sincronizados excluídos.</string>
 
     <string name="nm_data_deleted_simple">Registros salvos excluídos.</string>
     <string name="nm_data_keep_on">Manter ativado</string>
     <string name="nm_data_off_action">Desativar</string>
-    <string name="nm_data_off_confirm">Ao desativar, sua conta muda da cota gratuita ilimitada para a cota gratuita limitada padrão. Você pode reativar quando quiser. Desativar mesmo assim?</string>
+    <string name="nm_data_off_confirm">Ao desativar, sua conta muda da cota gratuita ilimitada para a cota gratuita limitada padrão.</string>
     <string name="nm_data_off_title">Desativar “Ajudar a melhorar o nanoMuse”?</string>
     <string name="nm_hands_overlay_scale_title">Tamanho da prévia flutuante</string>
-    <string name="nm_sync_media_sub">Ativado por padrão. Sincroniza fotos, capturas de tela e arquivos de áudio e vídeo dos seus chats entre dispositivos. Desative para sincronizar apenas texto e nomes de arquivo.</string>
+    <string name="nm_sync_media_sub">Ativado por padrão. Sincroniza fotos, capturas de tela e arquivos de áudio e vídeo dos seus chats entre dispositivos.</string>
     <string name="nm_sync_media_title">Sincronizar imagens e mídia</string>
     <string name="nm_wait_relay_retrying">Modelo ocupado, tentando novamente (%1$d s)…</string>
     <string name="nm_wait_retrying">Modelo ocupado, tentando novamente (%1$d/%2$d)…</string>

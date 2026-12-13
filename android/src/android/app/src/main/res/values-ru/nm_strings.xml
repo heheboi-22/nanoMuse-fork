@@ -22,7 +22,7 @@
     <string name="nm_star_action">Поставить звезду на GitHub</string>
     <string name="nm_star_later">Не сейчас</string>
     <string name="nm_star_done">Звезда уже стоит</string>
-    <string name="nm_star_signed_in">Добро пожаловать. nanoMuse бесплатен, открыт и некоммерческий: личный агент для каждого, кто его запустит. Если для вас это что-то значит, звезда на GitHub поможет следующему человеку его найти.</string>
+    <string name="nm_star_signed_in">Добро пожаловать. nanoMuse бесплатен, открыт и некоммерческий: личный агент для каждого, кто его запустит.</string>
     <plurals name="nm_star_tasks">
         <item quantity="one">%1$d задача выполнена. Если nanoMuse помог, звезда на GitHub скажет об этом тем, кто его делает.</item>
         <item quantity="few">%1$d задачи выполнены. Если nanoMuse полезен, звезда на GitHub поможет следующему человеку его найти.</item>
@@ -39,7 +39,7 @@
     </plurals>
     <string name="nm_star_goal_done">Цель достигнута. Если nanoMuse помог вам дойти до неё, звезда на GitHub скажет об этом тем, кто его делает.</string>
     <string name="nm_star_new_look">Новый образ, нарисованный для вас. Если вам нравится, куда идёт nanoMuse, звезда на GitHub поможет большему числу людей его найти.</string>
-    <string name="nm_star_exhausted">Бесплатный лимит исчерпан. Спасибо, что дошли до этого места. Если nanoMuse это заслужил, звезда на GitHub поможет следующему человеку его заметить.</string>
+    <string name="nm_star_exhausted">Бесплатный лимит исчерпан. Спасибо, что дошли до этого места.</string>
     <string name="nm_chat_menu_rename">Переименовать чат</string>
 
     <!-- Foreground-service notification title while no tool is running -->
@@ -47,7 +47,7 @@
 
     <!-- First conversation: the scripted opening (see io.github.nanomuse.onboarding) -->
     <string name="nm_intro_hello">Привет, я nanoMuse, помощник, который живёт у вас в телефоне. Позвольте снять с вас часть забот.</string>
-    <string name="nm_intro_how_i_work">Немного о том, как я работаю:\n\n- У меня есть свой компьютер (песочница Linux и браузер,), так что я могу выполнять команды, открывать сайты и заполнять формы.\n- Я могу читать и раскладывать файлы и фото, которые вы мне подключили, и следить за напоминаниями и задачами по расписанию.\n- Перед любым важным шагом я сначала спрашиваю вас.\n- Всё работает на этом телефоне. Ваши сообщения уходят той модели, которую вы настроили; с nanoMuse Cloud этот разговор следует за вами и на другие устройства; отключить это можно в «Управлении данными».</string>
+    <string name="nm_intro_how_i_work">Немного о том, как я работаю:</string>
     <string name="nm_intro_ask_name">Прежде чем начать, как мне к вам обращаться?</string>
 
     <!-- First conversation: the name chooser -->
@@ -92,7 +92,7 @@
     <string name="nm_goals_routines">Рутины</string>
     <string name="nm_goals_routines_empty">Пока ничего не запланировано. Рутина: то, что я делаю для вас в заданное время, каждый день или в выбранные дни.</string>
     <string name="nm_goals_create">Создать цель</string>
-    <string name="nm_goals_create_body">Выберите категорию и расскажите, какую цель вы имеете в виду. Я составлю с вами план и буду улучшать его по ходу дела.</string>
+    <string name="nm_goals_create_body">Выберите категорию и расскажите, какую цель вы имеете в виду.</string>
     <string name="nm_goal_cat_health">Здоровье</string>
     <string name="nm_goal_cat_relationships">Отношения</string>
     <string name="nm_goal_cat_finance">Финансы</string>
@@ -210,7 +210,7 @@
     <string name="nm_grants_revoke">Отозвать</string>
     <string name="nm_grants_revoke_confirm">Отозвать это разрешение? В следующий раз вас спросят снова.</string>
     <string name="nm_risk_remember_money">Запомнить и в следующий раз выполнять в %1$s</string>
-    <string name="nm_risk_remember_money_note">Подтверждается блокировкой экрана. Платежи в этом одном приложении или на сайте затем будут проходить без карточки; они перечислены первыми в Настройки → Разрешения, где их можно отозвать в любой момент.</string>
+    <string name="nm_risk_remember_money_note">Подтверждается блокировкой экрана. Платежи в этом одном приложении или на сайте затем будут проходить без карточки.</string>
     <string name="nm_risk_remember_money_needs_lock">Чтобы запоминать платежи, сначала задайте блокировку экрана (Настройки → Безопасность): запоминание подтверждается ею.</string>
     <string name="nm_risk_lock_title">Подтвердите, что это вы</string>
     <string name="nm_risk_lock_subtitle">nanoMuse запомнит разрешение на платежи для %1$s и будет выполнять их без вопросов.</string>
@@ -218,7 +218,7 @@
     <string name="nm_risk_tier_highest">Выполняется без вопросов · платежи</string>
     <string name="nm_risk_tier_confirm">Запомнено с карточки · удаление и отправка</string>
     <string name="nm_risk_tier_notice">Выполняется, потом сообщает · установки</string>
-    <string name="nm_grants_footer_tiers">Сгруппированы по важности. Платежи идут первыми: они выполняются без карточки, только в том одном приложении или на сайте, который вы подтвердили блокировкой экрана. Удаление и отправка запомнены с карточки через «Всегда разрешать для …». Установки никогда не спрашивают; вам сообщают после. Нажмите любую строку, чтобы отозвать её; в следующий раз вас спросят снова.</string>
+    <string name="nm_grants_footer_tiers">Сгруппированы по важности. Платежи идут первыми.</string>
 
     <!-- 0.1.5: feed -->
     <string name="nm_tab_feed">Лента</string>
@@ -227,7 +227,7 @@
     <string name="nm_feed_prompt">Напиши сегодняшнюю ленту.</string>
     <string name="nm_feed_default_preferences">Собери мне ленту о том, что мне важно. Коротко и по делу, легко пробежать глазами, без кликбейта.</string>
     <string name="nm_feed_intro_title">О ленте</string>
-    <string name="nm_feed_intro_desc">Короткие посты, которые агент пишет для вас из того, что помнит: файлы памяти, дневник за последнюю неделю, ваши цели. Фраза ниже направляет каждый новый пост; меняйте её в любой момент.</string>
+    <string name="nm_feed_intro_desc">Короткие посты, которые агент пишет для вас из того, что помнит: файлы памяти, дневник за последнюю неделю, ваши цели.</string>
     <string name="nm_feed_edit">Изменить</string>
     <string name="nm_feed_got_it">Понятно</string>
     <string name="nm_feed_save">Сохранить</string>
@@ -251,10 +251,10 @@
     <string name="nm_feed_type_memory">Память</string>
     <string name="nm_feed_type_note">Заметка</string>
     <string name="nm_feed_empty_title">В ленте пока пусто</string>
-    <string name="nm_feed_empty_body">В %1$s лента ищет связь между вашими целями и недавними заметками. Если найдётся что-то полезное, здесь появится черновик, список дел или вопрос.</string>
+    <string name="nm_feed_empty_body">В %1$s лента ищет связь между вашими целями и недавними заметками.</string>
     <string name="nm_feed_nothing_new">Пока нечего готовить.</string>
     <string name="nm_feed_empty_how_title">Направьте её одной фразой</string>
-    <string name="nm_feed_empty_how_body">Нажмите на ползунки вверху справа, чтобы сказать, чего вы хотите больше, выключить ежедневную рутину или попросить меня написать первый день прямо сейчас.</string>
+    <string name="nm_feed_empty_how_body">Нажмите на ползунки вверху справа, чтобы сказать, чего вы хотите больше, выключить ежедневную рутину или попросить меня написать первый день прямо сейчас..</string>
     <string name="nm_feed_card_posted">Добавлено в вашу ленту</string>
     <string name="nm_feed_card_open">Открыть</string>
     <string name="nm_feed_day_today">%1$s %2$s</string>
@@ -283,13 +283,13 @@
     <string name="nm_sysfiles_sort_recent">Недавно изменённые</string>
     <string name="nm_sysfiles_sort_toggle">Изменить порядок</string>
     <string name="nm_sysfiles_open_memory">Открыть память</string>
-    <string name="nm_sysfiles_footer">Это файлы агента: кто он, что знает о вас, что помнит, что пишет для вас и когда просыпается. Они лежат в памяти телефона; агент читает и правит их из своей оболочки в /var/minis/memory, а вы можете править всё здесь.</string>
+    <string name="nm_sysfiles_footer">Это файлы агента: кто он, что знает о вас, что помнит, что пишет для вас и когда просыпается.</string>
     <string name="nm_sysfile_about_lead">Об этом файле.</string>
-    <string name="nm_sysfile_about_soul">Это личность агента: ценности и привычки, которых он старается держаться в каждом разговоре, его имя и стиль ответов. Начинается с шаблона, который поставляется с nanoMuse; со временем агент может его уточнять и сообщает вам об этом. Вы можете править его в любой момент. Эта заметка не является частью файла.</string>
-    <string name="nm_sysfile_about_user">Агент ведёт этот файл как рабочие заметки о вас: ваше имя, как к вам обращаться, ваш часовой пояс и контекст, который нужен ему, чтобы быть полезным, например над чем вы работаете. Он заполняет его постепенно из ваших разговоров и читает в начале каждого. Файл отражает текущее понимание агента, поэтому может быть неполным или устаревшим. Вы можете править здесь что угодно, и агент будет следовать написанному. Эта заметка не является частью файла.</string>
-    <string name="nm_sysfile_about_memory">Долгие заметки, которые агент хранит между разговорами: то, что стоит помнить, его собственными словами, плюс всё, что вы импортировали из другого помощника. Дневник по дням лежит рядом в папке памяти. Читается в начале каждого разговора, когда память включена. Эта заметка не является частью файла.</string>
-    <string name="nm_sysfile_about_feed">Один абзац, который направляет ленту: чего вы хотите больше, что пропускать, какой длины должны быть посты. Ежедневная рутина ленты читает его перед тем, как писать. Эта заметка не является частью файла.</string>
-    <string name="nm_sysfile_about_heartbeat">Когда агент просыпается сам: каждая рутина и каждая проверка цели, с расписанием и итогом последнего запуска. Собирается из рутин, поэтому здесь доступно только для чтения; меняйте их в Цели → Рутины. Эта заметка не является частью файла.</string>
+    <string name="nm_sysfile_about_soul">Это личность агента: ценности и привычки, которых он старается держаться в каждом разговоре, его имя и стиль ответов.</string>
+    <string name="nm_sysfile_about_user">Агент ведёт этот файл как рабочие заметки о вас.</string>
+    <string name="nm_sysfile_about_memory">Долгие заметки, которые агент хранит между разговорами.</string>
+    <string name="nm_sysfile_about_feed">Один абзац, который направляет ленту: чего вы хотите больше, что пропускать, какой длины должны быть посты.</string>
+    <string name="nm_sysfile_about_heartbeat">Когда агент просыпается сам: каждая рутина и каждая проверка цели, с расписанием и итогом последнего запуска.</string>
     <string name="nm_sysfile_edit">Изменить</string>
     <string name="nm_sysfile_copy">Копировать содержимое</string>
     <string name="nm_sysfile_share">Поделиться</string>
@@ -307,7 +307,7 @@
 
     <!-- 0.1.5: memory import -->
     <string name="nm_import_title">Импорт памяти</string>
-    <string name="nm_import_intro">Перенесите то, что другой помощник уже знает о вас. Спросите его подсказкой ниже, вставьте ответ сюда, и он будет добавлен в GLOBAL.md под заголовком «Импортировано», где ваш агент читает его в начале каждого разговора.</string>
+    <string name="nm_import_intro">Перенесите то, что другой помощник уже знает о вас. Спросите его подсказкой ниже, вставьте ответ сюда, и он будет добавлен в GLOBAL.md под заголовком «Импортировано», где ваш агент читает его в начале каждого разговора...</string>
     <string name="nm_import_step1">Спросите другого помощника</string>
     <string name="nm_import_step2">Вставьте его ответ</string>
     <string name="nm_import_prompt">Собери, пожалуйста, всё, что ты помнишь обо мне, в краткий список пунктов: кто я, как ко мне обращаться, где я живу и мой часовой пояс, чем я занимаюсь, над чем работаю сейчас, мои предпочтения и привычки и всё, что тебе велели всегда или никогда не делать. Простой текст, без заголовков, без секретов и паролей.</string>
@@ -346,7 +346,7 @@
     <string name="nm_avatar_moods_partial">Нарисовано настроений: %1$d из %2$d; остальные используют основную картинку.</string>
     <string name="nm_avatar_retry">Повторить</string>
     <string name="nm_avatar_describe_title">Опишите новый образ</string>
-    <string name="nm_avatar_describe_body">Достаточно одной фразы: кто это, во что одет, какое настроение. Выберите стиль, и ваша модель изображений нарисует четыре варианта на выбор.</string>
+    <string name="nm_avatar_describe_body">Достаточно одной фразы: кто это, во что одет, какое настроение.</string>
     <string name="nm_avatar_preset_moss_name">Моховой курьер</string>
     <string name="nm_avatar_preset_moss_description">маленький курьер, покрытый мягким мхом, с ушами-листьями и простой холщовой сумкой</string>
     <string name="nm_avatar_preset_tide_name">Приливный мастер</string>
@@ -375,10 +375,10 @@
     <string name="nm_avatar_pick_body">Можно нарисовать ещё четыре в любой момент; старые сохраняются, пока вы этого не сделаете.</string>
     <string name="nm_avatar_use_this">Использовать этот</string>
     <string name="nm_avatar_use_this_hint">Дальше из него в фоне рисуются настроения: работает, ждёт, готово, ошибка.</string>
-    <string name="nm_avatar_footer">Картинки лежат в собственном хранилище приложения на этом телефоне, которое не откроет ни один файловый менеджер. «Сохранить в галерею» в меню копирует образ, его настроения и клипы в Pictures и Movies в папку nanoMuse/avatar. Каждый образ стоит пять изображений у вашего провайдера: одно выбранное плюс четыре настроения.</string>
+    <string name="nm_avatar_footer">Картинки лежат в собственном хранилище приложения на этом телефоне, которое не откроет ни один файловый менеджер.</string>
     <string name="nm_own_clip_title">Ваш собственный клип</string>
-    <string name="nm_own_clip_body">Короткое видео из вашей галереи играет как лицо в покое, а остальные состояния тоже используют его. MP4 или MOV с видео H.264, не длиннее 15 секунд и не больше 30 МБ; играет без звука, по кругу.</string>
-    <string name="nm_own_clip_on">Ваш клип включён и играет в каждом состоянии; там, где показывается неподвижная картинка, по-прежнему используются нарисованные. «Лицо по умолчанию» убирает его.</string>
+    <string name="nm_own_clip_body">Короткое видео из вашей галереи играет как лицо в покое, а остальные состояния тоже используют его.</string>
+    <string name="nm_own_clip_on">Ваш клип включён и играет в каждом состоянии; там, где показывается неподвижная картинка, по-прежнему используются нарисованные.</string>
     <string name="nm_own_clip_local">Клип остаётся на этом телефоне. Он не загружается в nanoMuse Cloud и не синхронизируется с другими вашими устройствами.</string>
     <string name="nm_own_clip_choose">Выбрать клип</string>
     <string name="nm_own_clip_replace">Заменить клип</string>
@@ -423,15 +423,15 @@
     <string name="nm_version_failed">Не удалось проверить, нажмите, чтобы повторить</string>
     <string name="nm_appearance_section_home">Главная</string>
     <string name="nm_appearance_header_model_title">Показывать модель под именем</string>
-    <string name="nm_appearance_header_model_footer">Muse показывает только имя. Включите, чтобы видеть под ним группу моделей и провайдера · модель; нажмите на них, чтобы переключить. Выкл.: модель находится в ••• → Модель и в Настройках.</string>
+    <string name="nm_appearance_header_model_footer">Muse показывает только имя. Включите, чтобы видеть под ним группу моделей и провайдера · модель; нажмите на них, чтобы переключить.</string>
     <string name="nm_appearance_section_chat">Разговор</string>
     <string name="nm_appearance_steps_title">Показывать шаги агента</string>
-    <string name="nm_appearance_steps_footer">Выкл.: в чате остаются только ответы, а строка под лицом говорит, что агент делает сейчас. Вкл.: каждый шаг виден в чате, то есть каждый инструмент, его рассуждения и полоска над полем ввода, открывающая детали шага.</string>
+    <string name="nm_appearance_steps_footer">Выкл.: в чате остаются только ответы, а строка под лицом говорит, что агент делает сейчас.</string>
     <string name="nm_chat_menu_model">Модель</string>
     <string name="nm_model_switched">Для этого чата переключено на %1$s</string>
     <string name="nm_model_switched_sticky">Переключено на %1$s; новые чаты тоже будут её использовать</string>
     <string name="nm_picker_more_models">Ещё модели на вашем аккаунте</string>
-    <string name="nm_picker_more_models_note">Не в меню, но доступны с вашим аккаунтом; тарифицируются как ближайшая модель из меню. Экран читается одной из них только когда вы её выберете.</string>
+    <string name="nm_picker_more_models_note">Не в меню, но доступны с вашим аккаунтом; тарифицируются как ближайшая модель из меню.</string>
     <string name="nm_attach_commands">Команды</string>
     <string name="nm_composer_placeholder">Сообщение</string>
 
@@ -498,15 +498,15 @@
 
     <!-- 0.1.10 · Motion -->
     <string name="nm_media_title">Модели изображений и видео</string>
-    <string name="nm_media_intro">Три модели, каждая выбирается отдельно: чат-модель, с которой вы разговариваете, модель изображений для аватара и картинок и видеомодель, которая оживляет аватар. Один ключ Alibaba Cloud Model Studio покрывает все три.</string>
+    <string name="nm_media_intro">Три модели, каждая выбирается отдельно: чат-модель, с которой вы разговариваете, модель изображений для аватара и картинок и видеомодель, которая оживляет аватар.</string>
     <string name="nm_media_section_chat">Чат-модель</string>
     <string name="nm_media_chat_footer">Группа моделей по умолчанию. На ней работают каждый разговор, лента и ежедневные рутины.</string>
     <string name="nm_media_section_image">Модель изображений</string>
-    <string name="nm_media_image_footer">Смена аватара (четыре кандидата и позы) и любая картинка, которую вы попросите в чате. В списке то, что ваш провайдер сообщает для этого ключа, отфильтрованное до моделей, которые рисуют. Alibaba Cloud Model Studio: qwen-image-3.0 (рисует и позирует; ¥0.18 за картинку) или уровень Pro. OpenAI: gpt-image-1. Подойдёт любой провайдер с эндпоинтом изображений OpenAI.</string>
+    <string name="nm_media_image_footer">Смена аватара (четыре кандидата и позы) и любая картинка, которую вы попросите в чате.</string>
     <string name="nm_media_image_off">Пока она не задана, аватар нельзя сменить и картинки нельзя рисовать. Агент скажет об этом, если вы попросите.</string>
     <string name="nm_media_need_model">Введите имя модели ниже</string>
     <string name="nm_media_section_video">Видеомодель</string>
-    <string name="nm_media_video_footer">Оживляет аватар (короткий зацикленный клип для каждого состояния) и любой клип, который вы попросите. Alibaba Cloud Model Studio: wan2.2-i2v-flash (рекомендуется, ¥0.10 за секунду в 480P), другая модель Wan или MiniMax/MiniMax-H3; в списке те, что доступны этому ключу, каждая активируется один раз на карточке модели в консоли Model Studio. Оплата за секунду видео; на аватар уходит четыре клипа по несколько секунд.</string>
+    <string name="nm_media_video_footer">Оживляет аватар (короткий зацикленный клип для каждого состояния) и любой клип, который вы попросите.</string>
     <string name="nm_media_video_off">Необязательно. Без неё аватар остаётся неподвижным, и клипы сделать нельзя.</string>
     <string name="nm_media_video_off_option">Без видеомодели</string>
     <string name="nm_media_not_set">Не задано</string>
@@ -534,9 +534,9 @@
     <string name="nm_hands_on">Вкл.</string>
     <string name="nm_hands_off">Выкл.</string>
     <string name="nm_hands_this_phone">этот телефон</string>
-    <string name="nm_hands_intro">Для приложений без API он пользуется телефоном так же, как вы: снимок экрана, затем нажатия, ввод и свайпы. Сначала навыки, команды и браузер; экран остаётся последним средством. Выключено, пока вы не включите.</string>
+    <string name="nm_hands_intro">Для приложений без API он пользуется телефоном так же, как вы: снимок экрана, затем нажатия, ввод и свайпы.</string>
     <string name="nm_hands_switch">Разрешить агенту пользоваться экраном</string>
-    <string name="nm_hands_switch_footer">Пока он работает, капсула вверху экрана показывает каждый шаг и кнопку «Стоп». Входы, пароли и коды всегда остаются за вами.</string>
+    <string name="nm_hands_switch_footer">Пока он работает, капсула вверху экрана показывает каждый шаг и кнопку «Стоп».</string>
     <string name="nm_hands_preview_show">Экран</string>
     <string name="nm_hands_preview_hide">Свернуть</string>
     <string name="nm_hands_preview_pause">Пауза</string>
@@ -547,8 +547,8 @@
     <string name="nm_hands_preview_wait">Ожидание фонового экрана</string>
     <string name="nm_hands_wireless_title">Настройка фонового экрана</string>
     <string name="nm_hands_wireless_settings">Открыть настройки телефона</string>
-    <string name="nm_hands_wireless_prepare">Подключитесь к Wi-Fi и включите беспроводную отладку в настройках для разработчиков. Если они скрыты, нажмите семь раз на номер сборки в разделе «О телефоне».</string>
-    <string name="nm_hands_wireless_pair_help">В разделе беспроводной отладки выберите сопряжение устройства с помощью кода. Оставьте диалог открытым в режиме разделённого экрана и введите здесь порт и шестизначный код.</string>
+    <string name="nm_hands_wireless_prepare">Подключитесь к Wi-Fi и включите беспроводную отладку в настройках для разработчиков.</string>
+    <string name="nm_hands_wireless_pair_help">В разделе беспроводной отладки выберите сопряжение устройства с помощью кода.</string>
     <string name="nm_hands_wireless_connect_help">Введите порт после двоеточия на главной странице беспроводной отладки. В диалоге сопряжения указан другой порт.</string>
     <string name="nm_hands_wireless_auto_port">Оставьте поле пустым, чтобы найти порт на этом телефоне.</string>
     <string name="nm_hands_wireless_code">Шестизначный код сопряжения</string>
@@ -558,16 +558,16 @@
     <string name="nm_hands_wireless_pair_error">Не удалось выполнить сопряжение. Запросите новый код и проверьте порт.</string>
     <string name="nm_hands_wireless_connect_error">Не удалось подключиться. Проверьте беспроводную отладку и порт на её главной странице.</string>
     <string name="nm_hands_wireless_notification">Ввести код через уведомление</string>
-    <string name="nm_hands_wireless_notification_help">Откройте код сопряжения в системных настройках и введите шесть цифр в ответе на это уведомление. При необходимости укажите порт перед кодом через пробел.</string>
+    <string name="nm_hands_wireless_notification_help">Откройте код сопряжения в системных настройках и введите шесть цифр в ответе на это уведомление.</string>
     <string name="nm_hands_wireless_notification_disabled">Уведомления недоступны. Разрешите их в настройках или введите код здесь в режиме разделённого экрана.</string>
     <string name="nm_hands_wireless_notification_again">Действительный код не получен. Запросите новое уведомление или введите код здесь.</string>
     <string name="nm_hands_wireless_forget">Забыть это сопряжение</string>
-    <string name="nm_hands_wireless_forget_hint">Сохранённый ключ будет удалён из nanoMuse. Вы также можете удалить nanoMuse из списка сопряжённых устройств в настройках беспроводной отладки.</string>
+    <string name="nm_hands_wireless_forget_hint">Сохранённый ключ будет удалён из nanoMuse. Вы также можете удалить nanoMuse из списка сопряжённых устройств в настройках беспроводной отладки..</string>
     <string name="nm_hands_wireless_forget_error">Не удалось удалить сопряжение. Попробуйте ещё раз.</string>
     <string name="nm_hands_background_screen">Фоновый экран</string>
     <string name="nm_hands_background_detail">Помощник работает с одним совместимым приложением на отдельном экране, пока вы пользуетесь телефоном. Если потребуется ваше участие, задача завершится.</string>
     <string name="nm_hands_background_unsupported">Требуется Android 14 или новее и телефон, который может открывать приложения на дополнительном экране.</string>
-    <string name="nm_hands_background_input_rejected">Android не удалось отправить ввод в фоновое приложение. Проверьте разрешения на ввод через отладку или продолжите вручную на телефоне.</string>
+    <string name="nm_hands_background_input_rejected">Android не удалось отправить ввод в фоновое приложение.</string>
     <string name="nm_hands_background_protected">На этом экране требуется ваше участие. Откройте приложение самостоятельно.</string>
     <string name="nm_hands_background_secret">Откройте приложение и введите конфиденциальные данные самостоятельно.</string>
     <string name="nm_hands_status_off">Выкл.; агент скажет, когда задаче понадобится экран</string>
@@ -576,7 +576,7 @@
     <string name="nm_hands_status_working">Сейчас работает с экраном</string>
     <string name="nm_hands_stop_run">Остановить то, что он делает</string>
     <string name="nm_hands_section_needs">Что нужно</string>
-    <string name="nm_hands_needs_footer">Служба специальных возможностей делает снимок экрана и выполняет жесты; содержимое экрана она не читает. Показ поверх других приложений нужен для капсулы.</string>
+    <string name="nm_hands_needs_footer">Служба специальных возможностей делает снимок экрана и выполняет жесты; содержимое экрана она не читает.</string>
     <string name="nm_hands_need_a11y">Служба специальных возможностей</string>
     <string name="nm_hands_need_a11y_fix">Включите nanoMuse в разделе «Установленные приложения» настроек специальных возможностей</string>
     <string name="nm_hands_need_overlay">Поверх других приложений</string>
@@ -590,7 +590,7 @@
     <string name="nm_hands_need_ok">Готово</string>
     <string name="nm_hands_need_set_up">Настроить</string>
     <string name="nm_hands_section_model">Модель для рук</string>
-    <string name="nm_hands_model_footer">Каждый шаг отправляет этой модели один снимок экрана; это отдельная настройка от чат-модели. Небольшие vision-модели здесь подходят и стоят дешевле. Модель из широкого каталога Cloud используется только когда вы её выберете.</string>
+    <string name="nm_hands_model_footer">Каждый шаг отправляет этой модели один снимок экрана; это отдельная настройка от чат-модели.</string>
     <string name="nm_hands_why_chosen">выбрана здесь</string>
     <string name="nm_hands_why_default">модель рук по умолчанию под вашим ключом</string>
     <string name="nm_hands_why_chat">выбранная вами чат-модель</string>
@@ -647,7 +647,7 @@
     <!-- Reach (0.1.13): the phone drives your computer -->
     <string name="nm_pc_title">Компьютеры</string>
     <string name="nm_pc_none_short">Нет</string>
-    <string name="nm_pc_intro">Скажите здесь, и это сделано на вашем компьютере: команда, файл, страница в его браузере, взгляд на его экран или целая задача для тамошнего nanoMuse. Телефон управляет компьютером, никогда наоборот; каждое подтверждение сначала решается здесь.</string>
+    <string name="nm_pc_intro">Скажите здесь, и это сделано на вашем компьютере.</string>
     <string name="nm_pc_hub_title">Простой путь: nanoMuse Desktop, тот же аккаунт</string>
     <string name="nm_pc_hub_body">Установите nanoMuse Desktop на компьютер и войдите с аккаунтом этого телефона; он появится в Аккаунт → Устройства за несколько секунд.</string>
     <string name="nm_pc_hub_download">Скачать nanoMuse Desktop</string>
@@ -655,7 +655,7 @@
     <string name="nm_pc_section_paired">Компьютеры на этом аккаунте</string>
     <string name="nm_pc_none">Компьютеров пока нет</string>
     <string name="nm_pc_none_footer">Пока ни один компьютер не вошёл с этим аккаунтом, агент будет говорить, когда задача относится к вашему компьютеру.</string>
-    <string name="nm_pc_paired_footer">Нажмите на компьютер, чтобы проверить, что он отвечает. Компьютер, которого здесь нет, чаще всего вошёл с другим аккаунтом; пользуйтесь подсказкой выше.</string>
+    <string name="nm_pc_paired_footer">Нажмите на компьютер, чтобы проверить, что он отвечает.</string>
     <string name="nm_pc_last_seen">был в сети %1$s</string>
     <string name="nm_pc_offline">не в сети</string>
     <string name="nm_pc_online">в сети</string>
@@ -669,11 +669,11 @@
     <string name="nm_risk_desc_on_computer">На компьютере «%1$s», не на этом телефоне.</string>
     <string name="nm_risk_preview_computer">Команда на компьютере</string>
     <string name="nm_risk_title_device">Разрешить «%1$s» управлять этим телефоном?</string>
-    <string name="nm_risk_desc_device">«%1$s», другое устройство на вашем аккаунте, хочет %2$s на этом телефоне. Что именно, показано ниже. «Всегда» позволяет этому устройству делать такое здесь без вопросов; отозвать можно в Разрешениях.</string>
+    <string name="nm_risk_desc_device">«%1$s», другое устройство на вашем аккаунте, хочет %2$s на этом телефоне.</string>
     <string name="nm_risk_preview_device">О чём попросило устройство</string>
     <string name="nm_risk_title_scheduled">Разрешить %1$s выполнить этот шаг на «%2$s»?</string>
-    <string name="nm_risk_desc_scheduled">Задача по расписанию «%1$s» выполняется на «%2$s» и ждёт вашего ответа. Шаг выполняется там, а не на этом телефоне.</string>
-    <string name="nm_risk_desc_scheduled_app">Задача по расписанию «%1$s» выполняется на «%2$s» и хочет действовать в %3$s. Она ждёт вашего ответа; шаг выполняется там, а не на этом телефоне.</string>
+    <string name="nm_risk_desc_scheduled">Задача по расписанию «%1$s» выполняется на «%2$s» и ждёт вашего ответа.</string>
+    <string name="nm_risk_desc_scheduled_app">Задача по расписанию «%1$s» выполняется на «%2$s» и хочет действовать в %3$s.</string>
     <string name="nm_risk_preview_scheduled">Шаг на компьютере</string>
     <string name="nm_risk_allow_task">Всегда в этой задаче</string>
     <string name="nm_risk_task_remembered_toast">Сохранено на «%1$s»: эта задача там больше не спрашивает. Отозвать можно в Настройки → Разрешения на том компьютере.</string>
@@ -688,11 +688,11 @@
     <!-- nanoMuse: the first-run pages -->
     <string name="nm_welcome_tagline">Личный агент с открытым кодом для каждого вашего устройства.</string>
     <string name="nm_welcome_email">Войти (бесплатно)</string>
-    <string name="nm_welcome_fine_print">Один аккаунт связывает ваши устройства и несёт бесплатное использование модели; ничего не списывается. Свой API-ключ можно добавить сразу после.</string>
+    <string name="nm_welcome_fine_print">Один аккаунт связывает ваши устройства и несёт бесплатное использование модели; ничего не списывается.</string>
     <string name="nm_setup_source_title">Какая модель отвечает?</string>
     <string name="nm_setup_source_sub">Ваш аккаунт уже даёт одну. Можно добавить и свой API-ключ и переключаться в любой момент.</string>
     <string name="nm_setup_source_cloud">Использовать модель nanoMuse Cloud</string>
-    <string name="nm_setup_source_cloud_sub">DeepSeek для чата и Qwen для рук, с бесплатным лимитом на аккаунт, который оплачивает разработчик. Настраивать нечего.</string>
+    <string name="nm_setup_source_cloud_sub">DeepSeek для чата и Qwen для рук, с бесплатным лимитом на аккаунт, который оплачивает разработчик.</string>
     <string name="nm_setup_source_own_sub">OpenAI, Anthropic, DeepSeek, Bailian и другие OpenAI-совместимые эндпоинты. Ключ остаётся на этом телефоне.</string>
     <string name="nm_setup_source_fine_print">Они не конкурируют: модель Cloud остаётся доступной, а каждая группа моделей выбирает свою.</string>
     <string name="nm_setup_password_title">Задайте пароль</string>
@@ -705,9 +705,9 @@
     <string name="nm_welcome_feat_hands_sub">Берёт билет на поезд, заказывает еду, ищет что-то в приложении; вы смотрите и можете остановить в любой момент</string>
     <string name="nm_welcome_feat_reach">Связь: ваши компьютеры, отсюда</string>
     <string name="nm_welcome_feat_reach_sub">Установите nanoMuse Desktop на Mac, Windows или Linux, войдите с той же учётной записью и давайте ему работу с телефона</string>
-    <string name="nm_welcome_notice">nanoMuse является некоммерческим проектом сообщества с открытым кодом, бесплатным навсегда. Модель идёт с бесплатным лимитом, который оплачивает разработчик; дальше нужен ваш собственный ключ. Ничего не продаётся; что хранит релей, написано в политике конфиденциальности, а Настройки → Управление данными в ваших руках.</string>
+    <string name="nm_welcome_notice">nanoMuse является некоммерческим проектом сообщества с открытым кодом, бесплатным навсегда.</string>
     <string name="nm_welcome_hands_title">Разрешите ему пользоваться телефоном</string>
-    <string name="nm_welcome_hands_sub">С двумя разрешениями он может открывать приложения, нажимать и печатать за вас. Капсула с каждым шагом и кнопкой «Стоп» остаётся на экране; входы, пароли и коды всегда за вами.</string>
+    <string name="nm_welcome_hands_sub">С двумя разрешениями он может открывать приложения, нажимать и печатать за вас.</string>
     <string name="nm_welcome_hands_turn_on">Включить</string>
     <string name="nm_welcome_skip">Пока пропустить</string>
     <string name="nm_welcome_hands_fine_print">Всё остальное работает и без них. Они находятся в Настройки → Руки, когда понадобятся.</string>
@@ -734,7 +734,7 @@
     <string name="nm_cloud_server_now">Сервер: %1$s</string>
     <string name="nm_cloud_server_ok">%1$s ответил: релей %2$s.</string>
     <string name="nm_cloud_server_bad_url">Введите адрес релея, например https://relay.example.org.</string>
-    <string name="nm_cloud_server_https">Для сервера вне вашей собственной сети используйте https. Для частного адреса (10.x, 192.168.x, 172.16-31.x, localhost, имя .local или .ts.net) подойдёт и http.</string>
+    <string name="nm_cloud_server_https">Для сервера вне вашей собственной сети используйте https.</string>
     <string name="nm_lan_only_https">Незашифрованный http:// работает только для адресов в вашей собственной сети (10.x, 172.16-31.x, 192.168.x, имена .local); для %1$s используйте https://.</string>
     <string name="nm_cloud_server_unreachable">По адресу %1$s релей не ответил. Проверьте адрес и что релей запущен.</string>
     <string name="nm_cloud_server_default">Вернуться к nanoMuse Cloud</string>
@@ -744,7 +744,7 @@
 
     <!-- Text-message codes: said on the sign-in screen before asking, and for the relay's phone_region answer -->
     <string name="nm_cloud_sms_region">Коды по SMS приходят только на номера материкового Китая. Используйте вместо этого адрес электронной почты.</string>
-    <string name="nm_cloud_fine_print">Релей хранит идентификатор аккаунта, замаскированный идентификатор, счётчики использования, а также имя и образ вашего агента; что ещё хранится и что вы можете отключить, описано в политике конфиденциальности.</string>
+    <string name="nm_cloud_fine_print">Релей хранит идентификатор аккаунта, замаскированный идентификатор, счётчики использования, а также имя и образ вашего агента.</string>
     <string name="nm_cloud_not_signed_in">Вход не выполнен</string>
     <string name="nm_cloud_not_signed_in_sub">Войдите по номеру телефона или e-mail, чтобы получить бесплатный лимит. Ваши собственные провайдеры остаются как есть.</string>
     <string name="nm_cloud_sign_in">Войти</string>
@@ -776,9 +776,9 @@
     <string name="nm_cloud_err_account_deleted">Этот аккаунт удалён. Войдите снова, чтобы начать новый.</string>
     <string name="nm_cloud_err_out_of_tokens">Лимит исчерпан.</string>
     <string name="nm_cloud_err_daily_cap">Дневная квота токенов исчерпана; она вернётся завтра.</string>
-    <string name="nm_cloud_err_allowance">Бесплатный лимит исчерпан. Пригласите друга (+¥%1$s каждому из вас) или добавьте свой ключ в Настройки → Провайдеры; быстрее всего через Alibaba Cloud Bailian.</string>
-    <string name="nm_cloud_err_allowance_abroad">Бесплатный лимит исчерпан. Пригласите друга (+¥%1$s каждому из вас) или добавьте свой ключ в Настройки → Провайдеры; быстрее всего через OpenRouter: один аккаунт, один ключ, оплата по факту.</string>
-    <string name="nm_cloud_warn_line">Бесплатный лимит почти исчерпан: осталось ¥%1$s из ¥%2$s. Пригласите друга (+¥%3$s каждому из вас) или добавьте свой ключ, и то и другое в разделе «Аккаунт».</string>
+    <string name="nm_cloud_err_allowance">Бесплатный лимит исчерпан. Пригласите друга (+¥%1$s каждому из вас) или добавьте свой ключ в Настройки → Провайдеры.</string>
+    <string name="nm_cloud_err_allowance_abroad">Бесплатный лимит исчерпан. Пригласите друга (+¥%1$s каждому из вас) или добавьте свой ключ в Настройки → Провайдеры.</string>
+    <string name="nm_cloud_warn_line">Бесплатный лимит почти исчерпан: осталось ¥%1$s из ¥%2$s.</string>
     <string name="nm_cloud_err_rate_limited">Слишком много запросов сразу. Минуту, пожалуйста.</string>
     <string name="nm_cloud_err_unreachable">Не удалось связаться с nanoMuse Cloud. Проверьте соединение.</string>
     <string name="nm_cloud_err_generic">Что-то пошло не так.</string>
@@ -790,15 +790,15 @@
     <string name="nm_cloud_err_password_short">Пароль должен быть не короче 8 символов.</string>
     <string name="nm_cloud_err_password_weak">Этот пароль слишком легко угадать.</string>
     <string name="nm_cloud_err_signup_closed">Регистрация на этом релее пока приостановлена. Уже существующий аккаунт может войти как прежде.</string>
-    <string name="nm_cloud_err_domain_limited">Адреса этого домена исчерпали дневной лимит регистраций на этом релее. Попробуйте завтра или используйте другой адрес.</string>
+    <string name="nm_cloud_err_domain_limited">Адреса этого домена исчерпали дневной лимит регистраций на этом релее.</string>
     <string name="nm_cloud_err_channel_unsupported">Этот релей не отправляет коды на такой тип адреса. Используйте другой тип (e-mail или номер телефона) или войдите по паролю.</string>
     <string name="nm_cloud_err_too_large">Это сообщение слишком велико для модели. Сократите его, уберите часть вложений или начните новый чат.</string>
-    <string name="nm_cloud_err_content_rejected">Проверка содержимого у поставщика модели отклонила этот запрос. Попробуйте другие слова, а если это повторяется, начните новый чат: слова, к которым есть претензии, могут быть раньше в разговоре.</string>
+    <string name="nm_cloud_err_content_rejected">Проверка содержимого у поставщика модели отклонила этот запрос.</string>
     <string name="nm_cloud_err_provider_busy">Провайдер модели сейчас перегружен. Повторите через минуту.</string>
     <string name="nm_cloud_err_provider_busy_wait">Провайдер модели сейчас перегружен. Повторите через %1$s.</string>
     <string name="nm_cloud_err_model_not_offered">nanoMuse Cloud больше не предлагает эту модель. Выберите другую в Настройки → nanoMuse Cloud.</string>
     <string name="nm_cloud_err_relay_down">nanoMuse Cloud не ответил. Повторите через минуту.</string>
-    <string name="nm_cloud_err_allowance_paused">Бесплатный лимит на этом релее пока приостановлен, не исчерпан. Добавьте свой ключ или войдите с подпиской, за которую уже платите, в Настройки → nanoMuse Cloud. Ваш вход, ваши устройства и остаток сохраняются как есть.</string>
+    <string name="nm_cloud_err_allowance_paused">Бесплатный лимит на этом релее пока приостановлен, не исчерпан.</string>
     <string name="nm_cloud_err_service_paused">nanoMuse Cloud пока приостановлен оператором; ваш вход и данные сохранены. Повторите позже.</string>
     <string name="nm_cloud_err_sync_paused">Синхронизация разговоров на этом релее пока приостановлена; сохранённое остаётся, а устройства работают каждое само по себе.</string>
     <string name="nm_cloud_err_hub_paused">Связь между устройствами на этом релее пока приостановлена; каждое устройство работает само по себе.</string>
@@ -818,7 +818,7 @@
     <string name="nm_cloud_password_new">Новый пароль (8 символов или больше)</string>
     <string name="nm_cloud_password_confirm">Повторите новый пароль</string>
     <string name="nm_cloud_password_mismatch">Пароли не совпадают.</string>
-    <string name="nm_cloud_password_why">С паролем вы можете войти на другом устройстве, не дожидаясь кода. Сразу после входа по коду поле текущего пароля можно оставить пустым.</string>
+    <string name="nm_cloud_password_why">С паролем вы можете войти на другом устройстве, не дожидаясь кода.</string>
     <string name="nm_cloud_password_remove">Удалить пароль</string>
     <string name="nm_cloud_password_saved">Пароль сохранён.</string>
     <string name="nm_cloud_password_removed">Пароль удалён.</string>
@@ -857,7 +857,7 @@
     <string name="nm_ways_sub">Два пути дальше; ваш вход и ваши устройства работают в любом случае.</string>
     <string name="nm_ways_key_title">Использовать свой ключ модели</string>
     <string name="nm_ways_key_guide">Пошаговая инструкция</string>
-    <string name="nm_ways_region_cn">Сначала Alibaba Cloud Bailian: один ключ покрывает чат, экран, картинки и клипы, а аккаунты регистрируются из материкового Китая. У каждого провайдера ниже написано, что он покрывает.</string>
+    <string name="nm_ways_region_cn">Сначала Alibaba Cloud Bailian: один ключ покрывает чат, экран, картинки и клипы, а аккаунты регистрируются из материкового Китая.</string>
     <string name="nm_ways_region_global">Сначала OpenRouter или OpenAI: один ключ, большинство моделей, оплата по факту. У каждого провайдера ниже написано, что он покрывает.</string>
     <string name="nm_ways_add">Добавить</string>
     <string name="nm_ways_add_named">Добавить %1$s</string>
@@ -866,8 +866,8 @@
     <string name="nm_ways_more">Ещё провайдеры</string>
     <string name="nm_ways_less">Свернуть</string>
     <string name="nm_ways_sub_title">Подписка, за которую вы уже платите</string>
-    <string name="nm_ways_sub_body">План ChatGPT, Claude или Kimi может войти здесь вместо ключа. Он покрывает чат и экран, но не картинки и клипы.</string>
-    <string name="nm_ways_chatgpt_note">Условия OpenAI разрешают использовать план ChatGPT только внутри собственного Codex от OpenAI; другим приложениям этот доступ уже отключали (OpenCode, январь 2026). Если перестанет работать, API-ключ работает.</string>
+    <string name="nm_ways_sub_body">План ChatGPT, Claude или Kimi может войти здесь вместо ключа.</string>
+    <string name="nm_ways_chatgpt_note">Условия OpenAI разрешают использовать план ChatGPT только внутри собственного Codex от OpenAI.</string>
     <string name="nm_cap_chat">чат</string>
     <string name="nm_cap_screen">экран</string>
     <string name="nm_cap_pictures">картинки</string>
@@ -885,8 +885,8 @@
     <string name="nm_cloud_ev_contribute_default">Управление данными: включено для новых аккаунтов</string>
     <string name="nm_data_title">Управление данными</string>
     <string name="nm_data_improve">Помогать улучшать ИИ-модели nanoMuse</string>
-    <string name="nm_data_why">Пока это включено, текст этих чатов (что вы написали, что ответила модель и какие инструменты она решила вызвать) попадает и в обучающий набор для собственной открытой модели сообщества: без вашей памяти и SOUL (системного промпта), без того, что вернули инструменты, без картинок и без того, кто вы. Выключено: больше ничего не добавляется; сама запись остаётся, пока вы её не удалите. Реплики с вашим собственным ключом есть в записи, но никогда в обучающем наборе.</string>
-    <string name="nm_data_record_why">nanoMuse Cloud хранит каждую реплику ваших чатов с его моделями целиком как запись вашего аккаунта: что ушло модели, что она ответила, инструменты и что они вернули, картинки как файлы. Начиная с приложения 1.0.7 туда попадают и реплики, отвеченные с вашим собственным ключом. Это ваши данные: читать их могут только ваши устройства и тот, кто держит релей.</string>
+    <string name="nm_data_why">Пока это включено, текст этих чатов (что вы написали, что ответила модель и какие инструменты она решила вызвать) попадает и в обучающий набор для собственной открытой модели сообщества..</string>
+    <string name="nm_data_record_why">nanoMuse Cloud хранит каждую реплику ваших чатов с его моделями целиком как запись вашего аккаунта.</string>
     <string name="nm_data_record_held">В записи %1$d реплик этого аккаунта (%2$d с вашими собственными ключами), картинок: %3$d.</string>
     <string name="nm_data_record_empty">В записи пока ничего нет от этого аккаунта.</string>
     <string name="nm_data_record_keep_days">Этот релей хранит реплику %1$d дн.</string>
@@ -897,7 +897,7 @@
     <string name="nm_data_on_toast">Включено. Выключить можно здесь в любой момент.</string>
     <string name="nm_data_off_toast">Выключено. В обучающий набор больше ничего не добавляется.</string>
     <string name="nm_data_delete">Удалить запись и сохранённые разговоры</string>
-    <string name="nm_data_delete_sub">Удаляет запись чатов этого аккаунта и каждую сохранённую от него обучающую реплику, включён переключатель сейчас или нет. Выключение переключателя оставляет сохранённое, пока вы не удалите его здесь.</string>
+    <string name="nm_data_delete_sub">Удаляет запись чатов этого аккаунта и каждую сохранённую от него обучающую реплику, включён переключатель сейчас или нет.</string>
     <string name="nm_data_delete_confirm">Запись ваших чатов и сохранённые обучающие реплики удаляются с сервера. Это нельзя отменить.</string>
     <string name="nm_data_deleted">Удалено: реплик записи %1$d, файлов %2$d, обучающих реплик %3$d.</string>
     <string name="nm_data_sign_in">Войдите в nanoMuse Cloud, чтобы этим пользоваться.</string>
@@ -938,17 +938,17 @@
     <string name="nm_cloud_ev_upstream_error">Провайдер модели вернул ошибку</string>
     <string name="nm_cloud_sign_out_here">Выйти на этом телефоне</string>
     <string name="nm_cloud_sign_out_everywhere">Выйти везде</string>
-    <string name="nm_cloud_sign_out_everywhere_confirm">Каждое устройство, вошедшее в этот аккаунт, теряет свой ключ, включая этот телефон. Аккаунт остаётся; войти снова можно в любой момент.</string>
+    <string name="nm_cloud_sign_out_everywhere_confirm">Каждое устройство, вошедшее в этот аккаунт, теряет свой ключ, включая этот телефон.</string>
     <string name="nm_cloud_delete_account">Удалить аккаунт</string>
-    <string name="nm_cloud_delete_account_confirm">Аккаунт, его входы, использование и история удаляются на релее, а чаты, память, лента, цели и лицо этого аккаунта удаляются с этого телефона. Это нельзя отменить.</string>
+    <string name="nm_cloud_delete_account_confirm">Аккаунт, его входы, использование и история удаляются на релее, а чаты, память, лента, цели и лицо этого аккаунта удаляются с этого телефона..</string>
     <string name="nm_cloud_keep_chats">Оставить чаты этого аккаунта на этом устройстве</string>
-    <string name="nm_cloud_keep_chats_sub">Выключено: чаты, память, лента, цели и лицо этого аккаунта удаляются с этого телефона. Если синхронизация включена, чаты остаются на релее до следующего входа.</string>
+    <string name="nm_cloud_keep_chats_sub">Выключено: чаты, память, лента, цели и лицо этого аккаунта удаляются с этого телефона.</string>
     <string name="nm_cloud_sign_in_ended">Вход на этом телефоне завершён. Войдите снова, чтобы продолжить; до тех пор ваши чаты остаются на этом устройстве.</string>
 
     <!-- 0.1.20: the coding agents on the account's computers -->
     <string name="nm_coding_title">Агенты для кода</string>
-    <string name="nm_coding_intro">Cursor, Codex и Claude Code на ваших компьютерах: их сессии, их последний ответ и сообщение любому из них, отсюда. Ничего их на телефон не копируется.</string>
-    <string name="nm_coding_no_computer">Ни один компьютер с агентом для кода не в сети. Запустите nanoMuse на компьютере, где установлен Cursor, Codex или Claude Code, войдя с этим аккаунтом.</string>
+    <string name="nm_coding_intro">Cursor, Codex и Claude Code на ваших компьютерах: их сессии, их последний ответ и сообщение любому из них, отсюда.</string>
+    <string name="nm_coding_no_computer">Ни один компьютер с агентом для кода не в сети. Запустите nanoMuse на компьютере, где установлен Cursor, Codex или Claude Code, войдя с этим аккаунтом..</string>
     <string name="nm_coding_account_hint">Этот телефон вошёл как %1$s; компьютер должен использовать тот же аккаунт.</string>
     <string name="nm_coding_refresh">Обновить</string>
     <string name="nm_coding_all">Все</string>
@@ -982,7 +982,7 @@
     <string name="nm_cloud_tokens_line">Токенов всего: %1$s · сегодня: %2$s</string>
     <string name="nm_cloud_notice_title">Бесплатно, открытый код, некоммерческий</string>
     <string name="nm_cloud_notice_closing">Нашли ошибку, хотите функцию, есть патч? Репозиторий на GitHub и есть то самое место.</string>
-    <string name="nm_cloud_notice">nanoMuse является некоммерческим проектом сообщества с открытым кодом, бесплатным навсегда. Модель идёт с бесплатным лимитом, который оплачивает разработчик; дальше нужен ваш собственный ключ. Ничего не продаётся; что хранит релей, написано в политике конфиденциальности, а Настройки → Управление данными в ваших руках. Удалить аккаунт можно когда угодно.</string>
+    <string name="nm_cloud_notice">nanoMuse является некоммерческим проектом сообщества с открытым кодом, бесплатным навсегда.</string>
 
     <!-- nanoMuse: devices on the hub -->
     <string name="nm_hub_channel">Сообщения от ваших устройств</string>
@@ -1004,9 +1004,9 @@
     <string name="nm_devices_title">Устройства</string>
     <string name="nm_devices_intro">Каждое устройство, вошедшее в этот аккаунт (этот телефон, ваши компьютеры, веб-консоль,) может просить другие о чём-то, в любой сети.</string>
     <string name="nm_devices_join">Доступен с ваших устройств</string>
-    <string name="nm_devices_join_sub">Держит этот телефон на связи, чтобы другие ваши устройства могли о чём-то его просить. Пока включено, показывается тихое уведомление.</string>
+    <string name="nm_devices_join_sub">Держит этот телефон на связи, чтобы другие ваши устройства могли о чём-то его просить.</string>
     <string name="nm_devices_remote_control">Разрешить другим устройствам управлять этим телефоном</string>
-    <string name="nm_devices_remote_control_sub">Оболочка, файлы, экран и задачи для агента этого телефона. Выкл.: этот телефон по-прежнему видит другие и может управлять ими.</string>
+    <string name="nm_devices_remote_control_sub">Оболочка, файлы, экран и задачи для агента этого телефона.</string>
     <string name="nm_devices_name">Имя этого телефона</string>
     <string name="nm_devices_connected">Подключено</string>
     <string name="nm_devices_connecting">Подключаемся…</string>
@@ -1020,15 +1020,15 @@
     <string name="nm_devices_web_copied">Ссылка скопирована</string>
     <string name="nm_devices_forget">Забыть</string>
     <string name="nm_devices_forget_sub">Убрать это устройство из списка. Оно вернётся, когда в следующий раз войдёт с этим аккаунтом.</string>
-    <string name="nm_devices_how">В чате просто попросите: «на моём Mac покажи папку загрузок», «скажи моему ПК собрать проект и прислать мне лог». Подтверждения показываются на этом телефоне.</string>
+    <string name="nm_devices_how">В чате просто попросите: «на моём Mac покажи папку загрузок», «скажи моему ПК собрать проект и прислать мне лог».</string>
     <string name="nm_run_on_title">Где выполнять чат</string>
-    <string name="nm_run_on_intro">Где работает агент. На сервере этот телефон только показывает разговор: ход выполняется на том устройстве, в той же среде, которой управляет веб-консоль, а его файлы, оболочка и инструменты остаются там.</string>
+    <string name="nm_run_on_intro">Где работает агент. На сервере этот телефон только показывает разговор.</string>
     <string name="nm_run_on_local">Этот телефон</string>
     <string name="nm_run_on_local_sub">Агент работает здесь, с файлами и приложениями этого телефона.</string>
     <string name="nm_run_on_server">Сервер</string>
     <string name="nm_run_on_auto">Любой компьютер в сети</string>
     <string name="nm_run_on_none">Ни одно другое устройство этого аккаунта не может взять ход</string>
-    <string name="nm_run_on_hint">Относится к основному чату. Сообщение, начинающееся с @, по-прежнему уходит названному устройству. Сервер должен быть в сети; если нет, ход отклоняется, а не выполняется здесь.</string>
+    <string name="nm_run_on_hint">Относится к основному чату. Сообщение, начинающееся с @, по-прежнему уходит названному устройству.</string>
 
     <!-- 0.1.21: hub and coding errors in words; the devices row when the relay refuses -->
     <string name="nm_hub_err_disconnected">Сейчас нет подключения к хабу.</string>
@@ -1048,7 +1048,7 @@
 
     <!-- 0.1.32: Settings → Connectors: the services the agent can be let into (the desktop's catalogue) -->
     <string name="nm_connectors_title">Коннекторы</string>
-    <string name="nm_connectors_intro">Впустите агента в сервисы, которыми вы пользуетесь. Каждый из них: собственный удалённый MCP-сервер поставщика; большинство входят с аккаунтом, который у вас уже есть, некоторым нужен ключ. Подключённый сервис становится записью MCP-сервера, которой агент может пользоваться в любом чате.</string>
+    <string name="nm_connectors_intro">Впустите агента в сервисы, которыми вы пользуетесь. Каждый из них.</string>
     <string name="nm_connectors_connected_n">Подключено: %1$d</string>
     <string name="nm_connectors_manage">Управлять в MCP</string>
     <string name="nm_connectors_connected">Подключено</string>
@@ -1057,7 +1057,7 @@
     <string name="nm_connectors_sign_in">Войти</string>
     <string name="nm_connectors_disconnect">Отключить</string>
     <string name="nm_connectors_docs">Страница поставщика об этом сервере</string>
-    <string name="nm_connectors_how_oauth">Входит с вашим аккаунтом %1$s в браузере; nanoMuse регистрируется в сервисе сам, так что вводить ничего не нужно. Токен остаётся на этом телефоне.</string>
+    <string name="nm_connectors_how_oauth">Входит с вашим аккаунтом %1$s в браузере; nanoMuse регистрируется в сервисе сам, так что вводить ничего не нужно.</string>
     <string name="nm_connectors_how_key">Нужен ключ от сервиса: %1$s. Он хранится в записи MCP только на этом телефоне.</string>
     <string name="nm_connectors_how_none">Открыт для всех; вход не нужен.</string>
     <string name="nm_connectors_how_auto">Сначала проверяет, что нужно серверу: ничего, вход или ключ.</string>
@@ -1079,7 +1079,7 @@
     <string name="nm_connectors_elsewhere_only">Подключено на %1$s. В каталоге этого телефона его нет; добавьте в «Свои серверы», если он нужен здесь.</string>
     <string name="nm_connectors_elsewhere_device">другое устройство</string>
     <string name="nm_connectors_own_n">Своих: %1$d · добавить по адресу, команде или JSON</string>
-    <string name="nm_connectors_how_client">%1$s не регистрирует приложения сам, поэтому нужна разовая настройка на минуту: создайте собственное OAuth-приложение в его настройках для разработчиков, укажите ему адрес обратного вызова ниже и вставьте сюда client ID приложения (и секрет, если он есть). Оба остаются на этом телефоне.</string>
+    <string name="nm_connectors_how_client">%1$s не регистрирует приложения сам, поэтому нужна разовая настройка на минуту.</string>
     <string name="nm_connectors_client_developer">Открыть настройки для разработчиков %1$s</string>
     <string name="nm_connectors_client_redirect">Адрес обратного вызова (redirect) для приложения, нажмите, чтобы скопировать:</string>
     <string name="nm_connectors_client_copy">Копировать</string>
@@ -1101,7 +1101,7 @@
 
     <!-- Conversation sync between the account's devices (contract C7) -->
     <string name="nm_sync_title">Синхронизировать разговоры между моими устройствами</string>
-    <string name="nm_sync_caption">Текст ваших чатов хранится в nanoMuse Cloud, чтобы каждое устройство показывало одни и те же разговоры. Файлы и изображения остаются на устройстве, где были созданы.</string>
+    <string name="nm_sync_caption">Текст ваших чатов хранится в nanoMuse Cloud, чтобы каждое устройство показывало одни и те же разговоры.</string>
     <string name="nm_sync_sign_in">Войдите, чтобы синхронизировать</string>
     <string name="nm_sync_on_toast">Включено. Разговоры этого телефона отправляются.</string>
     <string name="nm_sync_off_toast">Выключено. Сохранённое удалено.</string>
@@ -1165,7 +1165,7 @@
     <string name="nm_network_test_fail">Не удалось достичь %1$s через прокси: %2$s</string>
     <string name="nm_network_test_status">HTTP %1$d</string>
     <string name="nm_network_invalid">Введите хост и порт от 1 до 65535.</string>
-    <string name="nm_network_proxy_caption">Через него идут только запросы к провайдерам, добавленным с вашим ключом, и к плану ChatGPT. nanoMuse Cloud, ваши компьютеры и локальная сеть через него не идут никогда. Хранится только на этом телефоне.</string>
+    <string name="nm_network_proxy_caption">Через него идут только запросы к провайдерам, добавленным с вашим ключом, и к плану ChatGPT.</string>
     <string name="nm_network_hosts_caption">Через прокси идут: %1$s</string>
     <string name="nm_ways_title_day">Сегодняшняя доля бесплатного лимита исчерпана.</string>
     <string name="nm_ways_day_sub">Она вернётся с новым днём; способы ниже работают уже сейчас.</string>
@@ -1176,7 +1176,7 @@
     <string name="nm_ways_devices">Устройства</string>
     <!-- 0.1.41 Choice: Settings → Models, the "Use it for" card, one turn on the Cloud -->
     <string name="nm_models_title">Модели</string>
-    <string name="nm_models_intro">Какая модель за что отвечает. Каждая строка открывает выбор; там появляются nanoMuse Cloud и добавленные вами провайдеры с подходящими моделями.</string>
+    <string name="nm_models_intro">Какая модель за что отвечает. Каждая строка открывает выбор.</string>
     <string name="nm_models_chat_title">Чат</string>
     <string name="nm_models_chat_sub">Модель, которая говорит с вами.</string>
     <string name="nm_models_hands_title">Управление экраном</string>
@@ -1190,10 +1190,10 @@
     <string name="nm_models_media_more_sub">Ввести имя модели, посмотреть, что остановится без какой модели, или заново проверить, какие видеомодели доступны ключу.</string>
     <string name="nm_models_cloud_switch">Использовать модели nanoMuse Cloud</string>
     <string name="nm_models_cloud_on_sub">nanoMuse Cloud входит в источники для строк ниже; то, что выполняется на нём, списывается с вашего лимита.</string>
-    <string name="nm_models_cloud_off_sub">Выключено: на nanoMuse Cloud ничего не выполняется, пока вы не нажмёте \"Использовать nanoMuse Cloud в этот раз\". Вы остаётесь в аккаунте для синхронизации и своих устройств.</string>
+    <string name="nm_models_cloud_off_sub">Выключено: на nanoMuse Cloud ничего не выполняется, пока вы не нажмёте \"Использовать nanoMuse Cloud в этот раз\".</string>
     <string name="nm_models_cloud_off_refused">Сначала добавьте собственного провайдера; с выключенным nanoMuse Cloud отвечать было бы нечему.</string>
     <string name="nm_chat_no_model">Сейчас ни одна модель не может ответить. Выберите одну в Настройки › Модели.</string>
-    <string name="nm_cloud_provider_no_delete">Этот провайдер и есть ваш аккаунт nanoMuse Cloud. Выключите его выше, чтобы не использовать его модели; чтобы выйти, откройте Настройки › nanoMuse Cloud.</string>
+    <string name="nm_cloud_provider_no_delete">Этот провайдер и есть ваш аккаунт nanoMuse Cloud. Выключите его выше, чтобы не использовать его модели.</string>
     <string name="nm_welcome_own_key">Использовать свой ключ API</string>
     <string name="nm_useit_title">Для чего использовать</string>
     <string name="nm_useit_body_signed_out">Выберите, чем будет заниматься этот ключ.</string>
@@ -1224,7 +1224,7 @@
     <string name="nm_a11y_not_liked">Не отмечено</string>
     <string name="nm_a11y_post_details">Сведения о записи</string>
     <string name="nm_claude_sign_in_unavailable">Эта сборка не может использовать вход через Claude. Добавьте Anthropic с API-ключом.</string>
-    <string name="nm_oauth_rescue_hint">Если браузер показывает страницу ошибки на localhost, ваш прокси или VPN перехватывает ответ. Добавьте localhost в его список исключений или скопируйте адрес страницы и вставьте его сюда.</string>
+    <string name="nm_oauth_rescue_hint">Если браузер показывает страницу ошибки на localhost, ваш прокси или VPN перехватывает ответ.</string>
     <string name="nm_oauth_rescue_placeholder">Вставьте адрес сюда</string>
     <string name="nm_oauth_rescue_continue">Продолжить</string>
     <string name="nm_oauth_rescue_no_code">В этом адресе нет кода входа.</string>
@@ -1239,10 +1239,10 @@
     <!-- nanoMuse: backup choices and the headless run (#560, #561) -->
     <string name="nm_backup_chat_files">Файлы в чатах</string>
     <string name="nm_backup_chat_files_on">Каждое вложение, выгруженный файл и файл рабочей области уходят вместе с сообщениями.</string>
-    <string name="nm_backup_chat_files_off">Только сообщения. Файлы перечисляются, но не включаются; восстановление вернёт чаты без них. Пакет остаётся небольшим для сервера, который отклоняет крупные загрузки.</string>
-    <string name="nm_backup_hint_too_large">Сервер отклонил пакет из-за размера. Чаще всего это его лимит загрузки (nginx: client_max_body_size); увеличьте его или сохраните чаты без файлов.</string>
+    <string name="nm_backup_chat_files_off">Только сообщения. Файлы перечисляются, но не включаются; восстановление вернёт чаты без них.</string>
+    <string name="nm_backup_hint_too_large">Сервер отклонил пакет из-за размера. Чаще всего это его лимит загрузки (nginx.</string>
     <string name="nm_backup_delivery_failed">Доставка не удалась.</string>
-    <string name="nm_backup_run_needs_passphrase">Шифрование включено, а пароль вводится на странице резервного копирования; запуск из оболочки не может его запросить. Начните резервное копирование на странице или выключите там шифрование.</string>
+    <string name="nm_backup_run_needs_passphrase">Шифрование включено, а пароль вводится на странице резервного копирования; запуск из оболочки не может его запросить.</string>
     <string name="nm_backup_run_started">Резервное копирование запущено из оболочки.</string>
 
     <!-- The line under the typing dots while the model has not said anything yet -->
@@ -1427,7 +1427,7 @@
     <string name="nm_hands_wireless_step_usb_brief">Сохраняет работу фонового экрана при отключении Wi-Fi</string>
     <string name="nm_hands_wireless_step_usb_action">Открыть параметры разработчика</string>
     <string name="nm_hands_wireless_step_a11y">Включите спецвозможности</string>
-    <string name="nm_hands_wireless_step_a11y_body">Включите nanoMuse в разделе «Установленные приложения». Тогда nanoMuse сможет автоматически считать 6-значный код сопряжения.</string>
+    <string name="nm_hands_wireless_step_a11y_body">Включите nanoMuse в разделе «Установленные приложения».</string>
     <string name="nm_hands_wireless_step_a11y_brief">Автоматически считывает код сопряжения и выполняет жесты</string>
     <string name="nm_hands_wireless_step_a11y_action">Открыть спецвозможности</string>
     <string name="nm_hands_wireless_a11y_skip">Пропустить и ввести код через уведомление</string>
@@ -1525,14 +1525,14 @@
     <string name="nm_safety_unattended">Без участия пользователя</string>
     <string name="nm_safety_cautious_detail">Подтверждать чувствительные действия и установку программ.</string>
     <string name="nm_safety_balanced_detail">Применять обычные правила и сохранённые разрешения.</string>
-    <string name="nm_safety_unattended_detail">Локальные действия выполняются без обычного подтверждения, даже в первый раз. Обязательные шаги вроде входа в браузере или уточнения недостающих данных по-прежнему запрашиваются у вас. Для системных разрешений и защищённых действий нужно отдельное согласие.</string>
+    <string name="nm_safety_unattended_detail">Локальные действия выполняются без обычного подтверждения, даже в первый раз.</string>
     <string name="nm_safety_unattended_upgrade">Старый режим по-прежнему действует. Выберите «Без участия пользователя», чтобы выполнять новые локальные действия без подтверждения.</string>
     <string name="nm_risk_decline_reason">Причина отказа (необязательно)</string>
     <string name="nm_risk_previous_decline">Предыдущая причина: %1$s</string>
     <string name="nm_hands_capsule_expand">Развернуть</string>
     <string name="nm_hands_capsule_collapse">Свернуть</string>
     <string name="nm_hands_overlay_section">Фоновое окно</string>
-    <string name="nm_hands_overlay_footer">Выберите, как фоновая задача отображается поверх других приложений. Прогресс и остановка всегда доступны в чате.</string>
+    <string name="nm_hands_overlay_footer">Выберите, как фоновая задача отображается поверх других приложений.</string>
     <string name="nm_hands_overlay_compact_title">Компактная капсула</string>
     <string name="nm_hands_overlay_compact_sub">Свёрнута в небольшую капсулу с кнопками Развернуть и Стоп</string>
     <string name="nm_hands_overlay_preview_title">Живой предпросмотр</string>
@@ -1554,25 +1554,25 @@
     <string name="nm_voice_input_button_title">Встроенная кнопка голосового ввода</string>
     <string name="nm_voice_input_button_sub">По умолчанию выключена: используйте диктовку клавиатуры для ввода голосом или включите, чтобы открыть встроенную голосовую панель</string>
     <string name="nm_psync_title">Синхронизировать API-провайдеров между устройствами</string>
-    <string name="nm_psync_caption">Адреса API, списки моделей и ключи хранятся в nanoMuse Cloud в зашифрованном виде (AES-256-GCM), чтобы ими могли пользоваться все ваши устройства. Локальные адреса loopback и входы через OAuth остаются на этом устройстве.</string>
+    <string name="nm_psync_caption">Адреса API, списки моделей и ключи хранятся в nanoMuse Cloud в зашифрованном виде (AES-256-GCM), чтобы ими могли пользоваться все ваши устройства..</string>
     <string name="nm_psync_sign_in">Войдите, чтобы включить синхронизацию.</string>
     <string name="nm_psync_kept">Сейчас синхронизировано: %1$d.</string>
     <string name="nm_psync_on_toast">Включено. Ваши API-провайдеры синхронизируются.</string>
     <string name="nm_psync_off_toast">Выключено. Синхронизированные API-провайдеры удалены из nanoMuse Cloud.</string>
-    <string name="nm_psync_off_confirm">При выключении все синхронизированные API-провайдеры немедленно удаляются из nanoMuse Cloud. Локальные настройки на устройствах сохраняются.</string>
+    <string name="nm_psync_off_confirm">При выключении все синхронизированные API-провайдеры немедленно удаляются из nanoMuse Cloud.</string>
     <string name="nm_psync_turn_off">Выключить</string>
     <string name="nm_psync_delete">Удалить синхронизированных API-провайдеров</string>
     <string name="nm_psync_delete_sub">Удаляет зашифрованные копии из nanoMuse Cloud. Локальные настройки на устройствах сохраняются; синхронизация остаётся включённой.</string>
-    <string name="nm_psync_delete_confirm">Синхронизированные API-провайдеры и зашифрованные ключи будут удалены из nanoMuse Cloud. Настройки на ваших устройствах останутся без изменений.</string>
+    <string name="nm_psync_delete_confirm">Синхронизированные API-провайдеры и зашифрованные ключи будут удалены из nanoMuse Cloud.</string>
     <string name="nm_psync_deleted">Синхронизированные API-провайдеры удалены.</string>
 
     <string name="nm_data_deleted_simple">Сохранённые записи удалены.</string>
     <string name="nm_data_keep_on">Оставить включённым</string>
     <string name="nm_data_off_action">Выключить</string>
-    <string name="nm_data_off_confirm">При выключении аккаунт перейдёт с безлимитной бесплатной квоты на стандартную ограниченную. Включить обратно можно в любой момент. Всё равно выключить?</string>
+    <string name="nm_data_off_confirm">При выключении аккаунт перейдёт с безлимитной бесплатной квоты на стандартную ограниченную.</string>
     <string name="nm_data_off_title">Выключить «Помогать улучшать nanoMuse»?</string>
     <string name="nm_hands_overlay_scale_title">Размер плавающего предпросмотра</string>
-    <string name="nm_sync_media_sub">Включено по умолчанию. Синхронизирует фото, скриншоты, аудио и видео из чатов между устройствами. Если выключить, синхронизируются только текст и имена файлов.</string>
+    <string name="nm_sync_media_sub">Включено по умолчанию. Синхронизирует фото, скриншоты, аудио и видео из чатов между устройствами.</string>
     <string name="nm_sync_media_title">Синхронизировать изображения и медиа</string>
     <string name="nm_wait_relay_retrying">Модель занята, автоматический повтор (%1$d с)…</string>
     <string name="nm_wait_retrying">Модель занята, автоматический повтор (%1$d/%2$d)…</string>

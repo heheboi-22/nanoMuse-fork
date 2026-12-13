@@ -40,7 +40,7 @@
 
     <!-- 第一次對話：開場白 -->
     <string name="nm_intro_hello">你好，我是 nanoMuse，住在你手機裡的私人助理。讓我替你分擔幾件事。</string>
-    <string name="nm_intro_how_i_work">先說說我怎麼工作：\n\n- 我有自己的電腦，一個 Linux 沙盒和一個瀏覽器，能跑指令、開網頁、填表單。\n- 你掛載給我的檔案和相簿，我能讀、能整理；提醒和排程任務也可以交給我。\n- 關鍵的一步之前，我會先問你。\n- 一切都在這支手機上跑。對話發給你自己設定的模型；登入 nanoMuse Cloud 後，這段對話也會同步到你的其他裝置，可以在「資料控制」裡關掉。</string>
+    <string name="nm_intro_how_i_work">先說說我怎麼工作：</string>
     <string name="nm_intro_ask_name">開始之前，我該怎麼稱呼你？</string>
 
     <!-- 第一次對話：取名卡 -->
@@ -265,7 +265,7 @@
     <string name="nm_sysfiles_footer">這些檔案屬於智慧體：它是誰、它對你的了解、它記住的事、它為你寫的東西、它什麼時候自己醒來。都存在你手機裡；智慧體在它的 shell 裡透過 /var/minis/memory 讀寫，你也可以在這裡直接改。</string>
     <string name="nm_sysfile_about_lead">關於此檔案。</string>
     <string name="nm_sysfile_about_soul">這是智慧體的人格：它在每次對話裡努力守住的價值和習慣、它的名字、它回答時的風格。從 nanoMuse 自帶的範本開始，智慧體可能會隨著時間打磨它，並在改動時告訴你。你隨時可以編輯。這段說明不是檔案的一部分。</string>
-    <string name="nm_sysfile_about_user">智慧體把這個檔案當作關於你的工作筆記：你的名字、你喜歡的稱呼、你的時區，以及它要派上用場所需要的背景，比如你正在做的事。它會從你們的對話裡逐漸填進來，並在每次對話開始時讀一遍。它反映的是智慧體目前的理解，可能不完整或過時。這裡的任何內容你都可以改，智慧體會照你寫的來。這段說明不是檔案的一部分。</string>
+    <string name="nm_sysfile_about_user">智慧體把這個檔案當作關於你的工作筆記：你的名字、你喜歡的稱呼、你的時區，以及它要派上用場所需要的背景，比如你正在做的事。它會從你們的對話裡逐漸填進來，並在每次對話開始時讀一遍。它反映的是智慧體目前的理解，可能不完整或過時。這裡的任何內容你都可以改，智慧體會照你寫的來。這段說明不是檔案的一部分。.</string>
     <string name="nm_sysfile_about_memory">智慧體跨對話保留的長期記錄：值得記住的事，用它自己的話寫下，加上你從別的助手匯入的內容。逐日的日記放在同一個記憶資料夾裡。開著記憶時，每次對話開始都會讀。這段說明不是檔案的一部分。</string>
     <string name="nm_sysfile_about_feed">一段話決定動態怎麼寫：你想多看什麼、少看什麼、每條多長。每天寫動態的例程動筆前會先讀它。這段說明不是檔案的一部分。</string>
     <string name="nm_sysfile_about_heartbeat">智慧體什麼時候自己醒來：每條例程和每個目標檢查，它們的時間和上次執行的結果。由例程即時產生，所以這裡只能看；要改請去 目標 → 例程。這段說明不是檔案的一部分。</string>
@@ -478,11 +478,11 @@
     <string name="nm_media_section_chat">對話模型</string>
     <string name="nm_media_chat_footer">預設模型群組。所有對話、動態和每日例程都跑在它上面。</string>
     <string name="nm_media_section_image">圖像模型</string>
-    <string name="nm_media_image_footer">用於更換形象（四張候選和各個姿勢）以及你在對話裡要的任何圖片。列表是服務商回報給這把 key 的模型，只留下能畫圖的。阿里雲百煉：qwen-image-3.0（畫圖和擺姿勢都用它，¥0.18 一張）或 Pro 版。OpenAI：gpt-image-1。任何提供 OpenAI images 介面的服務商都可以。</string>
+    <string name="nm_media_image_footer">用於更換形象（四張候選和各個姿勢）以及你在對話裡要的任何圖片。列表是服務商回報給這把 key 的模型，只留下能畫圖的。阿里雲百煉：qwen-image-3.0（畫圖和擺姿勢都用它，¥0.18 一張）或 Pro 版。OpenAI：gpt-image-1。任何提供 OpenAI images 介面的服務商都可以。.</string>
     <string name="nm_media_image_off">設定之前無法更換形象，也畫不了圖。你問起時它會告訴你。</string>
     <string name="nm_media_need_model">在下方填寫模型名稱</string>
     <string name="nm_media_section_video">影片模型</string>
-    <string name="nm_media_video_footer">讓形象動起來（每個狀態一段循環短片）以及你要的任何短片。阿里雲百煉：wan2.2-i2v-flash（推薦，480P 每秒 ¥0.10）、其他通義萬相模型或 MiniMax/MiniMax-H3；列表裡是這把 key 能用的，每個模型需在百煉控制台的模型卡片上開通一次。按影片秒數計費；一套形象是四段幾秒的短片。</string>
+    <string name="nm_media_video_footer">讓形象動起來（每個狀態一段循環短片）以及你要的任何短片。阿里雲百煉：wan2.2-i2v-flash（推薦，480P 每秒 ¥0.10）、其他通義萬相模型或 MiniMax/MiniMax-H3；列表裡是這把 key 能用的，每個模型需在百煉控制台的模型卡片上開通一次。按影片秒數計費；一套形象是四段幾秒的短片。.</string>
     <string name="nm_media_video_off">可選。不設定的話形象保持靜態，也做不了影片。</string>
     <string name="nm_media_video_off_option">不用影片模型</string>
     <string name="nm_media_not_set">未設定</string>

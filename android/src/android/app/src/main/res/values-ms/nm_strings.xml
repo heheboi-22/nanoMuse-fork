@@ -22,7 +22,7 @@
     <string name="nm_star_action">Beri bintang di GitHub</string>
     <string name="nm_star_later">Bukan sekarang</string>
     <string name="nm_star_done">Sudah saya beri bintang</string>
-    <string name="nm_star_signed_in">Selamat datang. nanoMuse percuma, sumber terbuka dan bukan untuk keuntungan: ejen peribadi untuk sesiapa yang menjalankannya. Jika ia bermakna bagi anda, bintang di GitHub ialah cara orang seterusnya menjumpainya.</string>
+    <string name="nm_star_signed_in">Selamat datang. nanoMuse percuma, sumber terbuka dan bukan untuk keuntungan: ejen peribadi untuk sesiapa yang menjalankannya.</string>
     <plurals name="nm_star_tasks">
         <item quantity="other">%1$d tugas selesai. Jika nanoMuse berguna, bintang di GitHub membantu orang seterusnya menjumpainya.</item>
     </plurals>
@@ -33,7 +33,7 @@
     </plurals>
     <string name="nm_star_goal_done">Matlamat tercapai. Jika nanoMuse membantu anda sampai ke situ, bintang di GitHub memberitahu orang yang membinanya.</string>
     <string name="nm_star_new_look">Wajah baharu, dilukis untuk anda. Jika anda suka hala tuju nanoMuse, bintang di GitHub membantu lebih ramai orang menjumpainya.</string>
-    <string name="nm_star_exhausted">Peruntukan percuma sudah habis. Terima kasih kerana sampai sejauh ini. Jika nanoMuse layak menerimanya, bintang di GitHub mengekalkan projek ini dalam pandangan orang seterusnya.</string>
+    <string name="nm_star_exhausted">Peruntukan percuma sudah habis. Terima kasih kerana sampai sejauh ini.</string>
     <string name="nm_chat_menu_rename">Namakan semula sembang</string>
 
     <!-- Foreground-service notification title while no tool is running -->
@@ -41,7 +41,7 @@
 
     <!-- First conversation: the scripted opening (see io.github.nanomuse.onboarding) -->
     <string name="nm_intro_hello">Hai, saya nanoMuse, pembantu yang tinggal di telefon anda. Biar saya ambil alih beberapa perkara daripada anda.</string>
-    <string name="nm_intro_how_i_work">Sedikit tentang cara saya bekerja:\n\n- Saya ada komputer sendiri (kotak pasir Linux dan pelayar), jadi saya boleh menjalankan perintah, membuka laman web dan mengisi borang.\n- Saya boleh membaca dan menyusun fail serta foto yang anda lekapkan untuk saya, dan menguruskan peringatan serta tugas berjadual.\n- Sebelum sebarang langkah yang penting, saya tanya anda dahulu.\n- Semuanya berjalan di telefon ini. Mesej anda pergi ke model yang anda tetapkan; dengan nanoMuse Cloud, perbualan ini turut mengikut anda ke peranti lain; boleh dimatikan di Kawalan data.</string>
+    <string name="nm_intro_how_i_work">Sedikit tentang cara saya bekerja:</string>
     <string name="nm_intro_ask_name">Sebelum kita mula, apa patut saya panggil anda?</string>
 
     <!-- First conversation: the name chooser -->
@@ -86,7 +86,7 @@
     <string name="nm_goals_routines">Rutin</string>
     <string name="nm_goals_routines_empty">Belum ada yang dijadualkan. Rutin ialah sesuatu yang saya lakukan untuk anda pada masa yang ditetapkan, setiap hari atau pada hari yang anda pilih.</string>
     <string name="nm_goals_create">Cipta matlamat</string>
-    <string name="nm_goals_create_body">Pilih kategori dan beritahu saya matlamat yang anda fikirkan. Saya akan membentuk rancangan bersama anda dan terus memperbaikinya sepanjang jalan.</string>
+    <string name="nm_goals_create_body">Pilih kategori dan beritahu saya matlamat yang anda fikirkan.</string>
     <string name="nm_goal_cat_health">Kesihatan</string>
     <string name="nm_goal_cat_relationships">Hubungan</string>
     <string name="nm_goal_cat_finance">Kewangan</string>
@@ -95,7 +95,7 @@
     <string name="nm_goal_cat_productivity">Produktiviti</string>
     <string name="nm_goal_cat_other">Lain-lain</string>
     <string name="nm_goal_sheet_title">Cipta matlamat %1$s</string>
-    <string name="nm_goal_sheet_body1">Mula-mula, kita bentuk matlamat ini bersama dalam sembang. Saya akan tanya beberapa soalan supaya saya faham betul-betul apa yang anda mahu.</string>
+    <string name="nm_goal_sheet_body1">Mula-mula, kita bentuk matlamat ini bersama dalam sembang.</string>
     <string name="nm_goal_sheet_body2">Setelah ditetapkan, saya akan menjejaki kemajuan anda di sini.</string>
     <string name="nm_goal_sheet_go">Mula</string>
     <string name="nm_goal_create_message">Saya ingin mencipta matlamat %1$s.</string>
@@ -201,7 +201,7 @@
     <string name="nm_grants_revoke">Batalkan</string>
     <string name="nm_grants_revoke_confirm">Batalkan kelulusan ini? Kali seterusnya ia muncul, anda akan ditanya semula.</string>
     <string name="nm_risk_remember_money">Ingat dan jalankan lain kali dalam %1$s</string>
-    <string name="nm_risk_remember_money_note">Disahkan dengan kunci skrin anda. Pembayaran dalam satu aplikasi atau laman ini kemudiannya berjalan tanpa kad; disenaraikan dahulu di bawah Tetapan → Kebenaran, tempat anda boleh membatalkannya bila-bila masa.</string>
+    <string name="nm_risk_remember_money_note">Disahkan dengan kunci skrin anda. Pembayaran dalam satu aplikasi atau laman ini kemudiannya berjalan tanpa kad.</string>
     <string name="nm_risk_remember_money_needs_lock">Untuk mengingati pembayaran, tetapkan kunci skrin dahulu (Tetapan → Keselamatan): mengingati satu pembayaran disahkan dengannya.</string>
     <string name="nm_risk_lock_title">Sahkan bahawa ini anda</string>
     <string name="nm_risk_lock_subtitle">nanoMuse akan mengingati kelulusan pembayaran untuk %1$s dan menjalankannya tanpa bertanya.</string>
@@ -209,7 +209,7 @@
     <string name="nm_risk_tier_highest">Berjalan tanpa bertanya · pembayaran</string>
     <string name="nm_risk_tier_confirm">Diingati daripada kad · padam dan hantar</string>
     <string name="nm_risk_tier_notice">Berjalan, kemudian memberitahu anda · pemasangan</string>
-    <string name="nm_grants_footer_tiers">Dikumpulkan mengikut tahap kepentingannya. Pembayaran didahulukan: ia berjalan tanpa kad, hanya dalam satu aplikasi atau laman yang anda sahkan dengan kunci skrin. Padam dan hantar diingati daripada kad dengan “Sentiasa benarkan untuk …”. Pemasangan tidak pernah bertanya; anda diberitahu selepas itu. Ketik mana-mana baris untuk membatalkannya; kali seterusnya ia muncul, anda akan ditanya semula.</string>
+    <string name="nm_grants_footer_tiers">Dikumpulkan mengikut tahap kepentingannya. Pembayaran didahulukan.</string>
 
     <!-- 0.1.5: feed -->
     <string name="nm_tab_feed">Suapan</string>
@@ -218,7 +218,7 @@
     <string name="nm_feed_prompt">Tulis suapan hari ini.</string>
     <string name="nm_feed_default_preferences">Buatkan saya suapan tentang perkara yang saya pedulikan. Ringkas dan terus, mudah diimbas, tiada umpan klik.</string>
     <string name="nm_feed_intro_title">Tentang suapan</string>
-    <string name="nm_feed_intro_desc">Catatan pendek yang ejen anda tulis untuk anda daripada apa yang diingatinya: fail memori anda, diari seminggu lepas, matlamat anda. Ayat di bawah mengemudi setiap catatan mulai sekarang; sunting bila-bila masa.</string>
+    <string name="nm_feed_intro_desc">Catatan pendek yang ejen anda tulis untuk anda daripada apa yang diingatinya: fail memori anda, diari seminggu lepas, matlamat anda.</string>
     <string name="nm_feed_edit">Sunting</string>
     <string name="nm_feed_got_it">Faham</string>
     <string name="nm_feed_save">Simpan</string>
@@ -242,10 +242,10 @@
     <string name="nm_feed_type_memory">Memori</string>
     <string name="nm_feed_type_note">Nota</string>
     <string name="nm_feed_empty_title">Belum ada apa-apa dalam suapan</string>
-    <string name="nm_feed_empty_body">Pada pukul %1$s, suapan mencari kaitan antara matlamat dan nota terbaharu anda. Jika ada kaitan yang berguna, draf, senarai semak atau soalan akan dipaparkan di sini.</string>
+    <string name="nm_feed_empty_body">Pada pukul %1$s, suapan mencari kaitan antara matlamat dan nota terbaharu anda.</string>
     <string name="nm_feed_nothing_new">Tiada perkara baharu untuk disediakan buat masa ini.</string>
     <string name="nm_feed_empty_how_title">Kemudikan dengan satu ayat</string>
-    <string name="nm_feed_empty_how_body">Ketik penggelongsor di penjuru kanan atas untuk memberitahu saya apa yang anda mahu lebih, mematikan rutin harian, atau minta saya tulis hari pertama sekarang.</string>
+    <string name="nm_feed_empty_how_body">Ketik penggelongsor di penjuru kanan atas untuk memberitahu saya apa yang anda mahu lebih, mematikan rutin harian, atau minta saya tulis hari pertama sekarang..</string>
     <string name="nm_feed_card_posted">Ditambah ke suapan anda</string>
     <string name="nm_feed_card_open">Buka</string>
     <string name="nm_feed_day_today">%1$s %2$s</string>
@@ -274,13 +274,13 @@
     <string name="nm_sysfiles_sort_recent">Baru diubah</string>
     <string name="nm_sysfiles_sort_toggle">Tukar susunan</string>
     <string name="nm_sysfiles_open_memory">Buka memori</string>
-    <string name="nm_sysfiles_footer">Fail-fail ini milik ejen: siapa dirinya, apa yang diketahuinya tentang anda, apa yang diingatinya, apa yang ditulisnya untuk anda dan bila ia bangun. Ia disimpan dalam storan telefon anda; ejen membaca dan menyuntingnya dari shellnya di bawah /var/minis/memory, dan anda boleh menyunting apa sahaja di sini.</string>
+    <string name="nm_sysfiles_footer">Fail-fail ini milik ejen: siapa dirinya, apa yang diketahuinya tentang anda, apa yang diingatinya, apa yang ditulisnya untuk anda dan bila ia bangun.</string>
     <string name="nm_sysfile_about_lead">Tentang fail ini.</string>
-    <string name="nm_sysfile_about_soul">Ini persona ejen: nilai dan tabiat yang cuba dipegangnya dalam setiap perbualan, namanya, dan gaya jawapannya. Ia bermula daripada templat yang disertakan bersama nanoMuse; ejen mungkin memperhalusinya dari semasa ke semasa dan memberitahu anda apabila berbuat demikian. Anda boleh menyuntingnya bila-bila masa. Nota ini bukan sebahagian daripada fail.</string>
-    <string name="nm_sysfile_about_user">Ejen menyimpan fail ini sebagai nota kerjanya tentang anda: nama anda, cara anda suka dipanggil, zon waktu anda, dan konteks yang diperlukannya untuk berguna, seperti apa yang sedang anda usahakan. Ia mengisinya dari semasa ke semasa daripada perbualan anda dan membacanya pada permulaan setiap perbualan. Ia mencerminkan pemahaman semasa ejen, jadi ia mungkin tidak lengkap atau lapuk. Anda boleh menyunting apa sahaja di sini, dan ejen akan mengikut apa yang anda tulis. Nota ini bukan sebahagian daripada fail.</string>
-    <string name="nm_sysfile_about_memory">Nota kekal yang disimpan ejen merentas perbualan: perkara yang patut diingat, dalam kata-katanya sendiri, serta apa sahaja yang anda import daripada pembantu lain. Diari hari demi hari disimpan di sebelahnya dalam folder memori. Dibaca pada permulaan setiap perbualan apabila memori dihidupkan. Nota ini bukan sebahagian daripada fail.</string>
-    <string name="nm_sysfile_about_feed">Satu perenggan yang mengemudi suapan: apa yang anda mahu lebih, apa yang perlu dilangkau, berapa panjang catatan sepatutnya. Rutin suapan harian membacanya sebelum menulis. Nota ini bukan sebahagian daripada fail.</string>
-    <string name="nm_sysfile_about_heartbeat">Bila ejen bangun dengan sendirinya: setiap rutin dan setiap semakan matlamat, dengan jadualnya dan bagaimana larian terakhir berjalan. Dijana daripada rutin, jadi ia baca sahaja di sini; ubah dari Matlamat → Rutin. Nota ini bukan sebahagian daripada fail.</string>
+    <string name="nm_sysfile_about_soul">Ini persona ejen: nilai dan tabiat yang cuba dipegangnya dalam setiap perbualan, namanya, dan gaya jawapannya.</string>
+    <string name="nm_sysfile_about_user">Ejen menyimpan fail ini sebagai nota kerjanya tentang anda.</string>
+    <string name="nm_sysfile_about_memory">Nota kekal yang disimpan ejen merentas perbualan.</string>
+    <string name="nm_sysfile_about_feed">Satu perenggan yang mengemudi suapan: apa yang anda mahu lebih, apa yang perlu dilangkau, berapa panjang catatan sepatutnya.</string>
+    <string name="nm_sysfile_about_heartbeat">Bila ejen bangun dengan sendirinya: setiap rutin dan setiap semakan matlamat, dengan jadualnya dan bagaimana larian terakhir berjalan.</string>
     <string name="nm_sysfile_edit">Sunting</string>
     <string name="nm_sysfile_copy">Salin kandungan</string>
     <string name="nm_sysfile_share">Kongsi</string>
@@ -298,7 +298,7 @@
 
     <!-- 0.1.5: memory import -->
     <string name="nm_import_title">Import memori</string>
-    <string name="nm_import_intro">Bawa masuk apa yang pembantu lain sudah tahu tentang anda. Tanya dengan gesaan di bawah, tampal jawapannya di sini, dan ia ditambah ke GLOBAL.md di bawah “Diimport”, tempat ejen anda membacanya pada permulaan setiap perbualan.</string>
+    <string name="nm_import_intro">Bawa masuk apa yang pembantu lain sudah tahu tentang anda.</string>
     <string name="nm_import_step1">Tanya pembantu anda yang lain</string>
     <string name="nm_import_step2">Tampal jawapannya</string>
     <string name="nm_import_prompt">Sila kumpulkan semua yang anda ingat tentang saya dalam senarai bertitik yang ringkas: siapa saya, cara saya suka dipanggil, tempat tinggal dan zon waktu saya, pekerjaan saya, apa yang sedang saya usahakan sekarang, keutamaan dan tabiat saya, dan apa sahaja yang anda diberitahu untuk sentiasa atau jangan sekali-kali lakukan. Teks biasa, tiada tajuk, tiada rahsia atau kata laluan.</string>
@@ -337,7 +337,7 @@
     <string name="nm_avatar_moods_partial">%1$d daripada %2$d ekspresi dilukis; selebihnya menggunakan gambar utama.</string>
     <string name="nm_avatar_retry">Cuba lagi</string>
     <string name="nm_avatar_describe_title">Gambarkan wajah baharu</string>
-    <string name="nm_avatar_describe_body">Satu ayat sudah memadai: apa benda itu, apa yang dipakainya, bagaimana rasanya. Pilih gaya, dan model imej anda melukis empat untuk dipilih.</string>
+    <string name="nm_avatar_describe_body">Satu ayat sudah memadai: apa benda itu, apa yang dipakainya, bagaimana rasanya.</string>
     <string name="nm_avatar_preset_moss_name">Utusan Lumut</string>
     <string name="nm_avatar_preset_moss_description">utusan kecil diselaputi lumut dengan telinga daun dan beg kanvas tanpa tanda</string>
     <string name="nm_avatar_preset_tide_name">Pereka Pasang Surut</string>
@@ -366,10 +366,10 @@
     <string name="nm_avatar_pick_body">Anda boleh melukis empat lagi bila-bila masa; yang lama disimpan sehingga anda berbuat demikian.</string>
     <string name="nm_avatar_use_this">Guna yang ini</string>
     <string name="nm_avatar_use_this_hint">Ekspresi (bekerja, menunggu, selesai, alamak) dilukis daripadanya selepas ini, di latar belakang.</string>
-    <string name="nm_avatar_footer">Gambar berada dalam storan milik aplikasi pada telefon ini, yang tidak dapat dibuka oleh pengurus fail. “Simpan ke galeri” dalam menu menyalin wajah, ekspresinya dan klipnya ke Pictures dan Movies di bawah nanoMuse/avatar. Setiap wajah memerlukan lima imej daripada penyedia anda: satu yang anda pilih dan empat ekspresi.</string>
+    <string name="nm_avatar_footer">Gambar berada dalam storan milik aplikasi pada telefon ini, yang tidak dapat dibuka oleh pengurus fail.</string>
     <string name="nm_own_clip_title">Klip anda sendiri</string>
-    <string name="nm_own_clip_body">Video pendek milik anda dimainkan sebagai wajah semasa rehat, dan mood lain turut menggunakannya. MP4 atau MOV dengan video H.264, paling lama 15 saat dan 30 MB; dimainkan tanpa bunyi, berulang.</string>
-    <string name="nm_own_clip_on">Klip anda aktif dan dimainkan untuk setiap mood; di tempat imej pegun ditunjukkan, gambar yang dilukis kekal digunakan. “Wajah lalai” membuangnya.</string>
+    <string name="nm_own_clip_body">Video pendek milik anda dimainkan sebagai wajah semasa rehat, dan mood lain turut menggunakannya.</string>
+    <string name="nm_own_clip_on">Klip anda aktif dan dimainkan untuk setiap mood; di tempat imej pegun ditunjukkan, gambar yang dilukis kekal digunakan.</string>
     <string name="nm_own_clip_local">Klip kekal di telefon ini. Ia tidak dimuat naik ke nanoMuse Cloud dan tidak disegerakkan ke peranti anda yang lain.</string>
     <string name="nm_own_clip_choose">Pilih klip</string>
     <string name="nm_own_clip_replace">Ganti klip</string>
@@ -414,15 +414,15 @@
     <string name="nm_version_failed">Tidak dapat menyemak, ketik untuk cuba lagi</string>
     <string name="nm_appearance_section_home">Laman utama</string>
     <string name="nm_appearance_header_model_title">Tunjukkan model di bawah nama</string>
-    <string name="nm_appearance_header_model_footer">Muse hanya menunjukkan nama. Hidupkan ini untuk melihat kumpulan model dan penyedia · model di bawahnya; ketik untuk bertukar. Jika mati, model ada di bawah ••• → Model dan dalam Tetapan.</string>
+    <string name="nm_appearance_header_model_footer">Muse hanya menunjukkan nama. Hidupkan ini untuk melihat kumpulan model dan penyedia · model di bawahnya; ketik untuk bertukar.</string>
     <string name="nm_appearance_section_chat">Perbualan</string>
     <string name="nm_appearance_steps_title">Tunjukkan langkah ejen</string>
-    <string name="nm_appearance_steps_footer">Jika mati, sembang hanya menyimpan balasan, dan baris di bawah wajah menyatakan apa yang ejen sedang lakukan. Jika hidup, setiap langkah dipaparkan dalam sembang: setiap alat yang digunakannya, penaakulannya, dan satu bar di atas ruang mesej yang membuka butiran langkah itu.</string>
+    <string name="nm_appearance_steps_footer">Jika mati, sembang hanya menyimpan balasan, dan baris di bawah wajah menyatakan apa yang ejen sedang lakukan.</string>
     <string name="nm_chat_menu_model">Model</string>
     <string name="nm_model_switched">Bertukar ke %1$s untuk sembang ini</string>
     <string name="nm_model_switched_sticky">Bertukar ke %1$s; sembang baharu juga menggunakannya</string>
     <string name="nm_picker_more_models">Lagi model pada akaun anda</string>
-    <string name="nm_picker_more_models_note">Tiada dalam menu, tetapi boleh digunakan dengan akaun anda; dibilkan seperti model menu yang paling hampir. Skrin dibaca dengan salah satu daripada ini hanya apabila anda memilihnya.</string>
+    <string name="nm_picker_more_models_note">Tiada dalam menu, tetapi boleh digunakan dengan akaun anda; dibilkan seperti model menu yang paling hampir.</string>
     <string name="nm_attach_commands">Perintah</string>
     <string name="nm_composer_placeholder">Mesej</string>
 
@@ -489,15 +489,15 @@
 
     <!-- 0.1.10 · Motion -->
     <string name="nm_media_title">Model imej &amp; video</string>
-    <string name="nm_media_intro">Tiga model, setiap satu dipilih berasingan: model sembang yang anda ajak berbual, model imej untuk avatar dan gambar, model video yang menggerakkan avatar. Satu kunci Alibaba Cloud Model Studio merangkumi ketiga-tiganya.</string>
+    <string name="nm_media_intro">Tiga model, setiap satu dipilih berasingan.</string>
     <string name="nm_media_section_chat">Model sembang</string>
     <string name="nm_media_chat_footer">Kumpulan model lalai. Setiap perbualan, suapan dan rutin harian berjalan padanya.</string>
     <string name="nm_media_section_image">Model imej</string>
-    <string name="nm_media_image_footer">Pertukaran avatar, empat calon dan ekspresinya, serta apa-apa gambar yang anda minta dalam sembang. Senarai ini ialah apa yang dilaporkan penyedia anda untuk kunci ini, ditapis kepada model yang melukis. Alibaba Cloud Model Studio: qwen-image-3.0 (melukis dan membuat ekspresi; ¥0.18 segambar) atau peringkat Pro. OpenAI: gpt-image-1. Mana-mana penyedia dengan titik akhir imej OpenAI boleh digunakan.</string>
+    <string name="nm_media_image_footer">Pertukaran avatar, empat calon dan ekspresinya, serta apa-apa gambar yang anda minta dalam sembang.</string>
     <string name="nm_media_image_off">Selagi tiada yang ditetapkan, avatar tidak boleh ditukar dan tiada gambar boleh dilukis. Ejen akan memberitahu jika anda meminta.</string>
     <string name="nm_media_need_model">Taip nama model di bawah</string>
     <string name="nm_media_section_video">Model video</string>
-    <string name="nm_media_video_footer">Menggerakkan avatar (klip gelung pendek untuk setiap keadaan) dan apa-apa klip yang anda minta. Alibaba Cloud Model Studio: wan2.2-i2v-flash (disyorkan, ¥0.10 sesaat pada 480P), model Wan lain atau MiniMax/MiniMax-H3; senarai menunjukkan yang boleh digunakan kunci ini, setiap satu diaktifkan sekali pada kad modelnya dalam konsol Model Studio. Dibilkan mengikut saat video; satu avatar memerlukan empat klip beberapa saat.</string>
+    <string name="nm_media_video_footer">Menggerakkan avatar (klip gelung pendek untuk setiap keadaan) dan apa-apa klip yang anda minta.</string>
     <string name="nm_media_video_off">Pilihan. Tanpanya, avatar kekal pegun dan tiada klip boleh dibuat.</string>
     <string name="nm_media_video_off_option">Tiada model video</string>
     <string name="nm_media_not_set">Belum ditetapkan</string>
@@ -525,9 +525,9 @@
     <string name="nm_hands_on">Hidup</string>
     <string name="nm_hands_off">Mati</string>
     <string name="nm_hands_this_phone">telefon ini</string>
-    <string name="nm_hands_intro">Untuk aplikasi tanpa API, ia menggunakan telefon seperti anda: tangkapan skrin, kemudian ketikan, taipan dan leretan. Kemahiran, perintah dan pelayar didahulukan; skrin ialah pilihan terakhir. Mati sehingga anda menghidupkannya.</string>
+    <string name="nm_hands_intro">Untuk aplikasi tanpa API, ia menggunakan telefon seperti anda: tangkapan skrin, kemudian ketikan, taipan dan leretan.</string>
     <string name="nm_hands_switch">Benarkan ejen menggunakan skrin</string>
-    <string name="nm_hands_switch_footer">Semasa ia bekerja, satu kapsul di bahagian atas skrin menunjukkan setiap langkah dan butang Berhenti. Log masuk, kata laluan dan kod sentiasa diserahkan kepada anda.</string>
+    <string name="nm_hands_switch_footer">Semasa ia bekerja, satu kapsul di bahagian atas skrin menunjukkan setiap langkah dan butang Berhenti.</string>
     <string name="nm_hands_preview_show">Lihat skrin</string>
     <string name="nm_hands_preview_hide">Tutup</string>
     <string name="nm_hands_preview_pause">Jeda</string>
@@ -538,8 +538,8 @@
     <string name="nm_hands_preview_wait">Menunggu skrin latar belakang</string>
     <string name="nm_hands_wireless_title">Sediakan skrin latar belakang</string>
     <string name="nm_hands_wireless_settings">Buka tetapan telefon</string>
-    <string name="nm_hands_wireless_prepare">Sambung ke Wi-Fi dan hidupkan penyahpepijatan wayarles dalam Pilihan pembangun. Jika pilihan itu tersembunyi, ketik Nombor binaan tujuh kali dalam Perihal telefon.</string>
-    <string name="nm_hands_wireless_pair_help">Dalam Penyahpepijatan wayarles, ketik Pasangkan peranti dengan kod berpasangan. Biarkan dialog terbuka dalam skrin pisah dan masukkan port serta kod enam digit di sini.</string>
+    <string name="nm_hands_wireless_prepare">Sambung ke Wi-Fi dan hidupkan penyahpepijatan wayarles dalam Pilihan pembangun.</string>
+    <string name="nm_hands_wireless_pair_help">Dalam Penyahpepijatan wayarles, ketik Pasangkan peranti dengan kod berpasangan.</string>
     <string name="nm_hands_wireless_connect_help">Masukkan port selepas titik bertindih pada halaman utama penyahpepijatan wayarles. Dialog berpasangan menunjukkan port lain.</string>
     <string name="nm_hands_wireless_auto_port">Biarkan kosong untuk mencari port pada telefon ini.</string>
     <string name="nm_hands_wireless_code">Kod berpasangan enam digit</string>
@@ -549,16 +549,16 @@
     <string name="nm_hands_wireless_pair_error">Gagal berpasangan. Dapatkan kod baharu dan semak portnya.</string>
     <string name="nm_hands_wireless_connect_error">Tidak dapat menyambung. Semak penyahpepijatan wayarles dan port pada halaman utamanya.</string>
     <string name="nm_hands_wireless_notification">Masukkan kod melalui pemberitahuan</string>
-    <string name="nm_hands_wireless_notification_help">Buka kod berpasangan dalam tetapan sistem, kemudian balas di sini dengan enam digit itu. Untuk menentukan port, taip port sebelum kod dan pisahkan dengan ruang.</string>
+    <string name="nm_hands_wireless_notification_help">Buka kod berpasangan dalam tetapan sistem, kemudian balas di sini dengan enam digit itu.</string>
     <string name="nm_hands_wireless_notification_disabled">Pemberitahuan tidak tersedia. Benarkannya dalam tetapan atau masukkan kod di sini dalam skrin pisah.</string>
     <string name="nm_hands_wireless_notification_again">Tiada kod yang sah diterima. Minta pemberitahuan baharu atau masukkan kod di sini.</string>
     <string name="nm_hands_wireless_forget">Lupakan pasangan ini</string>
-    <string name="nm_hands_wireless_forget_hint">Kunci yang disimpan akan dialih keluar daripada nanoMuse. Anda juga boleh mengalih keluar nanoMuse daripada peranti berpasangan dalam Penyahpepijatan wayarles.</string>
+    <string name="nm_hands_wireless_forget_hint">Kunci yang disimpan akan dialih keluar daripada nanoMuse.</string>
     <string name="nm_hands_wireless_forget_error">Tidak dapat mengalih keluar pasangan. Cuba lagi.</string>
     <string name="nm_hands_background_screen">Skrin latar belakang</string>
     <string name="nm_hands_background_detail">Pembantu menggunakan satu aplikasi yang serasi pada skrin berasingan semasa anda terus menggunakan telefon. Tugas berhenti jika anda perlu mengambil alih.</string>
     <string name="nm_hands_background_unsupported">Memerlukan Android 14 atau lebih baharu dan telefon yang boleh membuka aplikasi pada skrin kedua.</string>
-    <string name="nm_hands_background_input_rejected">Android tidak dapat menghantar input ke aplikasi latar belakang. Semak kebenaran input penyahpepijatan, atau ambil alih pada telefon.</string>
+    <string name="nm_hands_background_input_rejected">Android tidak dapat menghantar input ke aplikasi latar belakang.</string>
     <string name="nm_hands_background_protected">Skrin ini memerlukan perhatian anda. Buka aplikasi itu sendiri.</string>
     <string name="nm_hands_background_secret">Buka aplikasi dan masukkan maklumat sulit sendiri.</string>
     <string name="nm_hands_status_off">Mati; ejen akan memberitahu apabila sesuatu tugas memerlukan skrin</string>
@@ -567,7 +567,7 @@
     <string name="nm_hands_status_working">Sedang bekerja di skrin sekarang</string>
     <string name="nm_hands_stop_run">Hentikan apa yang sedang dilakukannya</string>
     <string name="nm_hands_section_needs">Apa yang diperlukannya</string>
-    <string name="nm_hands_needs_footer">Perkhidmatan kebolehcapaian mengambil tangkapan skrin dan melakukan gerak isyarat; ia tidak membaca kandungan skrin. Melukis di atas aplikasi lain adalah untuk kapsul.</string>
+    <string name="nm_hands_needs_footer">Perkhidmatan kebolehcapaian mengambil tangkapan skrin dan melakukan gerak isyarat; ia tidak membaca kandungan skrin.</string>
     <string name="nm_hands_need_a11y">Perkhidmatan kebolehcapaian</string>
     <string name="nm_hands_need_a11y_fix">Hidupkan nanoMuse di bawah Aplikasi dipasang dalam tetapan kebolehcapaian</string>
     <string name="nm_hands_need_overlay">Paparkan di atas aplikasi lain</string>
@@ -581,7 +581,7 @@
     <string name="nm_hands_need_ok">Sedia</string>
     <string name="nm_hands_need_set_up">Sediakan</string>
     <string name="nm_hands_section_model">Model tangan</string>
-    <string name="nm_hands_model_footer">Setiap langkah menghantar satu tangkapan skrin ke model ini; ia tetapan yang berasingan daripada model sembang. Model visi yang lebih kecil memadai di sini dan lebih murah. Model daripada katalog Cloud yang lebih luas hanya digunakan apabila anda memilihnya.</string>
+    <string name="nm_hands_model_footer">Setiap langkah menghantar satu tangkapan skrin ke model ini; ia tetapan yang berasingan daripada model sembang.</string>
     <string name="nm_hands_why_chosen">dipilih di sini</string>
     <string name="nm_hands_why_default">lalai tangan di bawah kunci anda sendiri</string>
     <string name="nm_hands_why_chat">model sembang yang anda pilih</string>
@@ -638,7 +638,7 @@
     <!-- Reach (0.1.13): the phone drives your computer -->
     <string name="nm_pc_title">Komputer</string>
     <string name="nm_pc_none_short">Tiada</string>
-    <string name="nm_pc_intro">Sebut di sini, dilakukan di komputer anda: perintah, fail, halaman dalam pelayarnya, pandangan skrinnya, atau satu tugas penuh untuk nanoMuse di sana. Telefon mengendalikan komputer, bukan sebaliknya; setiap kelulusan diputuskan di sini dahulu.</string>
+    <string name="nm_pc_intro">Sebut di sini, dilakukan di komputer anda.</string>
     <string name="nm_pc_hub_title">Cara mudah: nanoMuse Desktop, akaun yang sama</string>
     <string name="nm_pc_hub_body">Pasang nanoMuse Desktop di komputer dan log masuk dengan akaun telefon ini; ia muncul di bawah Akaun → Peranti dalam beberapa saat.</string>
     <string name="nm_pc_hub_download">Dapatkan nanoMuse Desktop</string>
@@ -646,7 +646,7 @@
     <string name="nm_pc_section_paired">Komputer pada akaun ini</string>
     <string name="nm_pc_none">Belum ada komputer</string>
     <string name="nm_pc_none_footer">Sehingga ada komputer log masuk dengan akaun ini, ejen akan memberitahu apabila sesuatu tugas sepatutnya dibuat di komputer anda.</string>
-    <string name="nm_pc_paired_footer">Ketik komputer untuk menyemak sama ada ia menjawab. Komputer yang tiada di sini selalunya log masuk dengan akaun lain; petunjuk di atas ialah yang perlu digunakan.</string>
+    <string name="nm_pc_paired_footer">Ketik komputer untuk menyemak sama ada ia menjawab. Komputer yang tiada di sini selalunya log masuk dengan akaun lain.</string>
     <string name="nm_pc_last_seen">dilihat %1$s</string>
     <string name="nm_pc_offline">luar talian</string>
     <string name="nm_pc_online">dalam talian</string>
@@ -660,11 +660,11 @@
     <string name="nm_risk_desc_on_computer">Di komputer “%1$s”, bukan di telefon ini.</string>
     <string name="nm_risk_preview_computer">Perintah di komputer</string>
     <string name="nm_risk_title_device">Benarkan “%1$s” mengendalikan telefon ini?</string>
-    <string name="nm_risk_desc_device">“%1$s”, peranti lain pada akaun anda, mahu %2$s di telefon ini. Butirannya ditunjukkan di bawah. “Sentiasa” membenarkan peranti itu melakukan perkara sebegini di sini tanpa bertanya; tarik balik di bawah Kebenaran.</string>
+    <string name="nm_risk_desc_device">“%1$s”, peranti lain pada akaun anda, mahu %2$s di telefon ini.</string>
     <string name="nm_risk_preview_device">Apa yang diminta peranti</string>
     <string name="nm_risk_title_scheduled">Benarkan %1$s melakukan langkah ini pada “%2$s”?</string>
-    <string name="nm_risk_desc_scheduled">Tugas berjadual “%1$s” sedang berjalan pada “%2$s” dan menunggu jawapan anda. Langkah ini berjalan di sana, bukan pada telefon ini.</string>
-    <string name="nm_risk_desc_scheduled_app">Tugas berjadual “%1$s” sedang berjalan pada “%2$s” dan mahu bertindak dalam %3$s. Ia menunggu jawapan anda; langkah ini berjalan di sana, bukan pada telefon ini.</string>
+    <string name="nm_risk_desc_scheduled">Tugas berjadual “%1$s” sedang berjalan pada “%2$s” dan menunggu jawapan anda.</string>
+    <string name="nm_risk_desc_scheduled_app">Tugas berjadual “%1$s” sedang berjalan pada “%2$s” dan mahu bertindak dalam %3$s.</string>
     <string name="nm_risk_preview_scheduled">Langkah pada komputer</string>
     <string name="nm_risk_allow_task">Sentiasa dalam tugas ini</string>
     <string name="nm_risk_task_remembered_toast">Disimpan pada “%1$s”: tugas ini tidak bertanya lagi di sana. Tarik balik di Tetapan → Kebenaran pada komputer itu.</string>
@@ -679,11 +679,11 @@
     <!-- nanoMuse: the first-run pages -->
     <string name="nm_welcome_tagline">Ejen peribadi sumber terbuka untuk setiap peranti yang anda miliki.</string>
     <string name="nm_welcome_email">Log masuk (percuma)</string>
-    <string name="nm_welcome_fine_print">Satu akaun menyatukan peranti anda dan membawa penggunaan model percuma; tiada apa-apa dicaj. Kunci API anda sendiri boleh ditambah sejurus selepas itu.</string>
+    <string name="nm_welcome_fine_print">Satu akaun menyatukan peranti anda dan membawa penggunaan model percuma; tiada apa-apa dicaj.</string>
     <string name="nm_setup_source_title">Model mana yang menjawab?</string>
     <string name="nm_setup_source_sub">Akaun anda sudah membawa satu. Anda juga boleh menambah kunci API anda sendiri dan bertukar bila-bila masa.</string>
     <string name="nm_setup_source_cloud">Guna model nanoMuse Cloud</string>
-    <string name="nm_setup_source_cloud_sub">DeepSeek untuk sembang dan Qwen untuk tangan, dengan peruntukan percuma setiap akaun yang dibayar oleh pembangun. Tiada apa-apa perlu ditetapkan.</string>
+    <string name="nm_setup_source_cloud_sub">DeepSeek untuk sembang dan Qwen untuk tangan, dengan peruntukan percuma setiap akaun yang dibayar oleh pembangun.</string>
     <string name="nm_setup_source_own_sub">OpenAI, Anthropic, DeepSeek, Bailian dan titik akhir serasi OpenAI yang lain. Kunci kekal di telefon ini.</string>
     <string name="nm_setup_source_fine_print">Kedua-duanya tidak bersaing: model Cloud kekal tersedia, dan setiap kumpulan model memilih modelnya sendiri.</string>
     <string name="nm_setup_password_title">Tetapkan kata laluan</string>
@@ -696,9 +696,9 @@
     <string name="nm_welcome_feat_hands_sub">Menempah kereta api, memesan makanan, mencari sesuatu dalam aplikasi; anda memerhati, dan boleh menghentikannya bila-bila masa</string>
     <string name="nm_welcome_feat_reach">Capaian: komputer anda, dari sini</string>
     <string name="nm_welcome_feat_reach_sub">Pasang nanoMuse Desktop pada mesin Mac, Windows atau Linux, log masuk dengan akaun yang sama, dan beri ia kerja dari telefon</string>
-    <string name="nm_welcome_notice">nanoMuse ialah projek komuniti sumber terbuka bukan untuk keuntungan: percuma, selamanya. Model datang dengan peruntukan percuma yang dibayar oleh pembangun; selepas itu, kunci anda sendiri. Tiada apa-apa dijual; apa yang disimpan relay ada dalam dasar privasi, dan Tetapan → Kawalan data adalah milik anda.</string>
+    <string name="nm_welcome_notice">nanoMuse ialah projek komuniti sumber terbuka bukan untuk keuntungan: percuma, selamanya.</string>
     <string name="nm_welcome_hands_title">Benarkan ia menggunakan telefon anda</string>
-    <string name="nm_welcome_hands_sub">Dengan dua kebenaran, ia boleh membuka aplikasi, mengetik dan menaip untuk anda. Satu kapsul dengan setiap langkah dan butang Berhenti kekal di skrin; log masuk, kata laluan dan kod sentiasa milik anda.</string>
+    <string name="nm_welcome_hands_sub">Dengan dua kebenaran, ia boleh membuka aplikasi, mengetik dan menaip untuk anda.</string>
     <string name="nm_welcome_hands_turn_on">Hidupkan</string>
     <string name="nm_welcome_skip">Langkau buat masa ini</string>
     <string name="nm_welcome_hands_fine_print">Semua yang lain berfungsi tanpa ini. Ia ada di bawah Tetapan → Tangan bila-bila anda mahu.</string>
@@ -725,7 +725,7 @@
     <string name="nm_cloud_server_now">Pelayan: %1$s</string>
     <string name="nm_cloud_server_ok">%1$s menjawab: relay %2$s.</string>
     <string name="nm_cloud_server_bad_url">Masukkan alamat relay, contohnya https://relay.example.org.</string>
-    <string name="nm_cloud_server_https">Guna https untuk pelayan di luar rangkaian anda sendiri. http memadai untuk alamat peribadi (10.x, 192.168.x, 172.16-31.x, localhost, nama .local atau .ts.net).</string>
+    <string name="nm_cloud_server_https">Guna https untuk pelayan di luar rangkaian anda sendiri.</string>
     <string name="nm_lan_only_https">http:// biasa hanya berfungsi untuk alamat dalam rangkaian anda sendiri (10.x, 172.16-31.x, 192.168.x, nama .local); gunakan https:// untuk %1$s.</string>
     <string name="nm_cloud_server_unreachable">Tiada relay menjawab di %1$s. Semak alamat dan pastikan relay sedang berjalan.</string>
     <string name="nm_cloud_server_default">Kembali ke nanoMuse Cloud</string>
@@ -735,7 +735,7 @@
 
     <!-- Text-message codes: said on the sign-in screen before asking, and for the relay's phone_region answer -->
     <string name="nm_cloud_sms_region">Kod SMS hanya sampai ke nombor tanah besar China. Guna alamat e-mel sebagai ganti.</string>
-    <string name="nm_cloud_fine_print">Relay menyimpan id akaun, pengecam bertopeng, kiraan penggunaan serta nama dan rupa ejen anda; selebihnya, dan apa yang boleh anda matikan, ada dalam dasar privasi.</string>
+    <string name="nm_cloud_fine_print">Relay menyimpan id akaun, pengecam bertopeng, kiraan penggunaan serta nama dan rupa ejen anda.</string>
     <string name="nm_cloud_not_signed_in">Belum log masuk</string>
     <string name="nm_cloud_not_signed_in_sub">Log masuk dengan nombor telefon atau e-mel untuk peruntukan percuma. Penyedia anda sendiri kekal seperti sedia ada.</string>
     <string name="nm_cloud_sign_in">Log masuk</string>
@@ -749,7 +749,7 @@
     <string name="nm_cloud_used_today_open">Hari ini %1$s</string>
     <string name="nm_cloud_refresh">Segarkan baki</string>
     <string name="nm_cloud_refreshing">Menyegarkan…</string>
-    <string name="nm_cloud_how_it_works">nanoMuse Cloud ialah penyedia biasa dalam aplikasi ini: modelnya disenaraikan di bawah Penyedia dan boleh digabungkan dengan model anda sendiri dalam satu kumpulan model.</string>
+    <string name="nm_cloud_how_it_works">nanoMuse Cloud ialah penyedia biasa dalam aplikasi ini.</string>
     <string name="nm_cloud_open_provider">Tetapan penyedia</string>
     <string name="nm_cloud_sign_out">Log keluar</string>
     <string name="nm_cloud_sign_out_sub">Kunci telefon ini dibatalkan dan penyedia Cloud dibuang; peruntukan kekal dengan akaun anda.</string>
@@ -767,9 +767,9 @@
     <string name="nm_cloud_err_account_deleted">Akaun ini telah dipadam. Log masuk semula untuk memulakan yang baharu.</string>
     <string name="nm_cloud_err_out_of_tokens">Peruntukan sudah habis.</string>
     <string name="nm_cloud_err_daily_cap">Kuota token hari ini sudah habis; ia kembali esok.</string>
-    <string name="nm_cloud_err_allowance">Peruntukan percuma sudah habis. Jemput rakan (+¥%1$s untuk setiap seorang daripada anda) atau tambah kunci anda sendiri di bawah Tetapan → Penyedia; Alibaba Cloud Bailian yang paling cepat.</string>
-    <string name="nm_cloud_err_allowance_abroad">Peruntukan percuma sudah habis. Jemput rakan (+¥%1$s untuk setiap seorang daripada anda) atau tambah kunci anda sendiri di bawah Tetapan → Penyedia; OpenRouter yang paling cepat: satu akaun, satu kunci, bayar ikut guna.</string>
-    <string name="nm_cloud_warn_line">Peruntukan percuma hampir habis: ¥%1$s daripada ¥%2$s berbaki. Jemput rakan (+¥%3$s untuk setiap seorang daripada anda) atau tambah kunci anda sendiri, kedua-duanya di bawah Akaun.</string>
+    <string name="nm_cloud_err_allowance">Peruntukan percuma sudah habis. Jemput rakan (+¥%1$s untuk setiap seorang daripada anda) atau tambah kunci anda sendiri di bawah Tetapan → Penyedia.</string>
+    <string name="nm_cloud_err_allowance_abroad">Peruntukan percuma sudah habis. Jemput rakan (+¥%1$s untuk setiap seorang daripada anda) atau tambah kunci anda sendiri di bawah Tetapan → Penyedia.</string>
+    <string name="nm_cloud_warn_line">Peruntukan percuma hampir habis: ¥%1$s daripada ¥%2$s berbaki.</string>
     <string name="nm_cloud_err_rate_limited">Terlalu banyak permintaan serentak. Sebentar.</string>
     <string name="nm_cloud_err_unreachable">Tidak dapat menghubungi nanoMuse Cloud. Semak sambungan.</string>
     <string name="nm_cloud_err_generic">Ada yang tidak kena.</string>
@@ -781,15 +781,15 @@
     <string name="nm_cloud_err_password_short">Kata laluan memerlukan sekurang-kurangnya 8 aksara.</string>
     <string name="nm_cloud_err_password_weak">Kata laluan itu terlalu mudah diteka.</string>
     <string name="nm_cloud_err_signup_closed">Pendaftaran di relay ini dijeda buat masa ini. Akaun yang sudah ada masih boleh log masuk.</string>
-    <string name="nm_cloud_err_domain_limited">Alamat dari domain itu sudah mencapai had pendaftaran hari ini di relay ini. Cuba lagi esok atau gunakan alamat lain.</string>
+    <string name="nm_cloud_err_domain_limited">Alamat dari domain itu sudah mencapai had pendaftaran hari ini di relay ini.</string>
     <string name="nm_cloud_err_channel_unsupported">Relay ini tidak menghantar kod ke jenis alamat itu. Gunakan jenis lain (e-mel atau nombor telefon), atau log masuk dengan kata laluan.</string>
     <string name="nm_cloud_err_too_large">Mesej itu terlalu besar untuk model. Pendekkan, buang beberapa lampiran, atau mulakan sembang baharu.</string>
-    <string name="nm_cloud_err_content_rejected">Semakan kandungan penyedia model menolak permintaan ini. Cuba perkataan lain, atau mulakan sembang baharu jika ia berulang: perkataan yang ditolak mungkin berada lebih awal dalam perbualan.</string>
+    <string name="nm_cloud_err_content_rejected">Semakan kandungan penyedia model menolak permintaan ini.</string>
     <string name="nm_cloud_err_provider_busy">Penyedia model sedang sibuk. Cuba lagi sebentar nanti.</string>
     <string name="nm_cloud_err_provider_busy_wait">Penyedia model sedang sibuk. Cuba lagi dalam %1$s.</string>
     <string name="nm_cloud_err_model_not_offered">nanoMuse Cloud tidak lagi menawarkan model itu. Pilih yang lain di Tetapan → nanoMuse Cloud.</string>
     <string name="nm_cloud_err_relay_down">nanoMuse Cloud tidak menjawab. Cuba lagi sebentar nanti.</string>
-    <string name="nm_cloud_err_allowance_paused">Peruntukan percuma di relay ini dijeda buat masa ini, bukan habis. Tambah kunci anda sendiri atau log masuk dengan pelan yang sudah anda bayar, di Tetapan → nanoMuse Cloud. Log masuk, peranti dan baki anda kekal seperti sedia ada.</string>
+    <string name="nm_cloud_err_allowance_paused">Peruntukan percuma di relay ini dijeda buat masa ini, bukan habis.</string>
     <string name="nm_cloud_err_service_paused">nanoMuse Cloud dijeda oleh pengendalinya buat masa ini; log masuk dan data anda disimpan. Cuba lagi kemudian.</string>
     <string name="nm_cloud_err_sync_paused">Penyegerakan perbualan di relay ini dijeda buat masa ini; yang tersimpan kekal, dan peranti anda terus berfungsi sendiri.</string>
     <string name="nm_cloud_err_hub_paused">Hubungan antara peranti di relay ini dijeda buat masa ini; setiap peranti terus berfungsi sendiri.</string>
@@ -809,7 +809,7 @@
     <string name="nm_cloud_password_new">Kata laluan baharu (8 aksara atau lebih)</string>
     <string name="nm_cloud_password_confirm">Ulang kata laluan baharu</string>
     <string name="nm_cloud_password_mismatch">Kedua-dua kata laluan berbeza.</string>
-    <string name="nm_cloud_password_why">Dengan kata laluan, anda boleh log masuk di peranti lain tanpa menunggu kod. Sejurus selepas log masuk dengan kod, kata laluan semasa boleh dibiarkan kosong.</string>
+    <string name="nm_cloud_password_why">Dengan kata laluan, anda boleh log masuk di peranti lain tanpa menunggu kod.</string>
     <string name="nm_cloud_password_remove">Buang kata laluan</string>
     <string name="nm_cloud_password_saved">Kata laluan disimpan.</string>
     <string name="nm_cloud_password_removed">Kata laluan dibuang.</string>
@@ -822,7 +822,7 @@
     <string name="nm_face_cost_what_clips">Wajah baharu ialah %1$d gambar dan %2$d klip pendek</string>
     <string name="nm_face_cost_about">%1$s: kira-kira ¥%2$s daripada peruntukan anda.</string>
     <string name="nm_face_cost_left">Anda ada ¥%1$s peruntukan berbaki.</string>
-    <string name="nm_face_cost_short">Itu melebihi baki yang ada. Jemput rakan (+¥%1$s untuk setiap seorang daripada anda) atau tambah kunci anda sendiri di bawah Tetapan → Penyedia.</string>
+    <string name="nm_face_cost_short">Itu melebihi baki yang ada. Jemput rakan (+¥%1$s untuk setiap seorang daripada anda) atau tambah kunci anda sendiri di bawah Tetapan → Penyedia..</string>
     <string name="nm_face_cost_unknown">%1$s. Peruntukan hari ini tidak dapat disemak sekarang.</string>
     <string name="nm_face_cost_go">Lukis</string>
     <string name="nm_face_cost_anyway">Cuba juga</string>
@@ -848,7 +848,7 @@
     <string name="nm_ways_sub">Dua cara untuk meneruskan; log masuk dan peranti anda terus berfungsi dengan mana-mana cara.</string>
     <string name="nm_ways_key_title">Guna kunci model anda sendiri</string>
     <string name="nm_ways_key_guide">Panduan langkah demi langkah</string>
-    <string name="nm_ways_region_cn">Alibaba Cloud Bailian dahulu: satu kunci merangkumi sembang, skrin, gambar dan klip, dan ia mendaftarkan akaun dari tanah besar China. Setiap penyedia di bawah menyatakan apa yang dirangkuminya.</string>
+    <string name="nm_ways_region_cn">Alibaba Cloud Bailian dahulu: satu kunci merangkumi sembang, skrin, gambar dan klip, dan ia mendaftarkan akaun dari tanah besar China.</string>
     <string name="nm_ways_region_global">OpenRouter atau OpenAI dahulu: satu kunci, paling banyak model, bayar ikut guna. Setiap penyedia di bawah menyatakan apa yang dirangkuminya.</string>
     <string name="nm_ways_add">Tambah</string>
     <string name="nm_ways_add_named">Tambah %1$s</string>
@@ -857,8 +857,8 @@
     <string name="nm_ways_more">Lagi penyedia</string>
     <string name="nm_ways_less">Kurangkan penyedia</string>
     <string name="nm_ways_sub_title">Langganan yang sudah anda bayar</string>
-    <string name="nm_ways_sub_body">Pelan ChatGPT, Claude atau Kimi boleh log masuk di sini tanpa kunci. Ia merangkumi sembang dan skrin, bukan gambar atau klip.</string>
-    <string name="nm_ways_chatgpt_note">Terma OpenAI hanya membenarkan pelan ChatGPT digunakan di dalam Codex OpenAI sendiri; aplikasi lain pernah diputuskan aksesnya (OpenCode, Januari 2026). Jika ia berhenti berfungsi, kunci API masih boleh.</string>
+    <string name="nm_ways_sub_body">Pelan ChatGPT, Claude atau Kimi boleh log masuk di sini tanpa kunci.</string>
+    <string name="nm_ways_chatgpt_note">Terma OpenAI hanya membenarkan pelan ChatGPT digunakan di dalam Codex OpenAI sendiri.</string>
     <string name="nm_cap_chat">sembang</string>
     <string name="nm_cap_screen">skrin</string>
     <string name="nm_cap_pictures">gambar</string>
@@ -876,8 +876,8 @@
     <string name="nm_cloud_ev_contribute_default">Kawalan data: hidup untuk akaun baharu</string>
     <string name="nm_data_title">Kawalan data</string>
     <string name="nm_data_improve">Bantu perbaiki model AI nanoMuse</string>
-    <string name="nm_data_why">Semasa ini dihidupkan, teks sembang tersebut (apa yang anda tulis, apa yang dijawab model dan alat yang dipilihnya untuk dipanggil) turut masuk ke set latihan model terbuka komuniti sendiri: tanpa memori atau SOUL anda (gesaan sistem), tanpa apa yang dikembalikan alat, tanpa gambar dan tanpa identiti anda. Apabila dimatikan, tiada lagi yang masuk; rekod itu sendiri kekal sehingga anda memadamnya. Giliran dengan kunci anda sendiri ada dalam rekod, tidak pernah dalam set latihan.</string>
-    <string name="nm_data_record_why">nanoMuse Cloud menyimpan sepenuhnya setiap giliran sembang anda dengan model-modelnya sebagai rekod akaun anda: apa yang dihantar kepada model, apa yang dijawabnya, alat dan apa yang dikembalikannya, gambar sebagai fail. Mulai aplikasi 1.0.7, giliran yang dijawab dengan kunci anda sendiri turut masuk. Ini data anda: hanya peranti anda dan orang yang mengendalikan relay boleh membacanya.</string>
+    <string name="nm_data_why">Semasa ini dihidupkan, teks sembang tersebut (apa yang anda tulis, apa yang dijawab model dan alat yang dipilihnya untuk dipanggil) turut masuk ke set latihan model terbuka komuniti sendiri..</string>
+    <string name="nm_data_record_why">nanoMuse Cloud menyimpan sepenuhnya setiap giliran sembang anda dengan model-modelnya sebagai rekod akaun anda.</string>
     <string name="nm_data_record_held">Rekod menyimpan %1$d giliran akaun ini (%2$d dengan kunci anda sendiri), dengan %3$d gambar.</string>
     <string name="nm_data_record_empty">Rekod belum menyimpan apa-apa daripada akaun ini.</string>
     <string name="nm_data_record_keep_days">Relay ini menyimpan satu giliran selama %1$d hari.</string>
@@ -888,7 +888,7 @@
     <string name="nm_data_on_toast">Hidup. Matikan di sini bila-bila masa.</string>
     <string name="nm_data_off_toast">Dimatikan. Tiada lagi yang masuk ke set latihan.</string>
     <string name="nm_data_delete">Padam rekod dan perbualan yang disimpan</string>
-    <string name="nm_data_delete_sub">Mengalih keluar rekod sembang akaun ini dan setiap giliran latihan yang disimpan daripadanya, sama ada suis sedang hidup atau mati. Mematikan suis mengekalkan apa yang disimpan sehingga anda memadamnya di sini.</string>
+    <string name="nm_data_delete_sub">Mengalih keluar rekod sembang akaun ini dan setiap giliran latihan yang disimpan daripadanya, sama ada suis sedang hidup atau mati.</string>
     <string name="nm_data_delete_confirm">Rekod sembang anda dan giliran latihan yang disimpan akan dialih keluar daripada pelayan. Ini tidak boleh dibuat asal.</string>
     <string name="nm_data_deleted">Dipadam: %1$d giliran rekod, %2$d fail, %3$d giliran latihan.</string>
     <string name="nm_data_sign_in">Log masuk ke nanoMuse Cloud untuk menggunakannya.</string>
@@ -929,17 +929,17 @@
     <string name="nm_cloud_ev_upstream_error">Penyedia model mengembalikan ralat</string>
     <string name="nm_cloud_sign_out_here">Log keluar di telefon ini</string>
     <string name="nm_cloud_sign_out_everywhere">Log keluar di semua tempat</string>
-    <string name="nm_cloud_sign_out_everywhere_confirm">Setiap peranti yang log masuk ke akaun ini kehilangan kuncinya, termasuk telefon ini. Akaun kekal; log masuk semula bila-bila masa.</string>
+    <string name="nm_cloud_sign_out_everywhere_confirm">Setiap peranti yang log masuk ke akaun ini kehilangan kuncinya, termasuk telefon ini.</string>
     <string name="nm_cloud_delete_account">Padam akaun</string>
-    <string name="nm_cloud_delete_account_confirm">Akaun, log masuknya, penggunaan dan sejarahnya dipadam di relay, dan sembang, ingatan, suapan, matlamat dan wajah akaun ini dibuang dari telefon ini. Ini tidak boleh dibuat asal.</string>
+    <string name="nm_cloud_delete_account_confirm">Akaun, log masuknya, penggunaan dan sejarahnya dipadam di relay, dan sembang, ingatan, suapan, matlamat dan wajah akaun ini dibuang dari telefon ini..</string>
     <string name="nm_cloud_keep_chats">Simpan sembang akaun ini pada peranti ini</string>
-    <string name="nm_cloud_keep_chats_sub">Mati: sembang, ingatan, suapan, matlamat dan wajah akaun ini dibuang dari telefon ini. Jika penyegerakan dihidupkan, relay masih menyimpan sembang untuk log masuk seterusnya.</string>
+    <string name="nm_cloud_keep_chats_sub">Mati: sembang, ingatan, suapan, matlamat dan wajah akaun ini dibuang dari telefon ini.</string>
     <string name="nm_cloud_sign_in_ended">Log masuk anda pada telefon ini telah tamat. Log masuk semula untuk meneruskan; sehingga itu sembang anda kekal pada peranti ini.</string>
 
     <!-- 0.1.20: the coding agents on the account's computers -->
     <string name="nm_coding_title">Ejen pengekodan</string>
-    <string name="nm_coding_intro">Cursor, Codex dan Claude Code di komputer anda: sesi mereka, balasan terakhir mereka, dan mesej kepada mana-mana satu, dari sini. Tiada apa-apa milik mereka disalin ke telefon.</string>
-    <string name="nm_coding_no_computer">Tiada komputer dengan ejen pengekodan dalam talian. Jalankan nanoMuse di komputer tempat Cursor, Codex atau Claude Code dipasang, log masuk dengan akaun ini.</string>
+    <string name="nm_coding_intro">Cursor, Codex dan Claude Code di komputer anda: sesi mereka, balasan terakhir mereka, dan mesej kepada mana-mana satu, dari sini.</string>
+    <string name="nm_coding_no_computer">Tiada komputer dengan ejen pengekodan dalam talian. Jalankan nanoMuse di komputer tempat Cursor, Codex atau Claude Code dipasang, log masuk dengan akaun ini..</string>
     <string name="nm_coding_account_hint">Telefon ini log masuk sebagai %1$s; komputer mesti menggunakan akaun yang sama.</string>
     <string name="nm_coding_refresh">Segarkan</string>
     <string name="nm_coding_all">Semua</string>
@@ -969,11 +969,11 @@
     <string name="nm_cloud_allowance_used">Digunakan ¥%1$s · $%2$s</string>
     <string name="nm_cloud_allowance_of">daripada ¥%1$s · $%2$s, selama-lamanya</string>
     <string name="nm_cloud_allowance_left">¥%1$s · $%2$s berbaki</string>
-    <string name="nm_cloud_allowance_why">¥%1$s untuk bermula, +¥%2$s bagi setiap rakan yang anda jemput, dan +¥%2$s untuk mereka; selepas itu, kunci anda sendiri yang meneruskan model.</string>
+    <string name="nm_cloud_allowance_why">¥%1$s untuk bermula, +¥%2$s bagi setiap rakan yang anda jemput, dan +¥%2$s untuk mereka.</string>
     <string name="nm_cloud_tokens_line">%1$s token kesemuanya · %2$s hari ini</string>
     <string name="nm_cloud_notice_title">Percuma, sumber terbuka, bukan untuk keuntungan</string>
     <string name="nm_cloud_notice_closing">Jumpa pepijat, mahu ciri, ada tampalan? Repositori GitHub ialah tempatnya.</string>
-    <string name="nm_cloud_notice">nanoMuse ialah projek komuniti sumber terbuka bukan untuk keuntungan: percuma, selamanya. Model datang dengan peruntukan percuma yang dibayar oleh pembangun; selepas itu, kunci anda sendiri. Tiada apa-apa dijual; apa yang disimpan relay ada dalam dasar privasi, dan Tetapan → Kawalan data adalah milik anda. Padam akaun bila-bila anda suka.</string>
+    <string name="nm_cloud_notice">nanoMuse ialah projek komuniti sumber terbuka bukan untuk keuntungan: percuma, selamanya.</string>
 
     <!-- nanoMuse: devices on the hub -->
     <string name="nm_hub_channel">Mesej daripada peranti anda</string>
@@ -990,16 +990,16 @@
     <string name="nm_hub_session_title">Daripada %1$s</string>
     <string name="nm_hub_service_alone_short">Hanya yang ini</string>
     <string name="nm_devices_title">Peranti</string>
-    <string name="nm_devices_intro">Setiap peranti yang log masuk ke akaun ini (telefon ini, komputer anda, konsol web) boleh meminta sesuatu daripada yang lain, di mana-mana rangkaian.</string>
+    <string name="nm_devices_intro">Setiap peranti yang log masuk ke akaun ini (telefon ini, komputer anda, konsol web) boleh meminta sesuatu daripada yang lain, di mana-mana rangkaian..</string>
     <string name="nm_devices_join">Boleh dicapai dari peranti anda</string>
-    <string name="nm_devices_join_sub">Mengekalkan telefon ini bersambung supaya peranti anda yang lain boleh meminta sesuatu daripadanya. Pemberitahuan senyap dipaparkan semasa ia hidup.</string>
+    <string name="nm_devices_join_sub">Mengekalkan telefon ini bersambung supaya peranti anda yang lain boleh meminta sesuatu daripadanya.</string>
     <string name="nm_devices_remote_control">Benarkan peranti lain mengendalikan telefon ini</string>
     <string name="nm_devices_remote_control_sub">Shell, fail, skrin dan tugas untuk ejen telefon ini. Jika mati, telefon ini masih melihat yang lain dan boleh mengendalikannya.</string>
     <string name="nm_devices_name">Nama telefon ini</string>
     <string name="nm_devices_connected">Bersambung</string>
     <string name="nm_devices_connecting">Menyambung…</string>
     <string name="nm_devices_off">Mati</string>
-    <string name="nm_devices_none">Belum ada peranti lain. Di komputer anda, pasang nanoMuse Desktop dan log masuk dengan akaun yang sama; ia muncul di sini dalam beberapa saat.</string>
+    <string name="nm_devices_none">Belum ada peranti lain. Di komputer anda, pasang nanoMuse Desktop dan log masuk dengan akaun yang sama.</string>
     <string name="nm_devices_online">dalam talian</string>
     <string name="nm_devices_offline">luar talian</string>
     <string name="nm_devices_web">Konsol web</string>
@@ -1008,15 +1008,15 @@
     <string name="nm_devices_web_copied">Pautan disalin</string>
     <string name="nm_devices_forget">Lupakan</string>
     <string name="nm_devices_forget_sub">Keluarkan peranti ini daripada senarai. Ia kembali apabila ia log masuk semula dengan akaun ini.</string>
-    <string name="nm_devices_how">Dalam sembang, minta sahaja: “di Mac saya, senaraikan folder muat turun”, “suruh PC saya bina projek dan hantar log kepada saya”. Kelulusan dipaparkan di telefon ini.</string>
+    <string name="nm_devices_how">Dalam sembang, minta sahaja: “di Mac saya, senaraikan folder muat turun”, “suruh PC saya bina projek dan hantar log kepada saya”.</string>
     <string name="nm_run_on_title">Jalankan chat pada</string>
-    <string name="nm_run_on_intro">Tempat ejen bekerja. Pada pelayan, telefon ini hanya menunjukkan perbualan: giliran berjalan pada peranti itu, runtime yang sama yang dikendalikan konsol web, dan fail, shell serta alatnya kekal di sana.</string>
+    <string name="nm_run_on_intro">Tempat ejen bekerja. Pada pelayan, telefon ini hanya menunjukkan perbualan.</string>
     <string name="nm_run_on_local">Telefon ini</string>
     <string name="nm_run_on_local_sub">Ejen berjalan di sini, dengan fail dan aplikasi telefon ini.</string>
     <string name="nm_run_on_server">Pelayan</string>
     <string name="nm_run_on_auto">Mana-mana komputer yang dalam talian</string>
     <string name="nm_run_on_none">Tiada peranti lain akaun ini yang boleh mengambil giliran</string>
-    <string name="nm_run_on_hint">Terpakai pada chat utama. Mesej yang bermula dengan @ tetap pergi ke peranti yang dinamakan. Pelayan mesti dalam talian; jika tidak, giliran ditolak dan bukan dijalankan di sini.</string>
+    <string name="nm_run_on_hint">Terpakai pada chat utama. Mesej yang bermula dengan @ tetap pergi ke peranti yang dinamakan.</string>
 
     <!-- 0.1.21: hub and coding errors in words; the devices row when the relay refuses -->
     <string name="nm_hub_err_disconnected">Tidak bersambung ke hab sekarang.</string>
@@ -1036,7 +1036,7 @@
 
     <!-- 0.1.32: Settings → Connectors: the services the agent can be let into (the desktop's catalogue) -->
     <string name="nm_connectors_title">Penyambung</string>
-    <string name="nm_connectors_intro">Benarkan ejen masuk ke perkhidmatan yang anda gunakan. Setiap satu ialah pelayan MCP jauh milik vendor sendiri; kebanyakannya log masuk dengan akaun yang sudah anda ada, beberapa memerlukan kunci. Perkhidmatan yang bersambung ialah entri pelayan MCP yang boleh digunakan ejen dalam mana-mana sembang.</string>
+    <string name="nm_connectors_intro">Benarkan ejen masuk ke perkhidmatan yang anda gunakan. Setiap satu ialah pelayan MCP jauh milik vendor sendiri.</string>
     <string name="nm_connectors_connected_n">%1$d bersambung</string>
     <string name="nm_connectors_manage">Urus dalam MCP</string>
     <string name="nm_connectors_connected">Bersambung</string>
@@ -1045,7 +1045,7 @@
     <string name="nm_connectors_sign_in">Log masuk</string>
     <string name="nm_connectors_disconnect">Putuskan</string>
     <string name="nm_connectors_docs">Halaman vendor tentang pelayan ini</string>
-    <string name="nm_connectors_how_oauth">Log masuk dengan akaun %1$s anda dalam pelayar; nanoMuse mendaftarkan dirinya dengan perkhidmatan itu, jadi tiada apa-apa perlu ditaip. Token kekal di telefon ini.</string>
+    <string name="nm_connectors_how_oauth">Log masuk dengan akaun %1$s anda dalam pelayar; nanoMuse mendaftarkan dirinya dengan perkhidmatan itu, jadi tiada apa-apa perlu ditaip.</string>
     <string name="nm_connectors_how_key">Memerlukan kunci daripada perkhidmatan: %1$s. Ia disimpan dalam entri MCP di telefon ini sahaja.</string>
     <string name="nm_connectors_how_none">Terbuka kepada semua; tiada log masuk diperlukan.</string>
     <string name="nm_connectors_how_auto">Menyemak apa yang diperlukan pelayan dahulu: tiada, log masuk, atau kunci.</string>
@@ -1067,7 +1067,7 @@
     <string name="nm_connectors_elsewhere_only">Bersambung di %1$s. Tiada dalam katalog telefon ini; tambah di bawah Pelayan anda sendiri jika anda memerlukannya di sini.</string>
     <string name="nm_connectors_elsewhere_device">peranti lain</string>
     <string name="nm_connectors_own_n">%1$d milik anda sendiri · tambah melalui alamat, perintah atau JSON</string>
-    <string name="nm_connectors_how_client">%1$s tidak mendaftarkan aplikasi dengan sendirinya, jadi ini memerlukan seminit penyediaan sekali sahaja: cipta aplikasi OAuth anda sendiri dalam tetapan pembangunnya, beri ia alamat panggil balik di bawah, dan tampal ID klien aplikasi itu di sini (dan rahsianya, jika ada). Kedua-duanya kekal di telefon ini.</string>
+    <string name="nm_connectors_how_client">%1$s tidak mendaftarkan aplikasi dengan sendirinya, jadi ini memerlukan seminit penyediaan sekali sahaja.</string>
     <string name="nm_connectors_client_developer">Buka tetapan pembangun %1$s</string>
     <string name="nm_connectors_client_redirect">Alamat panggil balik (ubah hala) untuk aplikasi, ketik untuk menyalin:</string>
     <string name="nm_connectors_client_copy">Salin</string>
@@ -1107,7 +1107,7 @@
     <string name="nm_sync_working_step">%1$s sedang mengusahakannya: %2$s</string>
     <string name="nm_sync_waiting">%1$s sedang menunggu anda</string>
     <string name="nm_devices_ask">Tanya peranti ini</string>
-    <string name="nm_devices_ask_hint">Ketik peranti yang dalam talian untuk menulis kepadanya dari sembang: mesej bermula dengan @ dan namanya, dan peranti itu yang melakukan kerja.</string>
+    <string name="nm_devices_ask_hint">Ketik peranti yang dalam talian untuk menulis kepadanya dari sembang.</string>
     <string name="nm_reach_the_provider">penyedia</string>
     <string name="nm_reach_unreachable_title">%1$s tidak dapat dicapai dari rangkaian ini</string>
     <string name="nm_reach_unreachable_body">Tiada jawapan daripada %1$s. Ini soal laluan dari telefon ini ke penyedia; pelayan nanoMuse sendiri tidak terlibat.</string>
@@ -1153,12 +1153,12 @@
     <string name="nm_network_test_fail">Tidak dapat mencapai %1$s melalui proksi: %2$s</string>
     <string name="nm_network_test_status">HTTP %1$d</string>
     <string name="nm_network_invalid">Masukkan hos dan port antara 1 dan 65535.</string>
-    <string name="nm_network_proxy_caption">Hanya permintaan ke penyedia yang anda tambah dengan kunci sendiri, dan ke pelan ChatGPT, melalui proksi. nanoMuse Cloud, komputer anda dan rangkaian tempatan tidak sekali-kali. Disimpan pada telefon ini sahaja.</string>
+    <string name="nm_network_proxy_caption">Hanya permintaan ke penyedia yang anda tambah dengan kunci sendiri, dan ke pelan ChatGPT, melalui proksi.</string>
     <string name="nm_network_hosts_caption">Melalui proksi: %1$s</string>
     <string name="nm_ways_title_day">Bahagian hari ini daripada peruntukan percuma sudah habis.</string>
     <string name="nm_ways_day_sub">Ia kembali dengan hari baharu; cara-cara di bawah boleh digunakan sekarang.</string>
     <string name="nm_ways_local_title">Model sendiri</string>
-    <string name="nm_ways_local_body">%1$s pada komputer anda sendiri: tambah dengan alamatnya. Telefon ini mesti dapat mencapai komputer itu (rangkaian yang sama, atau terowong).</string>
+    <string name="nm_ways_local_body">%1$s pada komputer anda sendiri: tambah dengan alamatnya.</string>
     <string name="nm_ways_computer_title">Komputer anda</string>
     <string name="nm_ways_computer_body">Tulis @ dan nama komputer dalam sembang; giliran dijalankan di sana, dengan penyedia yang disediakan padanya.</string>
     <string name="nm_ways_devices">Peranti</string>
@@ -1178,10 +1178,10 @@
     <string name="nm_models_media_more_sub">Taip nama model, lihat apa yang terhenti tanpa setiap model, atau semak semula model video yang boleh digunakan oleh satu kunci.</string>
     <string name="nm_models_cloud_switch">Gunakan model nanoMuse Cloud</string>
     <string name="nm_models_cloud_on_sub">nanoMuse Cloud ialah salah satu sumber untuk baris di bawah; apa yang berjalan di situ ditolak daripada peruntukan anda.</string>
-    <string name="nm_models_cloud_off_sub">Dimatikan: tiada apa berjalan di nanoMuse Cloud melainkan anda ketik \"Guna nanoMuse Cloud kali ini\". Anda kekal log masuk untuk penyegerakan dan peranti anda.</string>
+    <string name="nm_models_cloud_off_sub">Dimatikan: tiada apa berjalan di nanoMuse Cloud melainkan anda ketik \"Guna nanoMuse Cloud kali ini\".</string>
     <string name="nm_models_cloud_off_refused">Tambah penyedia anda sendiri dahulu; dengan nanoMuse Cloud dimatikan, tiada yang lain boleh menjawab.</string>
     <string name="nm_chat_no_model">Tiada model yang boleh menjawab sekarang. Pilih satu di Tetapan › Model.</string>
-    <string name="nm_cloud_provider_no_delete">Pembekal ini ialah akaun nanoMuse Cloud anda. Matikan di atas untuk berhenti menggunakan modelnya; untuk log keluar, buka Tetapan › nanoMuse Cloud.</string>
+    <string name="nm_cloud_provider_no_delete">Pembekal ini ialah akaun nanoMuse Cloud anda. Matikan di atas untuk berhenti menggunakan modelnya.</string>
     <string name="nm_welcome_own_key">Guna kunci API sendiri</string>
     <string name="nm_useit_title">Guna untuk</string>
     <string name="nm_useit_body_signed_out">Pilih apa yang patut diuruskan kunci ini.</string>
@@ -1212,7 +1212,7 @@
     <string name="nm_a11y_not_liked">Belum disukai</string>
     <string name="nm_a11y_post_details">Butiran kiriman</string>
     <string name="nm_claude_sign_in_unavailable">Binaan ini tidak boleh menggunakan log masuk Claude. Tambah Anthropic dengan kunci API sebagai ganti.</string>
-    <string name="nm_oauth_rescue_hint">Jika pelayar menunjukkan halaman ralat di localhost, proksi atau VPN anda menelan panggilan balik itu. Tambahkan localhost ke senarai pengecualiannya, atau salin alamat halaman itu dan tampal di sini.</string>
+    <string name="nm_oauth_rescue_hint">Jika pelayar menunjukkan halaman ralat di localhost, proksi atau VPN anda menelan panggilan balik itu.</string>
     <string name="nm_oauth_rescue_placeholder">Tampal alamat di sini</string>
     <string name="nm_oauth_rescue_continue">Teruskan</string>
     <string name="nm_oauth_rescue_no_code">Alamat itu tiada kod log masuk.</string>
@@ -1227,10 +1227,10 @@
     <!-- nanoMuse: backup choices and the headless run (#560, #561) -->
     <string name="nm_backup_chat_files">Fail dalam sembang</string>
     <string name="nm_backup_chat_files_on">Setiap lampiran, fail punggah dan fail ruang kerja dibawa bersama mesej.</string>
-    <string name="nm_backup_chat_files_off">Mesej sahaja. Fail disenaraikan, tidak dibawa; pemulihan mengembalikan sembang tanpa fail. Pakej kekal kecil untuk pelayan yang menolak muat naik besar.</string>
-    <string name="nm_backup_hint_too_large">Pelayan menolak pakej kerana saiznya. Selalunya ini had muat naik pelayan (nginx: client_max_body_size); naikkan had itu, atau sandarkan sembang tanpa failnya.</string>
+    <string name="nm_backup_chat_files_off">Mesej sahaja. Fail disenaraikan, tidak dibawa; pemulihan mengembalikan sembang tanpa fail.</string>
+    <string name="nm_backup_hint_too_large">Pelayan menolak pakej kerana saiznya. Selalunya ini had muat naik pelayan (nginx.</string>
     <string name="nm_backup_delivery_failed">Penghantaran gagal.</string>
-    <string name="nm_backup_run_needs_passphrase">Penyulitan dihidupkan, dan frasa laluan ditaip di halaman Sandaran; larian dari shell tidak boleh memintanya. Mulakan sandaran di halaman itu, atau matikan penyulitan di sana.</string>
+    <string name="nm_backup_run_needs_passphrase">Penyulitan dihidupkan, dan frasa laluan ditaip di halaman Sandaran; larian dari shell tidak boleh memintanya.</string>
     <string name="nm_backup_run_started">Sandaran dimulakan dari shell.</string>
 
     <!-- The line under the typing dots while the model has not said anything yet -->
@@ -1431,7 +1431,7 @@
     <string name="nm_hands_wireless_step_connect">Sambung secara automatik</string>
     <string name="nm_hands_wireless_step_connect_body">Selepas gandingan selesai, nanoMuse bersambung secara automatik dan memulakan pembantu skrin latar belakang.</string>
     <string name="nm_hands_wireless_step_connect_brief">Bersambung secara automatik selepas gandingan</string>
-    <string name="nm_hands_wireless_auto_read">Tunggu beberapa saat pada dialog kod gandingan. nanoMuse membaca kod dan menyelesaikan gandingan secara automatik tanpa meninggalkan skrin itu.</string>
+    <string name="nm_hands_wireless_auto_read">Tunggu beberapa saat pada dialog kod gandingan. nanoMuse membaca kod dan menyelesaikan gandingan secara automatik tanpa meninggalkan skrin itu..</string>
     <string name="nm_hands_wireless_auto_read_fallback">Jika tiada apa berlaku selepas beberapa saat, tarik tetingkap pemberitahuan dan balas “%1$s”.</string>
     <string name="nm_hands_wireless_guide_1">Ketik Gandingkan peranti dengan kod gandingan</string>
     <string name="nm_hands_wireless_guide_2">Perhatikan pemberitahuan di bahagian atas skrin</string>
@@ -1513,14 +1513,14 @@
     <string name="nm_safety_unattended">Tanpa pengawasan</string>
     <string name="nm_safety_cautious_detail">Sahkan tindakan sensitif dan pemasangan perisian.</string>
     <string name="nm_safety_balanced_detail">Gunakan peraturan biasa dan kebenaran yang disimpan.</string>
-    <string name="nm_safety_unattended_detail">Jalankan tindakan setempat tanpa pengesahan rutin, termasuk kali pertama. Langkah penting seperti log masuk pelayar dan butiran yang tiada masih akan meminta anda. Keizinan sistem dan tindakan terlindung masih memerlukan kelulusan berasingan.</string>
+    <string name="nm_safety_unattended_detail">Jalankan tindakan setempat tanpa pengesahan rutin, termasuk kali pertama.</string>
     <string name="nm_safety_unattended_upgrade">Tetapan lama masih berkuat kuasa. Pilih Tanpa pengawasan untuk menjalankan tindakan setempat yang baharu tanpa pengesahan.</string>
     <string name="nm_risk_decline_reason">Sebab penolakan (pilihan)</string>
     <string name="nm_risk_previous_decline">Sebab sebelumnya: %1$s</string>
     <string name="nm_hands_capsule_expand">Kembangkan</string>
     <string name="nm_hands_capsule_collapse">Sembunyi</string>
     <string name="nm_hands_overlay_section">Tetingkap latar belakang</string>
-    <string name="nm_hands_overlay_footer">Pilih cara tugasan skrin latar belakang dipaparkan di atas aplikasi lain. Anda sentiasa boleh memantau atau menghentikannya daripada sembang.</string>
+    <string name="nm_hands_overlay_footer">Pilih cara tugasan skrin latar belakang dipaparkan di atas aplikasi lain.</string>
     <string name="nm_hands_overlay_compact_title">Kapsul ringkas</string>
     <string name="nm_hands_overlay_compact_sub">Bermula terlipat sebagai kapsul kecil dengan Kembangkan dan Henti</string>
     <string name="nm_hands_overlay_preview_title">Pratonton langsung</string>
@@ -1542,25 +1542,25 @@
     <string name="nm_voice_input_button_title">Butang input suara terbina dalam</string>
     <string name="nm_voice_input_button_sub">Dimatikan secara lalai; gunakan imlak papan kekunci untuk suara ke teks atau hidupkan untuk membuka panel suara terbina dalam</string>
     <string name="nm_psync_title">Segerakkan penyedia API antara peranti saya</string>
-    <string name="nm_psync_caption">Titik akhir API, model dan kunci anda disulitkan dengan AES-256-GCM di nanoMuse Cloud supaya semua peranti yang dilog masuk berkongsinya. Alamat gelung balik tempatan dan log masuk OAuth kekal pada peranti ini.</string>
+    <string name="nm_psync_caption">Titik akhir API, model dan kunci anda disulitkan dengan AES-256-GCM di nanoMuse Cloud supaya semua peranti yang dilog masuk berkongsinya.</string>
     <string name="nm_psync_sign_in">Log masuk untuk menyegerak.</string>
     <string name="nm_psync_kept">%1$d disegerakkan setakat ini.</string>
     <string name="nm_psync_on_toast">Hidup. Penyedia API anda sedang disegerakkan.</string>
     <string name="nm_psync_off_toast">Mati. Penyedia API yang disegerakkan telah dipadam dari nanoMuse Cloud.</string>
-    <string name="nm_psync_off_confirm">Mematikan ini akan memadam semua penyedia API yang disegerakkan dari nanoMuse Cloud serta-merta. Tetapan tempatan pada setiap peranti kekal.</string>
+    <string name="nm_psync_off_confirm">Mematikan ini akan memadam semua penyedia API yang disegerakkan dari nanoMuse Cloud serta-merta.</string>
     <string name="nm_psync_turn_off">Matikan</string>
     <string name="nm_psync_delete">Padam penyedia API yang disegerakkan</string>
     <string name="nm_psync_delete_sub">Memadam salinan tersulit dari nanoMuse Cloud. Setiap peranti mengekalkan tetapan sedia ada; penyegerakan kekal hidup.</string>
-    <string name="nm_psync_delete_confirm">Penyedia API yang disegerakkan dan kunci tersulit akan dipadam dari nanoMuse Cloud. Tetapan pada peranti anda kekal tidak berubah.</string>
+    <string name="nm_psync_delete_confirm">Penyedia API yang disegerakkan dan kunci tersulit akan dipadam dari nanoMuse Cloud.</string>
     <string name="nm_psync_deleted">Penyedia API yang disegerakkan telah dipadam.</string>
 
     <string name="nm_data_deleted_simple">Rekod tersimpan dipadamkan.</string>
     <string name="nm_data_keep_on">Kekalkan aktif</string>
     <string name="nm_data_off_action">Matikan</string>
-    <string name="nm_data_off_confirm">Mematikan pilihan ini menukar akaun anda daripada kuota percuma tanpa had kepada kuota percuma terhad standard. Anda boleh menghidupkannya semula bila-bila masa. Matikan juga?</string>
+    <string name="nm_data_off_confirm">Mematikan pilihan ini menukar akaun anda daripada kuota percuma tanpa had kepada kuota percuma terhad standard.</string>
     <string name="nm_data_off_title">Matikan “Bantu tingkatkan nanoMuse”?</string>
     <string name="nm_hands_overlay_scale_title">Saiz pratonton terapung</string>
-    <string name="nm_sync_media_sub">Aktif secara lalai. Menyegerakkan foto, tangkapan skrin, serta media audio dan video dalam sembang merentas peranti. Matikan untuk menyegerakkan teks dan nama fail sahaja.</string>
+    <string name="nm_sync_media_sub">Aktif secara lalai. Menyegerakkan foto, tangkapan skrin, serta media audio dan video dalam sembang merentas peranti.</string>
     <string name="nm_sync_media_title">Segerakkan imej dan media</string>
     <string name="nm_wait_relay_retrying">Model sibuk, cuba semula secara automatik (%1$d s)…</string>
     <string name="nm_wait_retrying">Model sibuk, cuba semula secara automatik (%1$d/%2$d)…</string>

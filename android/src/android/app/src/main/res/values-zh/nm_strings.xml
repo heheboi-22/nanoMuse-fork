@@ -40,7 +40,7 @@
 
     <!-- 第一次对话：开场白 -->
     <string name="nm_intro_hello">你好，我是 nanoMuse，住在你手机里的私人助理。让我替你分担几件事。</string>
-    <string name="nm_intro_how_i_work">先说说我怎么工作：\n\n- 我有自己的电脑，一个 Linux 沙盒和一个浏览器，能跑命令、打开网页、填表单。\n- 你挂载给我的文件和相册，我能读、能整理；提醒和定时任务也可以交给我。\n- 关键的一步之前，我会先问你。\n- 一切都在这台手机上跑。对话发给你自己配置的模型；登录 nanoMuse Cloud 后，这段对话也会同步到你的其他设备，可以在「数据控制」里关掉。</string>
+    <string name="nm_intro_how_i_work">先说说我怎么工作：</string>
     <string name="nm_intro_ask_name">开始之前，我该怎么称呼你？</string>
 
     <!-- 第一次对话：起名卡 -->
@@ -270,7 +270,7 @@
     <string name="nm_sysfiles_footer">这些文件属于智能体：它是谁、它对你的了解、它记住的事、它为你写的东西、它什么时候自己醒来。都存在你手机里；智能体在它的 shell 里通过 /var/minis/memory 读写，你也可以在这里直接改。</string>
     <string name="nm_sysfile_about_lead">关于此文件。</string>
     <string name="nm_sysfile_about_soul">这是智能体的人格：它在每次对话里努力守住的价值和习惯、它的名字、它回答时的风格。从 nanoMuse 自带的模板开始，智能体可能会随着时间打磨它，并在改动时告诉你。你随时可以编辑。这段说明不是文件的一部分。</string>
-    <string name="nm_sysfile_about_user">智能体把这个文件当作关于你的工作笔记：你的名字、你喜欢的称呼、你的时区，以及它要派上用场所需要的背景，比如你正在做的事。它会从你们的对话里逐渐填进来，并在每次对话开始时读一遍。它反映的是智能体当前的理解，可能不完整或过时。这里的任何内容你都可以改，智能体会照你写的来。这段说明不是文件的一部分。</string>
+    <string name="nm_sysfile_about_user">智能体把这个文件当作关于你的工作笔记：你的名字、你喜欢的称呼、你的时区，以及它要派上用场所需要的背景，比如你正在做的事。它会从你们的对话里逐渐填进来，并在每次对话开始时读一遍。它反映的是智能体当前的理解，可能不完整或过时。这里的任何内容你都可以改，智能体会照你写的来。这段说明不是文件的一部分。.</string>
     <string name="nm_sysfile_about_memory">智能体跨对话保留的长期记录：值得记住的事，用它自己的话写下，加上你从别的助手导入的内容。逐日的日记放在同一个记忆文件夹里。开着记忆时，每次对话开始都会读。这段说明不是文件的一部分。</string>
     <string name="nm_sysfile_about_feed">一段话决定动态怎么写：你想多看什么、少看什么、每条多长。每天写动态的例程动笔前会先读它。这段说明不是文件的一部分。</string>
     <string name="nm_sysfile_about_heartbeat">智能体什么时候自己醒来：每条例程和每个目标检查，它们的时间和上次运行的结果。由例程实时生成，所以这里只能看；要改请去 目标 → 例程。这段说明不是文件的一部分。</string>
@@ -483,11 +483,11 @@
     <string name="nm_media_section_chat">对话模型</string>
     <string name="nm_media_chat_footer">默认模型组。所有对话、动态和每日例程都跑在它上面。</string>
     <string name="nm_media_section_image">图像模型</string>
-    <string name="nm_media_image_footer">用于更换形象（四张候选和各个姿势）以及你在对话里要的任何图片。列表是服务商报给这把 key 的模型，只留下能画图的。阿里云百炼：qwen-image-3.0（画图和摆姿势都用它，¥0.18 一张）或 Pro 版。OpenAI：gpt-image-1。任何提供 OpenAI images 接口的服务商都可以。</string>
+    <string name="nm_media_image_footer">用于更换形象（四张候选和各个姿势）以及你在对话里要的任何图片。列表是服务商报给这把 key 的模型，只留下能画图的。阿里云百炼：qwen-image-3.0（画图和摆姿势都用它，¥0.18 一张）或 Pro 版。OpenAI：gpt-image-1。任何提供 OpenAI images 接口的服务商都可以。.</string>
     <string name="nm_media_image_off">设置之前无法更换形象，也画不了图。你问起时它会告诉你。</string>
     <string name="nm_media_need_model">在下方填写模型名</string>
     <string name="nm_media_section_video">视频模型</string>
-    <string name="nm_media_video_footer">让形象动起来（每个状态一段循环短片）以及你要的任何短视频。阿里云百炼：wan2.2-i2v-flash（推荐，480P 每秒 ¥0.10）、其他通义万相模型或 MiniMax/MiniMax-H3；列表里是这把 key 能用的，每个模型需在百炼控制台的模型卡片上开通一次。按视频秒数计费；一套形象是四段几秒的短片。</string>
+    <string name="nm_media_video_footer">让形象动起来（每个状态一段循环短片）以及你要的任何短视频。阿里云百炼：wan2.2-i2v-flash（推荐，480P 每秒 ¥0.10）、其他通义万相模型或 MiniMax/MiniMax-H3；列表里是这把 key 能用的，每个模型需在百炼控制台的模型卡片上开通一次。按视频秒数计费；一套形象是四段几秒的短片。.</string>
     <string name="nm_media_video_off">可选。不设置的话形象保持静态，也做不了视频。</string>
     <string name="nm_media_video_off_option">不用视频模型</string>
     <string name="nm_media_not_set">未设置</string>

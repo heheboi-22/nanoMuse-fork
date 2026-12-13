@@ -22,7 +22,7 @@
     <string name="nm_star_action">GitHub’da yıldızla</string>
     <string name="nm_star_later">Şimdi değil</string>
     <string name="nm_star_done">Zaten yıldız verdim</string>
-    <string name="nm_star_signed_in">Hoş geldin. nanoMuse ücretsiz, açık kaynak ve kâr amacı gütmeyen bir proje: çalıştıran herkes için kişisel bir ajan. Senin için bir değeri varsa, GitHub’da bir yıldız bir sonraki kişinin onu bulmasını sağlar.</string>
+    <string name="nm_star_signed_in">Hoş geldin. nanoMuse ücretsiz, açık kaynak ve kâr amacı gütmeyen bir proje: çalıştıran herkes için kişisel bir ajan.</string>
     <plurals name="nm_star_tasks">
         <item quantity="one">Bir görev tamamlandı. nanoMuse yardımcı olduysa, GitHub’da bir yıldız onu geliştirenlere bunu söyler.</item>
         <item quantity="other">%1$d görev tamamlandı. nanoMuse işe yarıyorsa, GitHub’da bir yıldız bir sonraki kişinin onu bulmasına yardım eder.</item>
@@ -35,7 +35,7 @@
     </plurals>
     <string name="nm_star_goal_done">Hedefe ulaşıldı. nanoMuse oraya varmana yardım ettiyse, GitHub’da bir yıldız onu geliştirenlere bunu söyler.</string>
     <string name="nm_star_new_look">Senin için çizilmiş yeni bir yüz. nanoMuse’un gidişatını beğeniyorsan, GitHub’da bir yıldız daha çok kişinin onu bulmasına yardım eder.</string>
-    <string name="nm_star_exhausted">Ücretsiz kota bitti. Buraya kadar geldiğin için teşekkürler. nanoMuse bunu hak ettiyse, GitHub’da bir yıldız projeyi bir sonraki kişinin gözü önünde tutar.</string>
+    <string name="nm_star_exhausted">Ücretsiz kota bitti. Buraya kadar geldiğin için teşekkürler.</string>
     <string name="nm_chat_menu_rename">Sohbeti yeniden adlandır</string>
 
     <!-- Foreground-service notification title while no tool is running -->
@@ -43,7 +43,7 @@
 
     <!-- First conversation: the scripted opening (see io.github.nanomuse.onboarding) -->
     <string name="nm_intro_hello">Merhaba, ben nanoMuse, telefonunda yaşayan asistan. Birkaç işi üzerinden alayım.</string>
-    <string name="nm_intro_how_i_work">Nasıl çalıştığım hakkında birkaç söz:\n\n- Kendi bilgisayarım var (bir Linux sandbox’ı ve bir tarayıcı), yani komut çalıştırabilir, web sitelerini açabilir ve formları doldurabilirim.\n- Benim için bağladığın dosyaları ve fotoğrafları okuyup düzenleyebilir, hatırlatıcılarla ve zamanlanmış görevlerle ilgilenebilirim.\n- Önemli her adımdan önce sana sorarım.\n- Her şey bu telefonda çalışır. Mesajların yapılandırdığın modele gider; nanoMuse Cloud ile bu konuşma diğer cihazlarına da seninle gelir; Veri denetimlerinden kapatılabilir.</string>
+    <string name="nm_intro_how_i_work">Nasıl çalıştığım hakkında birkaç söz:</string>
     <string name="nm_intro_ask_name">Başlamadan önce, sana nasıl hitap edeyim?</string>
 
     <!-- First conversation: the name chooser -->
@@ -204,7 +204,7 @@
     <string name="nm_grants_revoke">Geri al</string>
     <string name="nm_grants_revoke_confirm">Bu onay geri alınsın mı? Bir dahaki sefere yeniden sorulacak.</string>
     <string name="nm_risk_remember_money">Hatırla ve bir dahaki sefere %1$s içinde çalıştır</string>
-    <string name="nm_risk_remember_money_note">Ekran kilidinle doğrulanır. Bu tek uygulama ya da sitedeki ödemeler bundan sonra kart gösterilmeden çalışır; Ayarlar → İzinler altında en üstte listelenir ve istediğin zaman geri alabilirsin.</string>
+    <string name="nm_risk_remember_money_note">Ekran kilidinle doğrulanır. Bu tek uygulama ya da sitedeki ödemeler bundan sonra kart gösterilmeden çalışır.</string>
     <string name="nm_risk_remember_money_needs_lock">Ödemeleri hatırlamak için önce bir ekran kilidi ayarla (Ayarlar → Güvenlik): hatırlama işlemi onunla doğrulanır.</string>
     <string name="nm_risk_lock_title">Sen olduğunu doğrula</string>
     <string name="nm_risk_lock_subtitle">nanoMuse %1$s için ödeme onaylarını hatırlayacak ve sormadan çalıştıracak.</string>
@@ -212,7 +212,7 @@
     <string name="nm_risk_tier_highest">Sormadan çalışır · ödemeler</string>
     <string name="nm_risk_tier_confirm">Karttan hatırlandı · silme ve gönderme</string>
     <string name="nm_risk_tier_notice">Çalışır, sonra haber verir · kurulumlar</string>
-    <string name="nm_grants_footer_tiers">Önemine göre gruplanmıştır. Ödemeler önce gelir: bunlar kart gösterilmeden, yalnızca ekran kilidinle doğruladığın tek uygulama ya da sitede çalışır. Silme ve gönderme, karttaki “… için her zaman izin ver” ile hatırlandı. Kurulumlar hiç sormaz; sonradan haber verilir. Geri almak için bir satıra dokun; bir dahaki sefere yeniden sorulur.</string>
+    <string name="nm_grants_footer_tiers">Önemine göre gruplanmıştır. Ödemeler önce gelir.</string>
 
     <!-- 0.1.5: feed -->
     <string name="nm_tab_feed">Akış</string>
@@ -221,7 +221,7 @@
     <string name="nm_feed_prompt">Bugünün akışını yaz.</string>
     <string name="nm_feed_default_preferences">Bana önem verdiğim şeyler hakkında bir akış hazırla. Kısa ve doğrudan olsun, göz atması kolay, tık tuzağı yok.</string>
     <string name="nm_feed_intro_title">Akış hakkında</string>
-    <string name="nm_feed_intro_desc">Ajanının hatırladıklarından (bellek dosyaların, son bir haftanın günlüğü, hedeflerin) senin için yazdığı kısa gönderiler. Aşağıdaki cümle bundan sonra her gönderiyi yönlendirir; istediğin zaman düzenle.</string>
+    <string name="nm_feed_intro_desc">Ajanının hatırladıklarından (bellek dosyaların, son bir haftanın günlüğü, hedeflerin) senin için yazdığı kısa gönderiler.</string>
     <string name="nm_feed_edit">Düzenle</string>
     <string name="nm_feed_got_it">Anladım</string>
     <string name="nm_feed_save">Kaydet</string>
@@ -245,7 +245,7 @@
     <string name="nm_feed_type_memory">Anı</string>
     <string name="nm_feed_type_note">Not</string>
     <string name="nm_feed_empty_title">Akışta henüz bir şey yok</string>
-    <string name="nm_feed_empty_body">Akış, saat %1$s olduğunda hedeflerinle son notların arasındaki bağlantılara bakar. Yararlı bir bağlantı bulursa burada bir taslak, kontrol listesi veya soru görürsün.</string>
+    <string name="nm_feed_empty_body">Akış, saat %1$s olduğunda hedeflerinle son notların arasındaki bağlantılara bakar.</string>
     <string name="nm_feed_nothing_new">Şu anda hazırlanacak yeni bir şey yok.</string>
     <string name="nm_feed_empty_how_title">Tek cümleyle yönlendir</string>
     <string name="nm_feed_empty_how_body">Neyi daha çok istediğini söylemek, günlük rutini kapatmak ya da ilk günü hemen yazdırmak için sağ üstteki kaydırıcılara dokun.</string>
@@ -277,13 +277,13 @@
     <string name="nm_sysfiles_sort_recent">Son değiştirilen</string>
     <string name="nm_sysfiles_sort_toggle">Sıralamayı değiştir</string>
     <string name="nm_sysfiles_open_memory">Belleği aç</string>
-    <string name="nm_sysfiles_footer">Bu dosyalar ajanındır: kim olduğu, senin hakkında bildikleri, hatırladıkları, senin için yazdıkları ve ne zaman uyandığı. Telefonunun depolama alanında dururlar; ajan onları kabuğundan /var/minis/memory altında okur ve düzenler, sen de burada her şeyi düzenleyebilirsin.</string>
+    <string name="nm_sysfiles_footer">Bu dosyalar ajanındır: kim olduğu, senin hakkında bildikleri, hatırladıkları, senin için yazdıkları ve ne zaman uyandığı.</string>
     <string name="nm_sysfile_about_lead">Bu dosya hakkında.</string>
-    <string name="nm_sysfile_about_soul">Bu, ajanın kişiliğidir: her konuşmada bağlı kalmaya çalıştığı değerler ve alışkanlıklar, adı ve yanıt verdiği üslup. nanoMuse ile gelen bir şablondan başlar; ajan zamanla onu geliştirebilir ve yaptığında sana söyler. İstediğin zaman düzenleyebilirsin. Bu not dosyanın parçası değildir.</string>
-    <string name="nm_sysfile_about_user">Ajan bu dosyayı senin hakkındaki çalışma notları olarak tutar: adın, sana nasıl hitap edilmesini istediğin, saat dilimin ve işe yaraması için gereken bağlam, örneğin üzerinde çalıştığın şeyler. Zamanla konuşmalarından doldurur ve her konuşmanın başında okur. Ajanın o anki anlayışını yansıtır, bu yüzden eksik ya da güncelliğini yitirmiş olabilir. Burada her şeyi düzenleyebilirsin; ajan yazdıklarına uyar. Bu not dosyanın parçası değildir.</string>
-    <string name="nm_sysfile_about_memory">Ajanın konuşmalar arasında tuttuğu kalıcı notlar: hatırlamaya değer şeyler, kendi sözleriyle, artı başka bir asistandan aktardıkların. Gün gün tutulan günlük, bellek klasöründe onun yanında durur. Bellek açıkken her konuşmanın başında okunur. Bu not dosyanın parçası değildir.</string>
-    <string name="nm_sysfile_about_feed">Akışı yönlendiren tek paragraf: neyi daha çok istediğin, neyin atlanacağı, gönderilerin ne kadar uzun olacağı. Günlük akış rutini yazmadan önce onu okur. Bu not dosyanın parçası değildir.</string>
-    <string name="nm_sysfile_about_heartbeat">Ajanın kendi başına ne zaman uyandığı: her rutin ve her hedef kontrolü, zamanlaması ve son çalışmanın nasıl geçtiğiyle birlikte. Rutinlerden üretilir, bu yüzden burada salt okunurdur; onları Hedefler → Rutinler’den değiştir. Bu not dosyanın parçası değildir.</string>
+    <string name="nm_sysfile_about_soul">Bu, ajanın kişiliğidir: her konuşmada bağlı kalmaya çalıştığı değerler ve alışkanlıklar, adı ve yanıt verdiği üslup.</string>
+    <string name="nm_sysfile_about_user">Ajan bu dosyayı senin hakkındaki çalışma notları olarak tutar.</string>
+    <string name="nm_sysfile_about_memory">Ajanın konuşmalar arasında tuttuğu kalıcı notlar: hatırlamaya değer şeyler, kendi sözleriyle, artı başka bir asistandan aktardıkların.</string>
+    <string name="nm_sysfile_about_feed">Akışı yönlendiren tek paragraf: neyi daha çok istediğin, neyin atlanacağı, gönderilerin ne kadar uzun olacağı.</string>
+    <string name="nm_sysfile_about_heartbeat">Ajanın kendi başına ne zaman uyandığı: her rutin ve her hedef kontrolü, zamanlaması ve son çalışmanın nasıl geçtiğiyle birlikte.</string>
     <string name="nm_sysfile_edit">Düzenle</string>
     <string name="nm_sysfile_copy">İçeriği kopyala</string>
     <string name="nm_sysfile_share">Paylaş</string>
@@ -301,7 +301,7 @@
 
     <!-- 0.1.5: memory import -->
     <string name="nm_import_title">Belleği içe aktar</string>
-    <string name="nm_import_intro">Başka bir asistanın senin hakkında zaten bildiklerini buraya taşı. Aşağıdaki istemle ona sor, yanıtını buraya yapıştır; GLOBAL.md’ye “İçe aktarılan” başlığı altında eklenir, ajanın onu her konuşmanın başında okur.</string>
+    <string name="nm_import_intro">Başka bir asistanın senin hakkında zaten bildiklerini buraya taşı.</string>
     <string name="nm_import_step1">Diğer asistanına sor</string>
     <string name="nm_import_step2">Yanıtını yapıştır</string>
     <string name="nm_import_prompt">Lütfen benim hakkımda hatırladığın her şeyi kısa bir madde listesinde topla: kim olduğum, bana nasıl hitap edilmesini istediğim, nerede yaşadığım ve saat dilimim, ne iş yaptığım, şu anda ne üzerinde çalıştığım, tercihlerim ve alışkanlıklarım ve her zaman ya da asla yapmaman söylenen şeyler. Düz metin, başlık yok, gizli bilgi ya da parola yok.</string>
@@ -340,7 +340,7 @@
     <string name="nm_avatar_moods_partial">%2$d ruh halinden %1$d tanesi çizildi; kalanlar ana resmi kullanır.</string>
     <string name="nm_avatar_retry">Yeniden dene</string>
     <string name="nm_avatar_describe_title">Yeni bir yüz tarif et</string>
-    <string name="nm_avatar_describe_body">Tek cümle yeter: ne olduğu, ne giydiği, nasıl hissettirdiği. Bir tarz seç; görsel modelin seçmen için dört tane çizer.</string>
+    <string name="nm_avatar_describe_body">Tek cümle yeter: ne olduğu, ne giydiği, nasıl hissettirdiği.</string>
     <string name="nm_avatar_preset_moss_name">Yosunlu Kurye</string>
     <string name="nm_avatar_preset_moss_description">yaprak kulaklı ve işaretsiz kanvas çantalı, yumuşak yosunlarla kaplı küçük bir kurye</string>
     <string name="nm_avatar_preset_tide_name">Gelgit Ustası</string>
@@ -369,10 +369,10 @@
     <string name="nm_avatar_pick_body">İstediğin zaman dört tane daha çizebilirsin; eskiler sen çizene kadar saklanır.</string>
     <string name="nm_avatar_use_this">Bunu kullan</string>
     <string name="nm_avatar_use_this_hint">Ruh halleri (çalışıyor, bekliyor, tamamlandı, hata) bundan sonra arka planda ondan çizilir.</string>
-    <string name="nm_avatar_footer">Resimler bu telefonda uygulamanın kendi depolama alanında durur; hiçbir dosya yöneticisi oraya giremez. Menüdeki “Galeriye kaydet”, yüzü, ruh hallerini ve klipleri Pictures ve Movies altındaki nanoMuse/avatar klasörüne kopyalar. Her yüz sağlayıcından beş görsel tutar: seçtiğin bir tane artı dört ruh hali.</string>
+    <string name="nm_avatar_footer">Resimler bu telefonda uygulamanın kendi depolama alanında durur; hiçbir dosya yöneticisi oraya giremez.</string>
     <string name="nm_own_clip_title">Kendi klibiniz</string>
-    <string name="nm_own_clip_body">Size ait kısa bir video, beklemedeki yüz olarak oynar ve diğer ruh halleri de ona döner. H.264 videolu MP4 veya MOV, en fazla 15 saniye ve 30 MB; sessiz ve döngüde oynar.</string>
-    <string name="nm_own_clip_on">Klibiniz açık ve her ruh halinde oynuyor; sabit bir görüntünün gösterildiği yerlerde çizilen resimler kullanılmaya devam eder. “Varsayılan yüz” onu kaldırır.</string>
+    <string name="nm_own_clip_body">Size ait kısa bir video, beklemedeki yüz olarak oynar ve diğer ruh halleri de ona döner.</string>
+    <string name="nm_own_clip_on">Klibiniz açık ve her ruh halinde oynuyor; sabit bir görüntünün gösterildiği yerlerde çizilen resimler kullanılmaya devam eder.</string>
     <string name="nm_own_clip_local">Klip bu telefonda kalır. nanoMuse Cloud\'a yüklenmez ve diğer cihazlarınızla eşitlenmez.</string>
     <string name="nm_own_clip_choose">Klip seç</string>
     <string name="nm_own_clip_replace">Klibi değiştir</string>
@@ -417,15 +417,15 @@
     <string name="nm_version_failed">Denetlenemedi, yeniden denemek için dokun</string>
     <string name="nm_appearance_section_home">Ana ekran</string>
     <string name="nm_appearance_header_model_title">Modeli adın altında göster</string>
-    <string name="nm_appearance_header_model_footer">Muse yalnızca adı gösterir. Model grubunu ve sağlayıcı · model bilgisini adın altında görmek için bunu aç; değiştirmek için üzerine dokun. Kapalıyken model ••• → Model altında ve Ayarlar’dadır.</string>
+    <string name="nm_appearance_header_model_footer">Muse yalnızca adı gösterir. Model grubunu ve sağlayıcı · model bilgisini adın altında görmek için bunu aç; değiştirmek için üzerine dokun.</string>
     <string name="nm_appearance_section_chat">Konuşma</string>
     <string name="nm_appearance_steps_title">Ajanın adımlarını göster</string>
-    <string name="nm_appearance_steps_footer">Kapalıyken sohbette yalnızca yanıtlar kalır ve yüzün altındaki satır ajanın şu anda ne yaptığını söyler. Açıkken her adım sohbette görünür: kullandığı her araç, akıl yürütmesi ve adımın ayrıntılarını açan, yazma alanının üstündeki bir çubuk.</string>
+    <string name="nm_appearance_steps_footer">Kapalıyken sohbette yalnızca yanıtlar kalır ve yüzün altındaki satır ajanın şu anda ne yaptığını söyler.</string>
     <string name="nm_chat_menu_model">Model</string>
     <string name="nm_model_switched">Bu sohbet için %1$s modeline geçildi</string>
     <string name="nm_model_switched_sticky">%1$s modeline geçildi; yeni sohbetler de onu kullanır</string>
     <string name="nm_picker_more_models">Hesabındaki diğer modeller</string>
-    <string name="nm_picker_more_models_note">Menüde değil ama hesabınla kullanılabilir; menüdeki en yakın model gibi ücretlendirilir. Ekran bunlardan biriyle yalnızca sen seçtiğinde okunur.</string>
+    <string name="nm_picker_more_models_note">Menüde değil ama hesabınla kullanılabilir; menüdeki en yakın model gibi ücretlendirilir.</string>
     <string name="nm_attach_commands">Komutlar</string>
     <string name="nm_composer_placeholder">Mesaj</string>
 
@@ -492,15 +492,15 @@
 
     <!-- 0.1.10 · Motion -->
     <string name="nm_media_title">Görsel ve video modelleri</string>
-    <string name="nm_media_intro">Her biri ayrı seçilen üç model: konuştuğun sohbet modeli, avatar ve resimler için bir görsel modeli, avatarı hareket ettiren bir video modeli. Tek bir Alibaba Cloud Model Studio anahtarı üçünü de kapsar.</string>
+    <string name="nm_media_intro">Her biri ayrı seçilen üç model: konuştuğun sohbet modeli, avatar ve resimler için bir görsel modeli, avatarı hareket ettiren bir video modeli.</string>
     <string name="nm_media_section_chat">Sohbet modeli</string>
     <string name="nm_media_chat_footer">Varsayılan model grubu. Her konuşma, akış ve günlük rutinler onun üzerinde çalışır.</string>
     <string name="nm_media_section_image">Görsel modeli</string>
-    <string name="nm_media_image_footer">Avatar değişiklikleri, dört aday ve pozlar, ve sohbette istediğin her resim. Liste, sağlayıcının bu anahtar için bildirdiği modellerden çizim yapanlara süzülmüştür. Alibaba Cloud Model Studio: qwen-image-3.0 (çizer ve poz verir; resim başına ¥0.18) ya da Pro katmanı. OpenAI: gpt-image-1. OpenAI görsel uç noktasına sahip her sağlayıcı çalışır.</string>
+    <string name="nm_media_image_footer">Avatar değişiklikleri, dört aday ve pozlar, ve sohbette istediğin her resim.</string>
     <string name="nm_media_image_off">Biri ayarlanana kadar avatar değiştirilemez ve resim çizilemez. Sorarsan ajan bunu söyler.</string>
     <string name="nm_media_need_model">Aşağıya bir model adı yaz</string>
     <string name="nm_media_section_video">Video modeli</string>
-    <string name="nm_media_video_footer">Avatarı hareket ettirir (her durum için kısa, döngülü bir klip) ve istediğin her klibi yapar. Alibaba Cloud Model Studio: wan2.2-i2v-flash (önerilir, 480P’de saniyesi ¥0.10), başka bir Wan modeli ya da MiniMax/MiniMax-H3; liste bu anahtarın kullanabildiklerini gösterir, her biri Model Studio konsolunda modelin kartından bir kez etkinleştirilir. Video saniyesi başına ücretlendirilir; bir avatar birkaç saniyelik dört klip tutar.</string>
+    <string name="nm_media_video_footer">Avatarı hareket ettirir (her durum için kısa, döngülü bir klip) ve istediğin her klibi yapar.</string>
     <string name="nm_media_video_off">İsteğe bağlı. Olmadan avatar hareketsiz kalır ve klip yapılamaz.</string>
     <string name="nm_media_video_off_option">Video modeli yok</string>
     <string name="nm_media_not_set">Ayarlanmadı</string>
@@ -528,9 +528,9 @@
     <string name="nm_hands_on">Açık</string>
     <string name="nm_hands_off">Kapalı</string>
     <string name="nm_hands_this_phone">bu telefon</string>
-    <string name="nm_hands_intro">API’si olmayan uygulamalar için telefonu senin gibi kullanır: bir ekran görüntüsü, sonra dokunma, yazma ve kaydırma. Beceriler, komutlar ve tarayıcı önce gelir; ekran son çaredir. Sen açana kadar kapalıdır.</string>
+    <string name="nm_hands_intro">API’si olmayan uygulamalar için telefonu senin gibi kullanır: bir ekran görüntüsü, sonra dokunma, yazma ve kaydırma.</string>
     <string name="nm_hands_switch">Ajanın ekranı kullanmasına izin ver</string>
-    <string name="nm_hands_switch_footer">Çalışırken ekranın üstündeki bir kapsül her adımı ve bir Durdur düğmesini gösterir. Oturum açma, parolalar ve kodlar her zaman sana bırakılır.</string>
+    <string name="nm_hands_switch_footer">Çalışırken ekranın üstündeki bir kapsül her adımı ve bir Durdur düğmesini gösterir.</string>
     <string name="nm_hands_preview_show">Göster</string>
     <string name="nm_hands_preview_hide">Gizle</string>
     <string name="nm_hands_preview_pause">Duraklat</string>
@@ -541,8 +541,8 @@
     <string name="nm_hands_preview_wait">Arka plan ekranı bekleniyor</string>
     <string name="nm_hands_wireless_title">Arka plan ekranını ayarla</string>
     <string name="nm_hands_wireless_settings">Telefon ayarlarını aç</string>
-    <string name="nm_hands_wireless_prepare">Wi-Fi ağına bağlanıp Geliştirici seçeneklerinde Kablosuz hata ayıklamayı açın. Geliştirici seçenekleri görünmüyorsa Telefon hakkında bölümünde Derleme numarasına yedi kez dokunun.</string>
-    <string name="nm_hands_wireless_pair_help">Kablosuz hata ayıklamada cihazı eşleme koduyla eşlemeyi seçin. İletişim kutusunu bölünmüş ekranda açık tutup bağlantı noktasını ve altı haneli kodu buraya girin.</string>
+    <string name="nm_hands_wireless_prepare">Wi-Fi ağına bağlanıp Geliştirici seçeneklerinde Kablosuz hata ayıklamayı açın.</string>
+    <string name="nm_hands_wireless_pair_help">Kablosuz hata ayıklamada cihazı eşleme koduyla eşlemeyi seçin.</string>
     <string name="nm_hands_wireless_connect_help">Kablosuz hata ayıklama ana sayfasında iki noktadan sonra görünen bağlantı noktasını girin. Eşleme kutusunda farklı bir bağlantı noktası gösterilir.</string>
     <string name="nm_hands_wireless_auto_port">Bu telefondaki bağlantı noktasını bulmak için boş bırakın.</string>
     <string name="nm_hands_wireless_code">Altı haneli eşleme kodu</string>
@@ -552,11 +552,11 @@
     <string name="nm_hands_wireless_pair_error">Eşleme başarısız oldu. Yeni bir eşleme kodu alın ve bağlantı noktasını kontrol edin.</string>
     <string name="nm_hands_wireless_connect_error">Bağlanılamadı. Kablosuz hata ayıklamayı ve ana sayfasındaki bağlantı noktasını kontrol edin.</string>
     <string name="nm_hands_wireless_notification">Kodu bildirimden gir</string>
-    <string name="nm_hands_wireless_notification_help">Sistem ayarlarında eşleme kodunu açın ve bu bildirime altı haneli kodla yanıt verin. Bağlantı noktasını belirtmek için numarayı koddan önce bir boşlukla ayırarak yazın.</string>
+    <string name="nm_hands_wireless_notification_help">Sistem ayarlarında eşleme kodunu açın ve bu bildirime altı haneli kodla yanıt verin.</string>
     <string name="nm_hands_wireless_notification_disabled">Bildirimler kullanılamıyor. Ayarlarda bildirimlere izin verin veya kodu buraya bölünmüş ekranda girin.</string>
     <string name="nm_hands_wireless_notification_again">Geçerli bir kod alınmadı. Yeni bir bildirim isteyin veya kodu buraya girin.</string>
     <string name="nm_hands_wireless_forget">Bu eşlemeyi unut</string>
-    <string name="nm_hands_wireless_forget_hint">Kaydedilen anahtar nanoMuse uygulamasından kaldırılır. nanoMuse uygulamasını Kablosuz hata ayıklamadaki Eşlenmiş cihazlar listesinden de kaldırabilirsiniz.</string>
+    <string name="nm_hands_wireless_forget_hint">Kaydedilen anahtar nanoMuse uygulamasından kaldırılır. nanoMuse uygulamasını Kablosuz hata ayıklamadaki Eşlenmiş cihazlar listesinden de kaldırabilirsiniz..</string>
     <string name="nm_hands_wireless_forget_error">Eşleme kaldırılamadı. Yeniden deneyin.</string>
     <string name="nm_hands_background_screen">Arka plan ekranı</string>
     <string name="nm_hands_background_detail">Siz telefonu kullanırken asistan ayrı bir ekranda uyumlu tek bir uygulamayı kullanır. Kontrolü devralmanız gerekirse görev sona erer.</string>
@@ -570,7 +570,7 @@
     <string name="nm_hands_status_working">Şu anda ekranda çalışıyor</string>
     <string name="nm_hands_stop_run">Yaptığı işi durdur</string>
     <string name="nm_hands_section_needs">Neye ihtiyacı var</string>
-    <string name="nm_hands_needs_footer">Erişilebilirlik hizmeti ekran görüntüsünü alır ve hareketleri yapar; ekranın içeriğini okumaz. Diğer uygulamaların üzerine çizme izni kapsül içindir.</string>
+    <string name="nm_hands_needs_footer">Erişilebilirlik hizmeti ekran görüntüsünü alır ve hareketleri yapar; ekranın içeriğini okumaz.</string>
     <string name="nm_hands_need_a11y">Erişilebilirlik hizmeti</string>
     <string name="nm_hands_need_a11y_fix">Erişilebilirlik ayarlarında Yüklü uygulamalar altından nanoMuse’u aç</string>
     <string name="nm_hands_need_overlay">Diğer uygulamaların üzerinde göster</string>
@@ -584,7 +584,7 @@
     <string name="nm_hands_need_ok">Hazır</string>
     <string name="nm_hands_need_set_up">Ayarla</string>
     <string name="nm_hands_section_model">Eller modeli</string>
-    <string name="nm_hands_model_footer">Her adım bu modele bir ekran görüntüsü gönderir; sohbet modelinden ayrı bir ayardır. Daha küçük görü modelleri burada yeterlidir ve daha ucuzdur. Cloud’un geniş kataloğundan bir model yalnızca sen seçtiğinde kullanılır.</string>
+    <string name="nm_hands_model_footer">Her adım bu modele bir ekran görüntüsü gönderir; sohbet modelinden ayrı bir ayardır.</string>
     <string name="nm_hands_why_chosen">burada seçildi</string>
     <string name="nm_hands_why_default">kendi anahtarınla ellerin varsayılanı</string>
     <string name="nm_hands_why_chat">seçtiğin sohbet modeli</string>
@@ -641,7 +641,7 @@
     <!-- Reach (0.1.13): the phone drives your computer -->
     <string name="nm_pc_title">Bilgisayarlar</string>
     <string name="nm_pc_none_short">Yok</string>
-    <string name="nm_pc_intro">Burada söyle, bilgisayarında yapılsın: bir komut, bir dosya, tarayıcısında bir sayfa, ekranına bir bakış ya da oradaki nanoMuse için bütün bir görev. Telefon bilgisayarı yönetir, asla tersi değil; her onay önce burada verilir.</string>
+    <string name="nm_pc_intro">Burada söyle, bilgisayarında yapılsın: bir komut, bir dosya, tarayıcısında bir sayfa, ekranına bir bakış ya da oradaki nanoMuse için bütün bir görev.</string>
     <string name="nm_pc_hub_title">Kolay yol: nanoMuse Desktop, aynı hesap</string>
     <string name="nm_pc_hub_body">Bilgisayara nanoMuse Desktop’ı kur ve bu telefonun hesabıyla oturum aç; saniyeler içinde Hesap → Cihazlar altında görünür.</string>
     <string name="nm_pc_hub_download">nanoMuse Desktop’ı edin</string>
@@ -649,7 +649,7 @@
     <string name="nm_pc_section_paired">Bu hesaptaki bilgisayarlar</string>
     <string name="nm_pc_none">Henüz bilgisayar yok</string>
     <string name="nm_pc_none_footer">Bir bilgisayar bu hesapla oturum açana kadar, bir görev bilgisayarına ait olduğunda ajan bunu söyler.</string>
-    <string name="nm_pc_paired_footer">Yanıt verip vermediğini kontrol etmek için bir bilgisayara dokun. Burada görünmeyen bir bilgisayar çoğu zaman başka bir hesapla oturum açmıştır; kullanılacak olan yukarıdaki ipucudur.</string>
+    <string name="nm_pc_paired_footer">Yanıt verip vermediğini kontrol etmek için bir bilgisayara dokun.</string>
     <string name="nm_pc_last_seen">son görülme %1$s</string>
     <string name="nm_pc_offline">çevrimdışı</string>
     <string name="nm_pc_online">çevrimiçi</string>
@@ -663,11 +663,11 @@
     <string name="nm_risk_desc_on_computer">“%1$s” bilgisayarında, bu telefonda değil.</string>
     <string name="nm_risk_preview_computer">Bilgisayardaki komut</string>
     <string name="nm_risk_title_device">“%1$s” bu telefonu kullansın mı?</string>
-    <string name="nm_risk_desc_device">Hesabındaki başka bir cihaz olan “%1$s”, bu telefonda %2$s istiyor. Tam olarak ne istediği aşağıda. “Her zaman”, o cihazın burada böyle şeyleri sormadan yapmasına izin verir; İzinler altından geri al.</string>
+    <string name="nm_risk_desc_device">Hesabındaki başka bir cihaz olan “%1$s”, bu telefonda %2$s istiyor.</string>
     <string name="nm_risk_preview_device">Cihazın istediği</string>
     <string name="nm_risk_title_scheduled">%1$s bu adımı “%2$s” üzerinde atsın mı?</string>
-    <string name="nm_risk_desc_scheduled">Zamanlanmış görev “%1$s”, “%2$s” üzerinde çalışıyor ve yanıtını bekliyor. Adım bu telefonda değil, orada çalışır.</string>
-    <string name="nm_risk_desc_scheduled_app">Zamanlanmış görev “%1$s”, “%2$s” üzerinde çalışıyor ve %3$s içinde işlem yapmak istiyor. Yanıtını bekliyor; adım bu telefonda değil, orada çalışır.</string>
+    <string name="nm_risk_desc_scheduled">Zamanlanmış görev “%1$s”, “%2$s” üzerinde çalışıyor ve yanıtını bekliyor.</string>
+    <string name="nm_risk_desc_scheduled_app">Zamanlanmış görev “%1$s”, “%2$s” üzerinde çalışıyor ve %3$s içinde işlem yapmak istiyor.</string>
     <string name="nm_risk_preview_scheduled">Bilgisayardaki adım</string>
     <string name="nm_risk_allow_task">Bu görevde her zaman</string>
     <string name="nm_risk_task_remembered_toast">“%1$s” üzerinde saklandı: bu görev orada artık sormaz. O bilgisayarda Ayarlar → İzinler bölümünden geri al.</string>
@@ -682,11 +682,11 @@
     <!-- nanoMuse: the first-run pages -->
     <string name="nm_welcome_tagline">Sahip olduğun her cihaz için açık kaynaklı bir kişisel ajan.</string>
     <string name="nm_welcome_email">Oturum aç (ücretsiz)</string>
-    <string name="nm_welcome_fine_print">Tek hesap cihazlarını bir arada tutar ve ücretsiz model kullanımını taşır; hiçbir ücret alınmaz. Kendi API anahtarını hemen ardından ekleyebilirsin.</string>
+    <string name="nm_welcome_fine_print">Tek hesap cihazlarını bir arada tutar ve ücretsiz model kullanımını taşır; hiçbir ücret alınmaz.</string>
     <string name="nm_setup_source_title">Hangi model yanıtlasın?</string>
     <string name="nm_setup_source_sub">Hesabın zaten bir tane getiriyor. Kendi API anahtarını da ekleyebilir ve istediğin zaman geçiş yapabilirsin.</string>
     <string name="nm_setup_source_cloud">nanoMuse Cloud modelini kullan</string>
-    <string name="nm_setup_source_cloud_sub">Sohbet için DeepSeek, eller için Qwen; hesap başına geliştiricinin ödediği ücretsiz bir kotayla. Yapılandırılacak bir şey yok.</string>
+    <string name="nm_setup_source_cloud_sub">Sohbet için DeepSeek, eller için Qwen; hesap başına geliştiricinin ödediği ücretsiz bir kotayla.</string>
     <string name="nm_setup_source_own_sub">OpenAI, Anthropic, DeepSeek, Bailian ve diğer OpenAI uyumlu uç noktalar. Anahtar bu telefonda kalır.</string>
     <string name="nm_setup_source_fine_print">İkisi birbirine engel değil: Cloud modeli kullanılabilir kalır ve her model grubu kendi modelini seçer.</string>
     <string name="nm_setup_password_title">Bir parola belirle</string>
@@ -699,9 +699,9 @@
     <string name="nm_welcome_feat_hands_sub">Treni ayırtır, yemeği sipariş eder, bir uygulamada bir şeye bakar; sen izlersin ve istediğin an durdurabilirsin</string>
     <string name="nm_welcome_feat_reach">Erişim: bilgisayarların, buradan</string>
     <string name="nm_welcome_feat_reach_sub">Bir Mac, Windows ya da Linux makinesine nanoMuse Desktop kur, aynı hesapla oturum aç ve ona telefondan iş ver</string>
-    <string name="nm_welcome_notice">nanoMuse kâr amacı gütmeyen, açık kaynaklı bir topluluk projesidir: ücretsiz, sonsuza kadar. Model, geliştiricinin ödediği ücretsiz bir kotayla gelir; sonrasında kendi anahtarın. Hiçbir şey satılmaz; relay’in neyi tuttuğu gizlilik politikasında yazar ve Ayarlar → Veri denetimleri senindir.</string>
+    <string name="nm_welcome_notice">nanoMuse kâr amacı gütmeyen, açık kaynaklı bir topluluk projesidir: ücretsiz, sonsuza kadar.</string>
     <string name="nm_welcome_hands_title">Telefonunu kullanmasına izin ver</string>
-    <string name="nm_welcome_hands_sub">İki izinle senin için uygulama açabilir, dokunabilir ve yazabilir. Her adımı ve bir Durdur düğmesini gösteren bir kapsül ekranda kalır; oturum açma, parolalar ve kodlar her zaman sana aittir.</string>
+    <string name="nm_welcome_hands_sub">İki izinle senin için uygulama açabilir, dokunabilir ve yazabilir.</string>
     <string name="nm_welcome_hands_turn_on">Aç</string>
     <string name="nm_welcome_skip">Şimdilik atla</string>
     <string name="nm_welcome_hands_fine_print">Geri kalan her şey bunlar olmadan da çalışır. İstediğinde Ayarlar → Eller altındalar.</string>
@@ -728,7 +728,7 @@
     <string name="nm_cloud_server_now">Sunucu: %1$s</string>
     <string name="nm_cloud_server_ok">%1$s yanıt verdi: relay %2$s.</string>
     <string name="nm_cloud_server_bad_url">Relay’in adresini gir, örneğin https://relay.example.org.</string>
-    <string name="nm_cloud_server_https">Kendi ağının dışındaki bir sunucu için https kullan. Özel bir adres (10.x, 192.168.x, 172.16-31.x, localhost, bir .local ya da .ts.net adı) için http yeterli.</string>
+    <string name="nm_cloud_server_https">Kendi ağının dışındaki bir sunucu için https kullan. Özel bir adres (10.x, 192.168.x, 172.16-31.x, localhost, bir .local ya da .ts.net adı) için http yeterli..</string>
     <string name="nm_lan_only_https">Şifresiz http:// yalnızca kendi ağındaki adreslerde çalışır (10.x, 172.16-31.x, 192.168.x, .local adları); %1$s için https:// kullan.</string>
     <string name="nm_cloud_server_unreachable">%1$s adresinde yanıt veren bir relay yok. Adresi ve relay’in çalıştığını kontrol et.</string>
     <string name="nm_cloud_server_default">nanoMuse Cloud’a dön</string>
@@ -738,7 +738,7 @@
 
     <!-- Text-message codes: said on the sign-in screen before asking, and for the relay's phone_region answer -->
     <string name="nm_cloud_sms_region">SMS kodları yalnızca Çin anakarası numaralarına ulaşır. Bunun yerine bir e-posta adresi kullan.</string>
-    <string name="nm_cloud_fine_print">Relay bir hesap kimliği, maskelenmiş bir tanımlayıcı, kullanım sayıları ve ajanının adıyla görünümünü tutar; başka neyi tuttuğu ve neyi kapatabileceğin gizlilik politikasında yazar.</string>
+    <string name="nm_cloud_fine_print">Relay bir hesap kimliği, maskelenmiş bir tanımlayıcı, kullanım sayıları ve ajanının adıyla görünümünü tutar.</string>
     <string name="nm_cloud_not_signed_in">Oturum açılmadı</string>
     <string name="nm_cloud_not_signed_in_sub">Ücretsiz bir kota için telefon numarası ya da e-postayla oturum aç. Kendi sağlayıcıların olduğu gibi kalır.</string>
     <string name="nm_cloud_sign_in">Oturum aç</string>
@@ -752,7 +752,7 @@
     <string name="nm_cloud_used_today_open">Bugün %1$s</string>
     <string name="nm_cloud_refresh">Bakiyeyi yenile</string>
     <string name="nm_cloud_refreshing">Yenileniyor…</string>
-    <string name="nm_cloud_how_it_works">nanoMuse Cloud bu uygulamada sıradan bir sağlayıcıdır: modelleri Sağlayıcılar altında listelenir ve bir model grubunda seninkilerle karıştırılabilir.</string>
+    <string name="nm_cloud_how_it_works">nanoMuse Cloud bu uygulamada sıradan bir sağlayıcıdır.</string>
     <string name="nm_cloud_open_provider">Sağlayıcı ayarları</string>
     <string name="nm_cloud_sign_out">Oturumu kapat</string>
     <string name="nm_cloud_sign_out_sub">Bu telefonun anahtarı iptal edilir ve Cloud sağlayıcısı kaldırılır; kota hesabında kalır.</string>
@@ -770,8 +770,8 @@
     <string name="nm_cloud_err_account_deleted">Bu hesap silindi. Yeni bir hesap başlatmak için yeniden oturum aç.</string>
     <string name="nm_cloud_err_out_of_tokens">Kota bitti.</string>
     <string name="nm_cloud_err_daily_cap">Bugünün token kotası bitti; yarın yenilenir.</string>
-    <string name="nm_cloud_err_allowance">Ücretsiz kota bitti. Bir arkadaşını davet et (ikinize de +¥%1$s) ya da Ayarlar → Sağlayıcılar altından kendi anahtarını ekle; Alibaba Cloud Bailian en hızlısı.</string>
-    <string name="nm_cloud_err_allowance_abroad">Ücretsiz kota bitti. Bir arkadaşını davet et (ikinize de +¥%1$s) ya da Ayarlar → Sağlayıcılar altından kendi anahtarını ekle; OpenRouter en hızlısı: tek hesap, tek anahtar, kullandıkça öde.</string>
+    <string name="nm_cloud_err_allowance">Ücretsiz kota bitti. Bir arkadaşını davet et (ikinize de +¥%1$s) ya da Ayarlar → Sağlayıcılar altından kendi anahtarını ekle.</string>
+    <string name="nm_cloud_err_allowance_abroad">Ücretsiz kota bitti. Bir arkadaşını davet et (ikinize de +¥%1$s) ya da Ayarlar → Sağlayıcılar altından kendi anahtarını ekle.</string>
     <string name="nm_cloud_warn_line">Ücretsiz kota bitmek üzere: ¥%2$s içinden ¥%1$s kaldı. Bir arkadaşını davet et (ikinize de +¥%3$s) ya da kendi anahtarını ekle, ikisi de Hesap altında.</string>
     <string name="nm_cloud_err_rate_limited">Aynı anda çok fazla istek. Bir dakika lütfen.</string>
     <string name="nm_cloud_err_unreachable">nanoMuse Cloud’a ulaşılamadı. Bağlantıyı kontrol et.</string>
@@ -784,15 +784,15 @@
     <string name="nm_cloud_err_password_short">Parola en az 8 karakter olmalı.</string>
     <string name="nm_cloud_err_password_weak">Bu parolayı tahmin etmek çok kolay.</string>
     <string name="nm_cloud_err_signup_closed">Bu relay’de kayıtlar şimdilik durduruldu. Zaten var olan bir hesap oturum açmaya devam edebilir.</string>
-    <string name="nm_cloud_err_domain_limited">Bu alan adındaki adresler bu relay üzerinde bugünkü kayıt sınırına ulaştı. Yarın yeniden deneyin ya da başka bir adres kullanın.</string>
+    <string name="nm_cloud_err_domain_limited">Bu alan adındaki adresler bu relay üzerinde bugünkü kayıt sınırına ulaştı.</string>
     <string name="nm_cloud_err_channel_unsupported">Bu relay bu tür adreslere kod göndermiyor. Diğer türü (e-posta ya da telefon numarası) kullanın ya da parolanızla giriş yapın.</string>
     <string name="nm_cloud_err_too_large">Bu mesaj model için fazla büyük. Kısalt, bazı ekleri çıkar ya da yeni bir sohbet başlat.</string>
-    <string name="nm_cloud_err_content_rejected">Model sağlayıcısının içerik denetimi bu isteği reddetti. Başka sözcükler deneyin; tekrarlanırsa yeni bir sohbet başlatın, itiraz edilen sözcükler konuşmanın daha önceki kısmında olabilir.</string>
+    <string name="nm_cloud_err_content_rejected">Model sağlayıcısının içerik denetimi bu isteği reddetti.</string>
     <string name="nm_cloud_err_provider_busy">Model sağlayıcısı şu anda yoğun. Birazdan yeniden dene.</string>
     <string name="nm_cloud_err_provider_busy_wait">Model sağlayıcısı şu anda yoğun. %1$s sonra yeniden dene.</string>
     <string name="nm_cloud_err_model_not_offered">nanoMuse Cloud bu modeli artık sunmuyor. Ayarlar → nanoMuse Cloud altından başka bir model seç.</string>
     <string name="nm_cloud_err_relay_down">nanoMuse Cloud yanıt vermedi. Birazdan yeniden dene.</string>
-    <string name="nm_cloud_err_allowance_paused">Bu relay’de ücretsiz kota şimdilik durduruldu, tükenmedi. Ayarlar → nanoMuse Cloud altından kendi anahtarını ekle ya da zaten ödediğin bir planla oturum aç. Oturumun, cihazların ve kalan kota olduğu gibi kalır.</string>
+    <string name="nm_cloud_err_allowance_paused">Bu relay’de ücretsiz kota şimdilik durduruldu, tükenmedi.</string>
     <string name="nm_cloud_err_service_paused">nanoMuse Cloud işletmecisi tarafından şimdilik durduruldu; oturumun ve verilerin saklanıyor. Daha sonra yeniden dene.</string>
     <string name="nm_cloud_err_sync_paused">Bu relay’de konuşma eşitleme şimdilik durduruldu; kayıtlı olanlar saklanır ve cihazların kendi başına çalışmaya devam eder.</string>
     <string name="nm_cloud_err_hub_paused">Bu relay’de cihaz bağlantısı şimdilik durduruldu; her cihaz kendi başına çalışmaya devam eder.</string>
@@ -812,7 +812,7 @@
     <string name="nm_cloud_password_new">Yeni parola (8 karakter ya da daha fazla)</string>
     <string name="nm_cloud_password_confirm">Yeni parolayı yinele</string>
     <string name="nm_cloud_password_mismatch">İki parola birbirinden farklı.</string>
-    <string name="nm_cloud_password_why">Parolayla başka bir cihazda kod beklemeden oturum açabilirsin. Kodla oturum açtıktan hemen sonra mevcut parola boş bırakılabilir.</string>
+    <string name="nm_cloud_password_why">Parolayla başka bir cihazda kod beklemeden oturum açabilirsin.</string>
     <string name="nm_cloud_password_remove">Parolayı kaldır</string>
     <string name="nm_cloud_password_saved">Parola kaydedildi.</string>
     <string name="nm_cloud_password_removed">Parola kaldırıldı.</string>
@@ -851,7 +851,7 @@
     <string name="nm_ways_sub">Devam etmenin iki yolu var; oturumun ve cihazların her durumda çalışmaya devam eder.</string>
     <string name="nm_ways_key_title">Kendi model anahtarını kullan</string>
     <string name="nm_ways_key_guide">Adım adım kılavuz</string>
-    <string name="nm_ways_region_cn">Önce Alibaba Cloud Bailian: tek anahtar sohbeti, ekranı, resimleri ve klipleri kapsar ve Çin anakarasından hesap açar. Aşağıdaki her sağlayıcı neyi kapsadığını söyler.</string>
+    <string name="nm_ways_region_cn">Önce Alibaba Cloud Bailian: tek anahtar sohbeti, ekranı, resimleri ve klipleri kapsar ve Çin anakarasından hesap açar.</string>
     <string name="nm_ways_region_global">Önce OpenRouter veya OpenAI: tek anahtar, çoğu model, kullandıkça öde. Aşağıdaki her sağlayıcı neyi kapsadığını söyler.</string>
     <string name="nm_ways_add">Ekle</string>
     <string name="nm_ways_add_named">%1$s ekle</string>
@@ -860,8 +860,8 @@
     <string name="nm_ways_more">Daha fazla sağlayıcı</string>
     <string name="nm_ways_less">Daha az sağlayıcı</string>
     <string name="nm_ways_sub_title">Zaten ödediğin bir abonelik</string>
-    <string name="nm_ways_sub_body">Bir ChatGPT, Claude veya Kimi planı anahtar yerine burada oturum açabilir. Sohbeti ve ekranı kapsar; resimleri ve klipleri kapsamaz.</string>
-    <string name="nm_ways_chatgpt_note">OpenAI\'ın koşulları bir ChatGPT planının yalnızca OpenAI\'ın kendi Codex\'i içinde kullanılmasına izin verir; başka uygulamaların bu erişimi daha önce kesildi (OpenCode, Ocak 2026). Çalışmaz olursa bir API anahtarı çalışır.</string>
+    <string name="nm_ways_sub_body">Bir ChatGPT, Claude veya Kimi planı anahtar yerine burada oturum açabilir.</string>
+    <string name="nm_ways_chatgpt_note">OpenAI\'ın koşulları bir ChatGPT planının yalnızca OpenAI\'ın kendi Codex\'i içinde kullanılmasına izin verir.</string>
     <string name="nm_cap_chat">sohbet</string>
     <string name="nm_cap_screen">ekran</string>
     <string name="nm_cap_pictures">resimler</string>
@@ -879,8 +879,8 @@
     <string name="nm_cloud_ev_contribute_default">Veri denetimleri: yeni hesaplar için açık</string>
     <string name="nm_data_title">Veri denetimleri</string>
     <string name="nm_data_improve">nanoMuse’un yapay zekâ modellerini geliştirmeye yardım et</string>
-    <string name="nm_data_why">Bu açıkken bu sohbetlerin metni (ne yazdığın, modelin ne yanıtladığı ve çağırmayı seçtiği araçlar) topluluğun kendi açık modelinin eğitim kümesine de girer: belleğin ya da SOUL (sistem istemi) olmadan, araçların döndürdükleri olmadan, resimler olmadan ve kim olduğun olmadan. Kapalıyken başka bir şey girmez; kaydın kendisi sen silene kadar kalır. Kendi anahtarınla yapılan turlar kayıtta olur, eğitim kümesinde asla.</string>
-    <string name="nm_data_record_why">nanoMuse Cloud, modelleriyle yaptığın sohbetlerin her turunu hesabının kaydı olarak eksiksiz tutar: modele giden, modelin yanıtladığı, araçlar ve döndürdükleri, resimler dosya olarak. 1.0.7 ve sonrası uygulamada kendi anahtarınla yanıtlanan turlar da eklenir. Bu senin verin: yalnızca cihazların ve relay’i işleten kişi okuyabilir.</string>
+    <string name="nm_data_why">Bu açıkken bu sohbetlerin metni (ne yazdığın, modelin ne yanıtladığı ve çağırmayı seçtiği araçlar) topluluğun kendi açık modelinin eğitim kümesine de girer.</string>
+    <string name="nm_data_record_why">nanoMuse Cloud, modelleriyle yaptığın sohbetlerin her turunu hesabının kaydı olarak eksiksiz tutar.</string>
     <string name="nm_data_record_held">Kayıtta bu hesabın %1$d turu (%2$d tanesi kendi anahtarlarınla) ve %3$d resim var.</string>
     <string name="nm_data_record_empty">Kayıtta bu hesaptan henüz bir şey yok.</string>
     <string name="nm_data_record_keep_days">Bu relay bir turu %1$d gün tutar.</string>
@@ -891,7 +891,7 @@
     <string name="nm_data_on_toast">Açık. İstediğin zaman buradan kapat.</string>
     <string name="nm_data_off_toast">Kapalı. Eğitim kümesine başka bir şey girmez.</string>
     <string name="nm_data_delete">Kaydı ve saklanan konuşmaları sil</string>
-    <string name="nm_data_delete_sub">Bu hesabın sohbet kaydını ve ondan saklanan her eğitim turunu kaldırır; anahtar şu an açık ya da kapalı olsun. Anahtarı kapatmak saklananları burada silene kadar tutar.</string>
+    <string name="nm_data_delete_sub">Bu hesabın sohbet kaydını ve ondan saklanan her eğitim turunu kaldırır; anahtar şu an açık ya da kapalı olsun.</string>
     <string name="nm_data_delete_confirm">Sohbetlerinin kaydı ve saklanan eğitim turları sunucudan kaldırılır. Bu geri alınamaz.</string>
     <string name="nm_data_deleted">Silindi: kayıttan %1$d tur, %2$d dosya, %3$d eğitim turu.</string>
     <string name="nm_data_sign_in">Kullanmak için nanoMuse Cloud’da oturum aç.</string>
@@ -932,17 +932,17 @@
     <string name="nm_cloud_ev_upstream_error">Model sağlayıcısı hata döndürdü</string>
     <string name="nm_cloud_sign_out_here">Bu telefonda oturumu kapat</string>
     <string name="nm_cloud_sign_out_everywhere">Her yerde oturumu kapat</string>
-    <string name="nm_cloud_sign_out_everywhere_confirm">Bu hesapta oturum açmış her cihaz, bu telefon dahil, anahtarını kaybeder. Hesap kalır; istediğin zaman yeniden oturum aç.</string>
+    <string name="nm_cloud_sign_out_everywhere_confirm">Bu hesapta oturum açmış her cihaz, bu telefon dahil, anahtarını kaybeder.</string>
     <string name="nm_cloud_delete_account">Hesabı sil</string>
-    <string name="nm_cloud_delete_account_confirm">Hesap, oturumları, kullanımı ve geçmişi relay’de silinir; bu hesabın sohbetleri, hafızası, akışı, hedefleri ve yüzü bu telefondan kaldırılır. Bu geri alınamaz.</string>
+    <string name="nm_cloud_delete_account_confirm">Hesap, oturumları, kullanımı ve geçmişi relay’de silinir.</string>
     <string name="nm_cloud_keep_chats">Bu hesabın sohbetlerini bu cihazda tut</string>
-    <string name="nm_cloud_keep_chats_sub">Kapalı: bu hesabın sohbetleri, hafızası, akışı, hedefleri ve yüzü bu telefondan kaldırılır. Eşitleme açıksa relay sohbetleri bir sonraki oturum açma için saklar.</string>
+    <string name="nm_cloud_keep_chats_sub">Kapalı: bu hesabın sohbetleri, hafızası, akışı, hedefleri ve yüzü bu telefondan kaldırılır.</string>
     <string name="nm_cloud_sign_in_ended">Bu telefondaki oturumun sona erdi. Devam etmek için yeniden oturum aç; o zamana kadar sohbetlerin bu cihazda kalır.</string>
 
     <!-- 0.1.20: the coding agents on the account's computers -->
     <string name="nm_coding_title">Kodlama ajanları</string>
-    <string name="nm_coding_intro">Bilgisayarlarındaki Cursor, Codex ve Claude Code: oturumları, son yanıtları ve herhangi birine bir mesaj, buradan. Onlara ait hiçbir şey telefona kopyalanmaz.</string>
-    <string name="nm_coding_no_computer">Kodlama ajanı olan çevrimiçi bir bilgisayar yok. nanoMuse’u Cursor, Codex ya da Claude Code’un kurulu olduğu bilgisayarda, bu hesapla oturum açarak çalıştır.</string>
+    <string name="nm_coding_intro">Bilgisayarlarındaki Cursor, Codex ve Claude Code: oturumları, son yanıtları ve herhangi birine bir mesaj, buradan.</string>
+    <string name="nm_coding_no_computer">Kodlama ajanı olan çevrimiçi bir bilgisayar yok. nanoMuse’u Cursor, Codex ya da Claude Code’un kurulu olduğu bilgisayarda, bu hesapla oturum açarak çalıştır..</string>
     <string name="nm_coding_account_hint">Bu telefon %1$s olarak oturum açmış; bilgisayar aynı hesabı kullanmalı.</string>
     <string name="nm_coding_refresh">Yenile</string>
     <string name="nm_coding_all">Tümü</string>
@@ -976,7 +976,7 @@
     <string name="nm_cloud_tokens_line">toplam %1$s token · bugün %2$s</string>
     <string name="nm_cloud_notice_title">Ücretsiz, açık kaynak, kâr amacı gütmeyen</string>
     <string name="nm_cloud_notice_closing">Bir hata mı buldun, bir özellik mi istiyorsun, bir yaman mı var? Yeri GitHub deposu.</string>
-    <string name="nm_cloud_notice">nanoMuse kâr amacı gütmeyen, açık kaynaklı bir topluluk projesidir: ücretsiz, sonsuza kadar. Model, geliştiricinin ödediği ücretsiz bir kotayla gelir; sonrasında kendi anahtarın. Hiçbir şey satılmaz; relay’in neyi tuttuğu gizlilik politikasında yazar ve Ayarlar → Veri denetimleri senindir. Hesabı istediğin zaman sil.</string>
+    <string name="nm_cloud_notice">nanoMuse kâr amacı gütmeyen, açık kaynaklı bir topluluk projesidir: ücretsiz, sonsuza kadar.</string>
 
     <!-- nanoMuse: devices on the hub -->
     <string name="nm_hub_channel">Cihazlarından gelen mesajlar</string>
@@ -996,9 +996,9 @@
     <string name="nm_devices_title">Cihazlar</string>
     <string name="nm_devices_intro">Bu hesapta oturum açmış her cihaz (bu telefon, bilgisayarların, web konsolu) herhangi bir ağda diğerlerinden bir şey isteyebilir.</string>
     <string name="nm_devices_join">Cihazlarından erişilebilir</string>
-    <string name="nm_devices_join_sub">Diğer cihazlarının bir şey isteyebilmesi için bu telefonu bağlı tutar. Açıkken sessiz bir bildirim görünür.</string>
+    <string name="nm_devices_join_sub">Diğer cihazlarının bir şey isteyebilmesi için bu telefonu bağlı tutar.</string>
     <string name="nm_devices_remote_control">Diğer cihazların bu telefonu kullanmasına izin ver</string>
-    <string name="nm_devices_remote_control_sub">Bu telefonun ajanı için kabuk, dosyalar, ekran ve görevler. Kapalıyken bu telefon diğerlerini yine görür ve kullanabilir.</string>
+    <string name="nm_devices_remote_control_sub">Bu telefonun ajanı için kabuk, dosyalar, ekran ve görevler.</string>
     <string name="nm_devices_name">Bu telefonun adı</string>
     <string name="nm_devices_connected">Bağlı</string>
     <string name="nm_devices_connecting">Bağlanıyor…</string>
@@ -1012,15 +1012,15 @@
     <string name="nm_devices_web_copied">Bağlantı kopyalandı</string>
     <string name="nm_devices_forget">Unut</string>
     <string name="nm_devices_forget_sub">Bu cihazı listeden çıkar. Bu hesapla bir dahaki oturum açışında geri gelir.</string>
-    <string name="nm_devices_how">Sohbette yalnızca iste: “Mac’imde indirilenler klasörünü listele”, “PC’me projeyi derlemesini ve günlüğü bana göndermesini söyle”. Onaylar bu telefonda görünür.</string>
+    <string name="nm_devices_how">Sohbette yalnızca iste: “Mac’imde indirilenler klasörünü listele”, “PC’me projeyi derlemesini ve günlüğü bana göndermesini söyle”.</string>
     <string name="nm_run_on_title">Sohbeti şurada çalıştır</string>
-    <string name="nm_run_on_intro">Aracının çalıştığı yer. Bir sunucuda bu telefon yalnızca konuşmayı gösterir: tur o cihazda, web konsolunun yönettiği aynı çalışma ortamında koşar; dosyaları, kabuğu ve araçları orada kalır.</string>
+    <string name="nm_run_on_intro">Aracının çalıştığı yer. Bir sunucuda bu telefon yalnızca konuşmayı gösterir.</string>
     <string name="nm_run_on_local">Bu telefon</string>
     <string name="nm_run_on_local_sub">Aracı burada, bu telefonun dosyaları ve uygulamalarıyla çalışır.</string>
     <string name="nm_run_on_server">Bir sunucu</string>
     <string name="nm_run_on_auto">Çevrimiçi olan herhangi bir bilgisayar</string>
     <string name="nm_run_on_none">Bu hesabın başka hiçbir cihazı turu üstlenemez</string>
-    <string name="nm_run_on_hint">Ana sohbet için geçerlidir. @ ile başlayan bir mesaj yine adı verilen cihaza gider. Sunucu çevrimiçi olmalıdır; değilse tur burada çalışmak yerine reddedilir.</string>
+    <string name="nm_run_on_hint">Ana sohbet için geçerlidir. @ ile başlayan bir mesaj yine adı verilen cihaza gider.</string>
 
     <!-- 0.1.21: hub and coding errors in words; the devices row when the relay refuses -->
     <string name="nm_hub_err_disconnected">Şu anda hub’a bağlı değil.</string>
@@ -1040,7 +1040,7 @@
 
     <!-- 0.1.32: Settings → Connectors: the services the agent can be let into (the desktop's catalogue) -->
     <string name="nm_connectors_title">Bağlayıcılar</string>
-    <string name="nm_connectors_intro">Ajanı kullandığın hizmetlere al. Her biri satıcının kendi uzak MCP sunucusudur; çoğu zaten sahip olduğun hesapla oturum açar, birkaçı anahtar ister. Bağlı bir hizmet, ajanın her sohbette kullanabileceği bir MCP sunucu girdisidir.</string>
+    <string name="nm_connectors_intro">Ajanı kullandığın hizmetlere al. Her biri satıcının kendi uzak MCP sunucusudur.</string>
     <string name="nm_connectors_connected_n">%1$d bağlı</string>
     <string name="nm_connectors_manage">MCP’de yönet</string>
     <string name="nm_connectors_connected">Bağlı</string>
@@ -1049,14 +1049,14 @@
     <string name="nm_connectors_sign_in">Oturum aç</string>
     <string name="nm_connectors_disconnect">Bağlantıyı kes</string>
     <string name="nm_connectors_docs">Satıcının bu sunucuyla ilgili sayfası</string>
-    <string name="nm_connectors_how_oauth">Tarayıcıda %1$s hesabınla oturum açar; nanoMuse kendini hizmete kaydeder, yani yazılacak bir şey yoktur. Jeton bu telefonda kalır.</string>
+    <string name="nm_connectors_how_oauth">Tarayıcıda %1$s hesabınla oturum açar; nanoMuse kendini hizmete kaydeder, yani yazılacak bir şey yoktur.</string>
     <string name="nm_connectors_how_key">Hizmetten bir anahtar gerekir: %1$s. Yalnızca bu telefondaki MCP girdisinde tutulur.</string>
     <string name="nm_connectors_how_none">Herkese açık; oturum açmak gerekmez.</string>
     <string name="nm_connectors_how_auto">Önce sunucunun neye ihtiyacı olduğunu denetler: hiçbir şey, bir oturum açma ya da bir anahtar.</string>
     <string name="nm_connectors_key_placeholder">Anahtarı yapıştır</string>
     <string name="nm_handover_title">Sıra sende</string>
     <string name="nm_handover_body">Sayfanın sana ihtiyacı var: %1$s. Buradaki tarayıcıda yap (aynı sayfa, aynı oturum), sonra Bitti’ye dokun; ajan bıraktığın yerden devam eder.</string>
-    <string name="nm_handover_body_generic">Sayfanın sana ihtiyacı var: bir oturum açma ya da bir kod. Buradaki tarayıcıda yap, sonra Bitti’ye dokun; ajan bıraktığın yerden devam eder.</string>
+    <string name="nm_handover_body_generic">Sayfanın sana ihtiyacı var: bir oturum açma ya da bir kod.</string>
     <string name="nm_handover_open">Sayfayı aç</string>
     <string name="nm_handover_done">Bitti, devam et</string>
     <string name="nm_handover_banner">Sıra sende: %1$s. Sayfa hazır olunca Bitti’ye dokun.</string>
@@ -1071,7 +1071,7 @@
     <string name="nm_connectors_elsewhere_only">%1$s üzerinde bağlı. Bu telefonun kataloğunda yok; burada gerekiyorsa Kendi sunucuların altından ekle.</string>
     <string name="nm_connectors_elsewhere_device">başka bir cihaz</string>
     <string name="nm_connectors_own_n">%1$d kendi sunucun · adres, komut ya da JSON ile ekle</string>
-    <string name="nm_connectors_how_client">%1$s uygulamaları kendiliğinden kaydetmez, bu yüzden bir kerelik bir dakikalık kurulum gerekir: geliştirici ayarlarında kendi OAuth uygulamanı oluştur, ona aşağıdaki geri çağırma adresini ver ve uygulamanın istemci kimliğini (varsa gizli anahtarını da) buraya yapıştır. İkisi de bu telefonda kalır.</string>
+    <string name="nm_connectors_how_client">%1$s uygulamaları kendiliğinden kaydetmez, bu yüzden bir kerelik bir dakikalık kurulum gerekir.</string>
     <string name="nm_connectors_client_developer">%1$s geliştirici ayarlarını aç</string>
     <string name="nm_connectors_client_redirect">Uygulama için geri çağırma (yönlendirme) adresi, kopyalamak için dokun:</string>
     <string name="nm_connectors_client_copy">Kopyala</string>
@@ -1157,7 +1157,7 @@
     <string name="nm_network_test_fail">Vekil sunucu üzerinden %1$s adresine ulaşılamadı: %2$s</string>
     <string name="nm_network_test_status">HTTP %1$d</string>
     <string name="nm_network_invalid">Bir sunucu ve 1 ile 65535 arasında bir bağlantı noktası girin.</string>
-    <string name="nm_network_proxy_caption">Yalnızca kendi anahtarınızla eklediğiniz sağlayıcılara ve ChatGPT planına giden istekler onun üzerinden geçer. nanoMuse Cloud, bilgisayarlarınız ve yerel ağ asla geçmez. Yalnızca bu telefonda saklanır.</string>
+    <string name="nm_network_proxy_caption">Yalnızca kendi anahtarınızla eklediğiniz sağlayıcılara ve ChatGPT planına giden istekler onun üzerinden geçer.</string>
     <string name="nm_network_hosts_caption">Vekil sunucudan geçenler: %1$s</string>
     <string name="nm_ways_title_day">Ücretsiz kotanın bugünkü payı bitti.</string>
     <string name="nm_ways_day_sub">Yeni günle geri gelir; aşağıdaki yollar şimdi işe yarar.</string>
@@ -1182,10 +1182,10 @@
     <string name="nm_models_media_more_sub">Bir model adı yaz, hangi model olmadan neyin durduğunu gör ya da bir anahtarın hangi video modellerini kullanabildiğini yeniden denetle.</string>
     <string name="nm_models_cloud_switch">nanoMuse Cloud modellerini kullan</string>
     <string name="nm_models_cloud_on_sub">nanoMuse Cloud aşağıdaki satırların kaynaklarından biridir; üzerinde çalışanlar kotanızdan düşer.</string>
-    <string name="nm_models_cloud_off_sub">Kapalı: \"Bu sefer nanoMuse Cloud kullan\" seçeneğine dokunmadıkça nanoMuse Cloud üzerinde hiçbir şey çalışmaz. Eşitleme ve cihazlarınız için oturumunuz açık kalır.</string>
+    <string name="nm_models_cloud_off_sub">Kapalı: \"Bu sefer nanoMuse Cloud kullan\" seçeneğine dokunmadıkça nanoMuse Cloud üzerinde hiçbir şey çalışmaz.</string>
     <string name="nm_models_cloud_off_refused">Önce kendi sağlayıcını ekle; nanoMuse Cloud kapalıyken başka hiçbir şey yanıt veremez.</string>
     <string name="nm_chat_no_model">Şu anda yanıt verebilecek bir model yok. Ayarlar › Modeller altında birini seç.</string>
-    <string name="nm_cloud_provider_no_delete">Bu sağlayıcı nanoMuse Cloud hesabınızın kendisidir. Modellerini kullanmayı bırakmak için yukarıdan kapatın; oturumu kapatmak için Ayarlar › nanoMuse Cloud bölümünü açın.</string>
+    <string name="nm_cloud_provider_no_delete">Bu sağlayıcı nanoMuse Cloud hesabınızın kendisidir. Modellerini kullanmayı bırakmak için yukarıdan kapatın.</string>
     <string name="nm_welcome_own_key">Bunun yerine kendi API anahtarımı kullan</string>
     <string name="nm_useit_title">Ne için kullanılsın</string>
     <string name="nm_useit_body_signed_out">Bu anahtarın neleri üstleneceğini seç.</string>
@@ -1216,7 +1216,7 @@
     <string name="nm_a11y_not_liked">Beğenilmedi</string>
     <string name="nm_a11y_post_details">Gönderi ayrıntıları</string>
     <string name="nm_claude_sign_in_unavailable">Bu sürüm Claude ile oturum açmayı kullanamaz. Bunun yerine Anthropic’i bir API anahtarıyla ekleyin.</string>
-    <string name="nm_oauth_rescue_hint">Tarayıcı localhost adresinde bir hata sayfası gösteriyorsa proxy\'niz veya VPN\'iniz geri çağrıyı yutuyor demektir. localhost\'u onun istisna listesine ekleyin ya da sayfanın adresini kopyalayıp buraya yapıştırın.</string>
+    <string name="nm_oauth_rescue_hint">Tarayıcı localhost adresinde bir hata sayfası gösteriyorsa proxy\'niz veya VPN\'iniz geri çağrıyı yutuyor demektir.</string>
     <string name="nm_oauth_rescue_placeholder">Adresi buraya yapıştırın</string>
     <string name="nm_oauth_rescue_continue">Devam</string>
     <string name="nm_oauth_rescue_no_code">Bu adreste oturum açma kodu yok.</string>
@@ -1231,10 +1231,10 @@
     <!-- nanoMuse: backup choices and the headless run (#560, #561) -->
     <string name="nm_backup_chat_files">Sohbetlerdeki dosyalar</string>
     <string name="nm_backup_chat_files_on">Her ek, aktarılan dosya ve çalışma alanı dosyası mesajlarla birlikte gider.</string>
-    <string name="nm_backup_chat_files_off">Yalnızca mesajlar. Dosyalar listelenir, taşınmaz; geri yükleme sohbetleri onlarsız getirir. Büyük yüklemeleri reddeden bir sunucu için paketi küçük tutar.</string>
-    <string name="nm_backup_hint_too_large">Sunucu paketi boyutu nedeniyle reddetti. Çoğu zaman bu, sunucunun yükleme sınırıdır (nginx: client_max_body_size); sınırı yükseltin ya da sohbetleri dosyaları olmadan yedekleyin.</string>
+    <string name="nm_backup_chat_files_off">Yalnızca mesajlar. Dosyalar listelenir, taşınmaz; geri yükleme sohbetleri onlarsız getirir.</string>
+    <string name="nm_backup_hint_too_large">Sunucu paketi boyutu nedeniyle reddetti. Çoğu zaman bu, sunucunun yükleme sınırıdır (nginx.</string>
     <string name="nm_backup_delivery_failed">Teslim başarısız oldu.</string>
-    <string name="nm_backup_run_needs_passphrase">Şifreleme açık ve parola Yedekleme sayfasında yazılıyor; kabuktan başlatılan bir çalıştırma bunu soramaz. Yedeklemeyi sayfadan başlatın ya da orada şifrelemeyi kapatın.</string>
+    <string name="nm_backup_run_needs_passphrase">Şifreleme açık ve parola Yedekleme sayfasında yazılıyor; kabuktan başlatılan bir çalıştırma bunu soramaz.</string>
     <string name="nm_backup_run_started">Yedekleme kabuktan başlatıldı.</string>
 
     <!-- The line under the typing dots while the model has not said anything yet -->
@@ -1517,14 +1517,14 @@
     <string name="nm_safety_unattended">Gözetimsiz</string>
     <string name="nm_safety_cautious_detail">Hassas işlemleri ve yazılım kurulumlarını onayla.</string>
     <string name="nm_safety_balanced_detail">Olağan kuralları ve kayıtlı izinleri kullan.</string>
-    <string name="nm_safety_unattended_detail">Yerel rutin işlemleri ilk seferde de onay istemeden gerçekleştirir. Tarayıcıda oturum açma veya eksik bilgi gibi zorunlu adımlar size sorulmaya devam eder. Sistem izinleri ve korumalı işlemler için ayrı onay gerekir.</string>
+    <string name="nm_safety_unattended_detail">Yerel rutin işlemleri ilk seferde de onay istemeden gerçekleştirir.</string>
     <string name="nm_safety_unattended_upgrade">Önceki ayarınız hâlâ geçerli. Yeni yerel işlemleri onay istemeden çalıştırmak için «Gözetimsiz» seçeneğini seçin.</string>
     <string name="nm_risk_decline_reason">Reddetme nedeni (isteğe bağlı)</string>
     <string name="nm_risk_previous_decline">Önceki neden: %1$s</string>
     <string name="nm_hands_capsule_expand">Genişlet</string>
     <string name="nm_hands_capsule_collapse">Gizle</string>
     <string name="nm_hands_overlay_section">Arka plan penceresi</string>
-    <string name="nm_hands_overlay_footer">Arka plan ekran çalışmasının diğer uygulamaların üzerinde nasıl görüneceğini seçin. İlerlemeyi her zaman sohbetten izleyebilir veya durdurabilirsiniz.</string>
+    <string name="nm_hands_overlay_footer">Arka plan ekran çalışmasının diğer uygulamaların üzerinde nasıl görüneceğini seçin.</string>
     <string name="nm_hands_overlay_compact_title">Kompakt kapsül</string>
     <string name="nm_hands_overlay_compact_sub">Genişlet ve Durdur düğmeleriyle küçük bir kapsül olarak başlar</string>
     <string name="nm_hands_overlay_preview_title">Canlı önizleme</string>
@@ -1546,25 +1546,25 @@
     <string name="nm_voice_input_button_title">Yerleşik sesli giriş düğmesi</string>
     <string name="nm_voice_input_button_sub">Varsayılan olarak kapalıdır; sesle yazmak için klavye diktesini kullanın veya yerleşik ses panelini açmak için etkinleştirin</string>
     <string name="nm_psync_title">API sağlayıcılarını cihazlarım arasında eşitle</string>
-    <string name="nm_psync_caption">API uç noktalarınız, modelleriniz ve anahtarlarınız oturum açmış tüm cihazların paylaşabilmesi için nanoMuse Cloud üzerinde AES-256-GCM ile şifrelenerek saklanır. Yerel loopback adresleri ve OAuth oturumları bu cihazda kalır.</string>
+    <string name="nm_psync_caption">API uç noktalarınız, modelleriniz ve anahtarlarınız oturum açmış tüm cihazların paylaşabilmesi için nanoMuse Cloud üzerinde AES-256-GCM ile şifrelenerek saklanır...</string>
     <string name="nm_psync_sign_in">Eşitlemek için oturum açın.</string>
     <string name="nm_psync_kept">Şu ana kadar %1$d eşitlendi.</string>
     <string name="nm_psync_on_toast">Açık. API sağlayıcılarınız eşitleniyor.</string>
     <string name="nm_psync_off_toast">Kapalı. Eşitlenen API sağlayıcıları nanoMuse Cloud üzerinden silindi.</string>
-    <string name="nm_psync_off_confirm">Kapatıldığında eşitlenen tüm API sağlayıcıları nanoMuse Cloud üzerinden hemen silinir. Her cihazdaki yerel ayarlar korunur.</string>
+    <string name="nm_psync_off_confirm">Kapatıldığında eşitlenen tüm API sağlayıcıları nanoMuse Cloud üzerinden hemen silinir.</string>
     <string name="nm_psync_turn_off">Kapat</string>
     <string name="nm_psync_delete">Eşitlenen API sağlayıcılarını sil</string>
-    <string name="nm_psync_delete_sub">Şifrelenmiş kopyaları nanoMuse Cloud üzerinden kaldırır. Her cihaz mevcut ayarlarını korur; eşitleme açık kalır.</string>
-    <string name="nm_psync_delete_confirm">Eşitlenen API sağlayıcıları ve şifrelenmiş anahtarlar nanoMuse Cloud üzerinden kaldırılacak. Cihazlarınızdaki ayarlar olduğu gibi kalır.</string>
+    <string name="nm_psync_delete_sub">Şifrelenmiş kopyaları nanoMuse Cloud üzerinden kaldırır.</string>
+    <string name="nm_psync_delete_confirm">Eşitlenen API sağlayıcıları ve şifrelenmiş anahtarlar nanoMuse Cloud üzerinden kaldırılacak.</string>
     <string name="nm_psync_deleted">Eşitlenen API sağlayıcıları silindi.</string>
 
     <string name="nm_data_deleted_simple">Kaydedilen kayıtlar silindi.</string>
     <string name="nm_data_keep_on">Açık tut</string>
     <string name="nm_data_off_action">Kapat</string>
-    <string name="nm_data_off_confirm">Bunu kapatmak hesabınızı sınırsız ücretsiz kotadan standart sınırlı ücretsiz kotaya geçirir. İstediğiniz zaman yeniden açabilirsiniz. Yine de kapatılsın mı?</string>
+    <string name="nm_data_off_confirm">Bunu kapatmak hesabınızı sınırsız ücretsiz kotadan standart sınırlı ücretsiz kotaya geçirir.</string>
     <string name="nm_data_off_title">“nanoMuse geliştirilmesine yardımcı ol” kapatılsın mı?</string>
     <string name="nm_hands_overlay_scale_title">Kayan önizleme boyutu</string>
-    <string name="nm_sync_media_sub">Varsayılan olarak açıktır. Sohbetlerdeki fotoğrafları, ekran görüntülerini ve ses ya da video dosyalarını cihazlar arasında eşitler. Yalnızca metin ve dosya adlarını eşitlemek için kapatın.</string>
+    <string name="nm_sync_media_sub">Varsayılan olarak açıktır. Sohbetlerdeki fotoğrafları, ekran görüntülerini ve ses ya da video dosyalarını cihazlar arasında eşitler.</string>
     <string name="nm_sync_media_title">Görselleri ve medyayı eşitle</string>
     <string name="nm_wait_relay_retrying">Model meşgul, otomatik yeniden deneniyor (%1$d sn)…</string>
     <string name="nm_wait_retrying">Model meşgul, otomatik yeniden deneniyor (%1$d/%2$d)…</string>

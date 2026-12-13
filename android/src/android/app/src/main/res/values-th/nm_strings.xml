@@ -22,7 +22,7 @@
     <string name="nm_star_action">ให้ดาวบน GitHub</string>
     <string name="nm_star_later">ไว้ก่อน</string>
     <string name="nm_star_done">ให้ดาวแล้ว</string>
-    <string name="nm_star_signed_in">ยินดีต้อนรับ nanoMuse เป็นซอฟต์แวร์ฟรี โอเพนซอร์ส และไม่แสวงหากำไร เอเจนต์ส่วนตัวสำหรับทุกคนที่ใช้งาน ถ้าสิ่งนี้มีค่าสำหรับคุณ ดาวบน GitHub คือวิธีที่ทำให้คนถัดไปพบมัน</string>
+    <string name="nm_star_signed_in">ยินดีต้อนรับ nanoMuse เป็นซอฟต์แวร์ฟรี โอเพนซอร์ส และไม่แสวงหากำไร เอเจนต์ส่วนตัวสำหรับทุกคนที่ใช้งาน ถ้าสิ่งนี้มีค่าสำหรับคุณ ดาวบน GitHub คือวิธีที่ทำให้คนถัดไปพบมัน..</string>
     <plurals name="nm_star_tasks">
         <item quantity="other">ทำงานเสร็จไปแล้ว %1$d งาน ถ้า nanoMuse มีประโยชน์ ดาวบน GitHub ช่วยให้คนถัดไปพบมันได้</item>
     </plurals>
@@ -41,7 +41,7 @@
 
     <!-- First conversation: the scripted opening (see io.github.nanomuse.onboarding) -->
     <string name="nm_intro_hello">สวัสดี ฉันคือ nanoMuse ผู้ช่วยที่อยู่ในโทรศัพท์ของคุณ ให้ฉันช่วยแบ่งเบางานของคุณสักหน่อย</string>
-    <string name="nm_intro_how_i_work">เล่าถึงวิธีทำงานของฉันสักนิด:\n\n- ฉันมีคอมพิวเตอร์ของตัวเอง (แซนด์บ็อกซ์ Linux และเบราว์เซอร์) จึงรันคำสั่ง เปิดเว็บไซต์ และกรอกฟอร์มได้\n- ฉันอ่านและจัดระเบียบไฟล์กับรูปภาพที่คุณเมานต์ให้ และดูแลการเตือนกับงานตามกำหนดเวลาได้\n- ก่อนขั้นตอนสำคัญใด ๆ ฉันจะถามคุณก่อนเสมอ\n- ทุกอย่างทำงานบนโทรศัพท์เครื่องนี้ ข้อความของคุณส่งไปที่โมเดลที่คุณตั้งค่าไว้ และเมื่อลงชื่อเข้าใช้ nanoMuse Cloud บทสนทนานี้จะตามคุณไปยังอุปกรณ์เครื่องอื่นด้วย ปิดได้ที่การควบคุมข้อมูล</string>
+    <string name="nm_intro_how_i_work">เล่าถึงวิธีทำงานของฉันสักนิด:</string>
     <string name="nm_intro_ask_name">ก่อนจะเริ่ม ให้ฉันเรียกคุณว่าอะไรดี</string>
 
     <!-- First conversation: the name chooser -->
@@ -201,7 +201,7 @@
     <string name="nm_grants_revoke">เพิกถอน</string>
     <string name="nm_grants_revoke_confirm">เพิกถอนการอนุมัตินี้ไหม ครั้งถัดไปที่เกิดขึ้น คุณจะถูกถามอีกครั้ง</string>
     <string name="nm_risk_remember_money">จำไว้และรันครั้งถัดไปใน %1$s</string>
-    <string name="nm_risk_remember_money_note">ยืนยันด้วยล็อกหน้าจอของคุณ จากนั้นการชำระเงินในแอปหรือเว็บไซต์นี้จะรันโดยไม่มีการ์ดถาม และแสดงเป็นลำดับแรกใต้ การตั้งค่า → สิทธิ์ ซึ่งคุณเพิกถอนได้ทุกเมื่อ</string>
+    <string name="nm_risk_remember_money_note">ยืนยันด้วยล็อกหน้าจอของคุณ จากนั้นการชำระเงินในแอปหรือเว็บไซต์นี้จะรันโดยไม่มีการ์ดถาม และแสดงเป็นลำดับแรกใต้ การตั้งค่า → สิทธิ์ ซึ่งคุณเพิกถอนได้ทุกเมื่อ.</string>
     <string name="nm_risk_remember_money_needs_lock">หากต้องการให้จำการชำระเงิน ให้ตั้งล็อกหน้าจอก่อน (การตั้งค่า → ความปลอดภัย) เพราะการจำแต่ละครั้งต้องยืนยันด้วยล็อกหน้าจอ</string>
     <string name="nm_risk_lock_title">ยืนยันว่าเป็นคุณ</string>
     <string name="nm_risk_lock_subtitle">nanoMuse จะจำการอนุมัติชำระเงินสำหรับ %1$s และรันโดยไม่ถาม</string>
@@ -209,7 +209,7 @@
     <string name="nm_risk_tier_highest">รันโดยไม่ถาม · การชำระเงิน</string>
     <string name="nm_risk_tier_confirm">จำจากการ์ด · ลบและส่ง</string>
     <string name="nm_risk_tier_notice">รันแล้วค่อยแจ้งคุณ · การติดตั้ง</string>
-    <string name="nm_grants_footer_tiers">จัดกลุ่มตามระดับความสำคัญ การชำระเงินมาก่อน: รันโดยไม่มีการ์ดถาม เฉพาะในแอปหรือเว็บไซต์เดียวที่คุณยืนยันด้วยล็อกหน้าจอ การลบและการส่งถูกจำจากการ์ดด้วย “อนุญาตเสมอสำหรับ …” การติดตั้งไม่ถามเลย แต่จะแจ้งคุณภายหลัง แตะบรรทัดใดก็ได้เพื่อเพิกถอน ครั้งถัดไปที่เกิดขึ้นคุณจะถูกถามอีกครั้ง</string>
+    <string name="nm_grants_footer_tiers">จัดกลุ่มตามระดับความสำคัญ การชำระเงินมาก่อน.</string>
 
     <!-- 0.1.5: feed -->
     <string name="nm_tab_feed">ฟีด</string>
@@ -218,7 +218,7 @@
     <string name="nm_feed_prompt">เขียนฟีดของวันนี้</string>
     <string name="nm_feed_default_preferences">สร้างฟีดเกี่ยวกับสิ่งที่ฉันสนใจ สั้น ตรงประเด็น อ่านผ่าน ๆ ได้ง่าย ไม่ใช้พาดหัวล่อคลิก</string>
     <string name="nm_feed_intro_title">เกี่ยวกับฟีด</string>
-    <string name="nm_feed_intro_desc">โพสต์สั้น ๆ ที่เอเจนต์เขียนให้คุณจากสิ่งที่มันจำได้ ไฟล์ความทรงจำ ไดอารี่สัปดาห์ล่าสุด และเป้าหมายของคุณ ประโยคด้านล่างจะกำกับทิศทางของทุกโพสต์นับจากนี้ แก้ไขได้ทุกเมื่อ</string>
+    <string name="nm_feed_intro_desc">โพสต์สั้น ๆ ที่เอเจนต์เขียนให้คุณจากสิ่งที่มันจำได้ ไฟล์ความทรงจำ ไดอารี่สัปดาห์ล่าสุด และเป้าหมายของคุณ ประโยคด้านล่างจะกำกับทิศทางของทุกโพสต์นับจากนี้ แก้ไขได้ทุกเมื่อ..</string>
     <string name="nm_feed_edit">แก้ไข</string>
     <string name="nm_feed_got_it">เข้าใจแล้ว</string>
     <string name="nm_feed_save">บันทึก</string>
@@ -242,7 +242,7 @@
     <string name="nm_feed_type_memory">ความทรงจำ</string>
     <string name="nm_feed_type_note">บันทึก</string>
     <string name="nm_feed_empty_title">ยังไม่มีอะไรในฟีด</string>
-    <string name="nm_feed_empty_body">เมื่อถึงเวลา %1$s ฟีดจะค้นหาความเชื่อมโยงระหว่างเป้าหมายกับบันทึกล่าสุดของคุณ หากพบสิ่งที่เป็นประโยชน์ คุณจะเห็นฉบับร่าง รายการตรวจสอบ หรือคำถามที่นี่</string>
+    <string name="nm_feed_empty_body">เมื่อถึงเวลา %1$s ฟีดจะค้นหาความเชื่อมโยงระหว่างเป้าหมายกับบันทึกล่าสุดของคุณ หากพบสิ่งที่เป็นประโยชน์ คุณจะเห็นฉบับร่าง รายการตรวจสอบ หรือคำถามที่นี่.</string>
     <string name="nm_feed_nothing_new">ตอนนี้ยังไม่มีเรื่องใหม่ที่ต้องเตรียม</string>
     <string name="nm_feed_empty_how_title">กำกับทิศทางด้วยประโยคเดียว</string>
     <string name="nm_feed_empty_how_body">แตะไอคอนตัวเลื่อนที่มุมขวาบนเพื่อบอกฉันว่าคุณอยากได้อะไรมากขึ้น ปิดกิจวัตรรายวัน หรือให้ฉันเขียนวันแรกตอนนี้เลย</string>
@@ -277,8 +277,8 @@
     <string name="nm_sysfiles_footer">ไฟล์เหล่านี้เป็นของเอเจนต์: ตัวตนของมัน สิ่งที่รู้เกี่ยวกับคุณ สิ่งที่จำได้ สิ่งที่เขียนให้คุณ และเวลาที่มันตื่นขึ้นมาทำงาน ไฟล์อยู่ในที่เก็บข้อมูลของโทรศัพท์คุณ เอเจนต์อ่านและแก้ไขจากเชลล์ของมันที่ /var/minis/memory และคุณแก้ไขอะไรก็ได้ที่นี่</string>
     <string name="nm_sysfile_about_lead">เกี่ยวกับไฟล์นี้</string>
     <string name="nm_sysfile_about_soul">นี่คือบุคลิกของเอเจนต์: ค่านิยมและนิสัยที่มันพยายามยึดถือในทุกบทสนทนา ชื่อของมัน และสไตล์การตอบ เริ่มต้นจากเทมเพลตที่มาพร้อม nanoMuse เอเจนต์อาจปรับแต่งเพิ่มเมื่อเวลาผ่านไปและจะบอกคุณเมื่อทำ คุณแก้ไขได้ทุกเมื่อ หมายเหตุนี้ไม่ใช่ส่วนหนึ่งของไฟล์</string>
-    <string name="nm_sysfile_about_user">เอเจนต์ใช้ไฟล์นี้เป็นบันทึกการทำงานเกี่ยวกับคุณ: ชื่อของคุณ คุณอยากให้เรียกอย่างไร เขตเวลา และบริบทที่มันต้องใช้เพื่อเป็นประโยชน์ เช่น สิ่งที่คุณกำลังทำอยู่ มันค่อย ๆ เติมจากบทสนทนาของคุณ และอ่านตอนเริ่มทุกบทสนทนา ไฟล์นี้สะท้อนความเข้าใจปัจจุบันของเอเจนต์ จึงอาจไม่ครบหรือล้าสมัยได้ คุณแก้ไขอะไรก็ได้ที่นี่ และเอเจนต์จะทำตามสิ่งที่คุณเขียน หมายเหตุนี้ไม่ใช่ส่วนหนึ่งของไฟล์</string>
-    <string name="nm_sysfile_about_memory">บันทึกถาวรที่เอเจนต์เก็บไว้ข้ามบทสนทนา สิ่งที่ควรจำ ในคำพูดของมันเอง รวมถึงสิ่งที่คุณนำเข้าจากผู้ช่วยตัวอื่น ไดอารี่รายวันอยู่ข้างกันในโฟลเดอร์ความทรงจำ อ่านตอนเริ่มทุกบทสนทนาเมื่อเปิดความทรงจำ หมายเหตุนี้ไม่ใช่ส่วนหนึ่งของไฟล์</string>
+    <string name="nm_sysfile_about_user">เอเจนต์ใช้ไฟล์นี้เป็นบันทึกการทำงานเกี่ยวกับคุณ.</string>
+    <string name="nm_sysfile_about_memory">บันทึกถาวรที่เอเจนต์เก็บไว้ข้ามบทสนทนา สิ่งที่ควรจำ ในคำพูดของมันเอง รวมถึงสิ่งที่คุณนำเข้าจากผู้ช่วยตัวอื่น ไดอารี่รายวันอยู่ข้างกันในโฟลเดอร์ความทรงจำ อ่านตอนเริ่มทุกบทสนทนาเมื่อเปิดความทรงจำ หมายเหตุนี้ไม่ใช่ส่วนหนึ่งของไฟล์..</string>
     <string name="nm_sysfile_about_feed">หนึ่งย่อหน้าที่กำกับทิศทางของฟีด: คุณอยากได้อะไรมากขึ้น อะไรที่ควรข้าม และโพสต์ควรยาวแค่ไหน กิจวัตรฟีดรายวันจะอ่านก่อนเขียน หมายเหตุนี้ไม่ใช่ส่วนหนึ่งของไฟล์</string>
     <string name="nm_sysfile_about_heartbeat">เวลาที่เอเจนต์ตื่นขึ้นมาทำงานเอง: ทุกกิจวัตรและทุกการตรวจเป้าหมาย พร้อมกำหนดเวลาและผลการรันครั้งล่าสุด สร้างขึ้นจากกิจวัตร จึงอ่านได้อย่างเดียวที่นี่ เปลี่ยนได้จาก เป้าหมาย → กิจวัตร หมายเหตุนี้ไม่ใช่ส่วนหนึ่งของไฟล์</string>
     <string name="nm_sysfile_edit">แก้ไข</string>
@@ -298,7 +298,7 @@
 
     <!-- 0.1.5: memory import -->
     <string name="nm_import_title">นำเข้าความทรงจำ</string>
-    <string name="nm_import_intro">ย้ายสิ่งที่ผู้ช่วยตัวอื่นรู้เกี่ยวกับคุณมาที่นี่ ถามมันด้วยพรอมต์ด้านล่าง วางคำตอบที่นี่ แล้วจะถูกต่อท้ายใน GLOBAL.md ใต้หัวข้อ “นำเข้า” ที่ซึ่งเอเจนต์ของคุณอ่านตอนเริ่มทุกบทสนทนา</string>
+    <string name="nm_import_intro">ย้ายสิ่งที่ผู้ช่วยตัวอื่นรู้เกี่ยวกับคุณมาที่นี่ ถามมันด้วยพรอมต์ด้านล่าง วางคำตอบที่นี่ แล้วจะถูกต่อท้ายใน GLOBAL.md ใต้หัวข้อ “นำเข้า” ที่ซึ่งเอเจนต์ของคุณอ่านตอนเริ่มทุกบทสนทนา..</string>
     <string name="nm_import_step1">ถามผู้ช่วยตัวอื่นของคุณ</string>
     <string name="nm_import_step2">วางคำตอบของมัน</string>
     <string name="nm_import_prompt">ช่วยรวบรวมทุกอย่างที่คุณจำได้เกี่ยวกับฉันเป็นรายการแบบจุดสั้น ๆ: ฉันเป็นใคร อยากให้เรียกอย่างไร อาศัยอยู่ที่ไหนและเขตเวลา ทำอาชีพอะไร กำลังทำอะไรอยู่ตอนนี้ ความชอบและนิสัย รวมถึงสิ่งที่เคยสั่งให้ทำเสมอหรือห้ามทำ เป็นข้อความธรรมดา ไม่มีหัวข้อ ไม่มีข้อมูลลับหรือรหัสผ่าน</string>
@@ -366,9 +366,9 @@
     <string name="nm_avatar_pick_body">คุณวาดอีกสี่แบบได้ทุกเมื่อ แบบเดิมจะเก็บไว้จนกว่าคุณจะวาดใหม่</string>
     <string name="nm_avatar_use_this">ใช้แบบนี้</string>
     <string name="nm_avatar_use_this_hint">อารมณ์ต่าง ๆ (ทำงาน รอ เสร็จ ผิดพลาด) จะวาดจากรูปนี้ต่อในเบื้องหลัง</string>
-    <string name="nm_avatar_footer">รูปภาพอยู่ในพื้นที่เก็บข้อมูลของแอปเองบนโทรศัพท์เครื่องนี้ ซึ่งตัวจัดการไฟล์เปิดไม่ได้ “บันทึกลงแกลเลอรี” ในเมนูจะคัดลอกใบหน้า อารมณ์ และคลิปไปยัง Pictures และ Movies ใต้ nanoMuse/avatar ใบหน้าแต่ละแบบใช้ห้ารูปจากผู้ให้บริการของคุณ: รูปที่คุณเลือกหนึ่งรูปและอารมณ์อีกสี่รูป</string>
+    <string name="nm_avatar_footer">รูปภาพอยู่ในพื้นที่เก็บข้อมูลของแอปเองบนโทรศัพท์เครื่องนี้ ซึ่งตัวจัดการไฟล์เปิดไม่ได้ “บันทึกลงแกลเลอรี” ในเมนูจะคัดลอกใบหน้า อารมณ์ และคลิปไปยัง Pictures และ Movies ใต้ nanoMuse/avatar ใบหน้าแต่ละแบบใช้ห้ารูปจากผู้ให้บริการของคุณ..</string>
     <string name="nm_own_clip_title">คลิปของคุณเอง</string>
-    <string name="nm_own_clip_body">วิดีโอสั้นของคุณจะเล่นเป็นใบหน้าตอนพัก และอารมณ์อื่นก็ใช้คลิปเดียวกัน MP4 หรือ MOV ที่เป็นวิดีโอ H.264 ยาวไม่เกิน 15 วินาทีและไม่เกิน 30 MB เล่นวนซ้ำแบบปิดเสียง</string>
+    <string name="nm_own_clip_body">วิดีโอสั้นของคุณจะเล่นเป็นใบหน้าตอนพัก และอารมณ์อื่นก็ใช้คลิปเดียวกัน MP4 หรือ MOV ที่เป็นวิดีโอ H.264 ยาวไม่เกิน 15 วินาทีและไม่เกิน 30 MB เล่นวนซ้ำแบบปิดเสียง..</string>
     <string name="nm_own_clip_on">คลิปของคุณเปิดอยู่และเล่นในทุกอารมณ์ ตรงที่แสดงภาพนิ่งยังใช้ภาพที่วาดไว้ “ใบหน้าเริ่มต้น” จะลบคลิปออก</string>
     <string name="nm_own_clip_local">คลิปอยู่ในโทรศัพท์เครื่องนี้เท่านั้น ไม่ได้อัปโหลดไป nanoMuse Cloud และไม่ซิงค์ไปยังอุปกรณ์อื่นของคุณ</string>
     <string name="nm_own_clip_choose">เลือกคลิป</string>
@@ -414,15 +414,15 @@
     <string name="nm_version_failed">ตรวจสอบไม่ได้ แตะเพื่อลองอีกครั้ง</string>
     <string name="nm_appearance_section_home">หน้าหลัก</string>
     <string name="nm_appearance_header_model_title">แสดงโมเดลใต้ชื่อ</string>
-    <string name="nm_appearance_header_model_footer">Muse แสดงเฉพาะชื่อ เปิดตัวเลือกนี้เพื่อดูกลุ่มโมเดลและ ผู้ให้บริการ · โมเดล ใต้ชื่อ แตะเพื่อสลับได้ เมื่อปิด โมเดลจะอยู่ใต้ ••• → โมเดล และในการตั้งค่า</string>
+    <string name="nm_appearance_header_model_footer">Muse แสดงเฉพาะชื่อ เปิดตัวเลือกนี้เพื่อดูกลุ่มโมเดลและ ผู้ให้บริการ · โมเดล ใต้ชื่อ แตะเพื่อสลับได้ เมื่อปิด โมเดลจะอยู่ใต้ ••• → โมเดล และในการตั้งค่า.</string>
     <string name="nm_appearance_section_chat">บทสนทนา</string>
     <string name="nm_appearance_steps_title">แสดงขั้นตอนของเอเจนต์</string>
-    <string name="nm_appearance_steps_footer">เมื่อปิด แชทจะแสดงเฉพาะคำตอบ และบรรทัดใต้ใบหน้าจะบอกว่าเอเจนต์กำลังทำอะไรอยู่ เมื่อเปิด ทุกขั้นตอนจะแสดงในแชท เครื่องมือแต่ละตัวที่ใช้ การให้เหตุผล และแถบเหนือช่องพิมพ์ที่เปิดดูรายละเอียดของขั้นตอนได้</string>
+    <string name="nm_appearance_steps_footer">เมื่อปิด แชทจะแสดงเฉพาะคำตอบ และบรรทัดใต้ใบหน้าจะบอกว่าเอเจนต์กำลังทำอะไรอยู่ เมื่อเปิด ทุกขั้นตอนจะแสดงในแชท เครื่องมือแต่ละตัวที่ใช้ การให้เหตุผล และแถบเหนือช่องพิมพ์ที่เปิดดูรายละเอียดของขั้นตอนได้..</string>
     <string name="nm_chat_menu_model">โมเดล</string>
     <string name="nm_model_switched">สลับไปใช้ %1$s สำหรับแชทนี้แล้ว</string>
     <string name="nm_model_switched_sticky">สลับไปใช้ %1$s แล้ว แชทใหม่ก็ใช้ตัวนี้ด้วย</string>
     <string name="nm_picker_more_models">โมเดลเพิ่มเติมในบัญชีของคุณ</string>
-    <string name="nm_picker_more_models_note">ไม่อยู่ในเมนู แต่ใช้ได้กับบัญชีของคุณ คิดค่าใช้จ่ายเหมือนโมเดลในเมนูที่ใกล้เคียงที่สุด หน้าจอจะอ่านด้วยโมเดลเหล่านี้เฉพาะเมื่อคุณเลือกเท่านั้น</string>
+    <string name="nm_picker_more_models_note">ไม่อยู่ในเมนู แต่ใช้ได้กับบัญชีของคุณ คิดค่าใช้จ่ายเหมือนโมเดลในเมนูที่ใกล้เคียงที่สุด หน้าจอจะอ่านด้วยโมเดลเหล่านี้เฉพาะเมื่อคุณเลือกเท่านั้น.</string>
     <string name="nm_attach_commands">คำสั่ง</string>
     <string name="nm_composer_placeholder">ข้อความ</string>
 
@@ -493,11 +493,11 @@
     <string name="nm_media_section_chat">โมเดลแชท</string>
     <string name="nm_media_chat_footer">กลุ่มโมเดลเริ่มต้น ทุกบทสนทนา ฟีด และกิจวัตรรายวันทำงานบนกลุ่มนี้</string>
     <string name="nm_media_section_image">โมเดลภาพ</string>
-    <string name="nm_media_image_footer">การเปลี่ยนอวาตาร์ ตัวเลือกสี่แบบและท่าทาง รวมถึงรูปภาพใด ๆ ที่คุณขอในแชท รายการคือสิ่งที่ผู้ให้บริการรายงานสำหรับคีย์นี้ กรองเฉพาะโมเดลที่วาดได้ Alibaba Cloud Model Studio: qwen-image-3.0 (วาดและจัดท่าได้ ¥0.18 ต่อรูป) หรือระดับ Pro OpenAI: gpt-image-1 ผู้ให้บริการใดก็ได้ที่มี images endpoint แบบ OpenAI ใช้ได้</string>
+    <string name="nm_media_image_footer">การเปลี่ยนอวาตาร์ ตัวเลือกสี่แบบและท่าทาง รวมถึงรูปภาพใด ๆ ที่คุณขอในแชท รายการคือสิ่งที่ผู้ให้บริการรายงานสำหรับคีย์นี้ กรองเฉพาะโมเดลที่วาดได้ Alibaba Cloud Model Studio..</string>
     <string name="nm_media_image_off">จนกว่าจะตั้งโมเดล จะเปลี่ยนอวาตาร์หรือวาดรูปไม่ได้ เอเจนต์จะบอกคุณเองหากคุณขอ</string>
     <string name="nm_media_need_model">พิมพ์ชื่อโมเดลด้านล่าง</string>
     <string name="nm_media_section_video">โมเดลวิดีโอ</string>
-    <string name="nm_media_video_footer">ทำให้อวาตาร์ขยับ (คลิปสั้นวนซ้ำสำหรับแต่ละสถานะ) และคลิปใด ๆ ที่คุณขอ Alibaba Cloud Model Studio: wan2.2-i2v-flash (แนะนำ ¥0.10 ต่อวินาทีที่ 480P) โมเดล Wan ตัวอื่น หรือ MiniMax/MiniMax-H3 รายการแสดงเฉพาะตัวที่คีย์นี้ใช้ได้ แต่ละตัวต้องเปิดใช้งานครั้งเดียวที่การ์ดโมเดลในคอนโซล Model Studio คิดค่าใช้จ่ายตามวินาทีของวิดีโอ อวาตาร์หนึ่งชุดใช้สี่คลิป คลิปละไม่กี่วินาที</string>
+    <string name="nm_media_video_footer">ทำให้อวาตาร์ขยับ (คลิปสั้นวนซ้ำสำหรับแต่ละสถานะ) และคลิปใด ๆ ที่คุณขอ Alibaba Cloud Model Studio.</string>
     <string name="nm_media_video_off">ไม่บังคับ หากไม่มี อวาตาร์จะอยู่นิ่งและสร้างคลิปไม่ได้</string>
     <string name="nm_media_video_off_option">ไม่ใช้โมเดลวิดีโอ</string>
     <string name="nm_media_not_set">ยังไม่ตั้ง</string>
@@ -525,7 +525,7 @@
     <string name="nm_hands_on">เปิด</string>
     <string name="nm_hands_off">ปิด</string>
     <string name="nm_hands_this_phone">โทรศัพท์เครื่องนี้</string>
-    <string name="nm_hands_intro">สำหรับแอปที่ไม่มี API มันจะใช้โทรศัพท์แบบเดียวกับคุณ: ถ่ายภาพหน้าจอ แล้วแตะ พิมพ์ และปัด ทักษะ คำสั่ง และเบราว์เซอร์มาก่อน หน้าจอเป็นทางเลือกสุดท้าย ปิดอยู่จนกว่าคุณจะเปิด</string>
+    <string name="nm_hands_intro">สำหรับแอปที่ไม่มี API มันจะใช้โทรศัพท์แบบเดียวกับคุณ.</string>
     <string name="nm_hands_switch">ให้เอเจนต์ใช้หน้าจอ</string>
     <string name="nm_hands_switch_footer">ระหว่างทำงาน แคปซูลที่ด้านบนของหน้าจอจะแสดงแต่ละขั้นตอนและปุ่มหยุด การล็อกอิน รหัสผ่าน และรหัสยืนยันเป็นหน้าที่ของคุณเสมอ</string>
     <string name="nm_hands_preview_show">ดูหน้าจอ</string>
@@ -538,7 +538,7 @@
     <string name="nm_hands_preview_wait">กำลังรอหน้าจอเบื้องหลัง</string>
     <string name="nm_hands_wireless_title">ตั้งค่าหน้าจอเบื้องหลัง</string>
     <string name="nm_hands_wireless_settings">เปิดการตั้งค่าโทรศัพท์</string>
-    <string name="nm_hands_wireless_prepare">เชื่อมต่อ Wi-Fi แล้วเปิดการแก้ไขข้อบกพร่องแบบไร้สายในตัวเลือกสำหรับนักพัฒนา หากไม่พบตัวเลือกนี้ ให้แตะหมายเลขบิลด์เจ็ดครั้งในหน้าเกี่ยวกับโทรศัพท์</string>
+    <string name="nm_hands_wireless_prepare">เชื่อมต่อ Wi-Fi แล้วเปิดการแก้ไขข้อบกพร่องแบบไร้สายในตัวเลือกสำหรับนักพัฒนา หากไม่พบตัวเลือกนี้ ให้แตะหมายเลขบิลด์เจ็ดครั้งในหน้าเกี่ยวกับโทรศัพท์.</string>
     <string name="nm_hands_wireless_pair_help">ในการแก้ไขข้อบกพร่องแบบไร้สาย ให้เลือกจับคู่อุปกรณ์ด้วยรหัส เปิดกล่องโต้ตอบค้างไว้ในโหมดแบ่งหน้าจอ แล้วป้อนพอร์ตและรหัสหกหลักที่นี่</string>
     <string name="nm_hands_wireless_connect_help">ป้อนพอร์ตหลังเครื่องหมายทวิภาคในหน้าหลักของการแก้ไขข้อบกพร่องแบบไร้สาย พอร์ตในกล่องโต้ตอบการจับคู่เป็นคนละพอร์ต</string>
     <string name="nm_hands_wireless_auto_port">เว้นว่างเพื่อค้นหาพอร์ตในโทรศัพท์เครื่องนี้</string>
@@ -581,7 +581,7 @@
     <string name="nm_hands_need_ok">พร้อม</string>
     <string name="nm_hands_need_set_up">ตั้งค่า</string>
     <string name="nm_hands_section_model">โมเดลของมือ</string>
-    <string name="nm_hands_model_footer">ทุกขั้นตอนส่งภาพหน้าจอหนึ่งภาพไปยังโมเดลนี้ เป็นการตั้งค่าแยกจากโมเดลแชท โมเดลวิชันขนาดเล็กใช้ได้ดีและราคาถูกกว่า โมเดลจากแคตตาล็อกที่กว้างกว่าของ Cloud จะใช้เฉพาะเมื่อคุณเลือกเท่านั้น</string>
+    <string name="nm_hands_model_footer">ทุกขั้นตอนส่งภาพหน้าจอหนึ่งภาพไปยังโมเดลนี้ เป็นการตั้งค่าแยกจากโมเดลแชท โมเดลวิชันขนาดเล็กใช้ได้ดีและราคาถูกกว่า โมเดลจากแคตตาล็อกที่กว้างกว่าของ Cloud จะใช้เฉพาะเมื่อคุณเลือกเท่านั้น..</string>
     <string name="nm_hands_why_chosen">เลือกไว้ที่นี่</string>
     <string name="nm_hands_why_default">ค่าเริ่มต้นของมือภายใต้คีย์ของคุณเอง</string>
     <string name="nm_hands_why_chat">โมเดลแชทที่คุณเลือก</string>
@@ -660,7 +660,7 @@
     <string name="nm_risk_desc_on_computer">บนคอมพิวเตอร์ “%1$s” ไม่ใช่บนโทรศัพท์เครื่องนี้</string>
     <string name="nm_risk_preview_computer">คำสั่งบนคอมพิวเตอร์</string>
     <string name="nm_risk_title_device">อนุญาตให้ “%1$s” ควบคุมโทรศัพท์เครื่องนี้ไหม</string>
-    <string name="nm_risk_desc_device">“%1$s” อุปกรณ์อีกเครื่องในบัญชีของคุณ ต้องการ%2$sบนโทรศัพท์เครื่องนี้ รายละเอียดแสดงอยู่ด้านล่าง “เสมอ” จะให้อุปกรณ์นั้นทำสิ่งแบบนี้ที่นี่ได้โดยไม่ถาม เพิกถอนได้ใต้ สิทธิ์</string>
+    <string name="nm_risk_desc_device">“%1$s” อุปกรณ์อีกเครื่องในบัญชีของคุณ ต้องการ%2$sบนโทรศัพท์เครื่องนี้ รายละเอียดแสดงอยู่ด้านล่าง “เสมอ” จะให้อุปกรณ์นั้นทำสิ่งแบบนี้ที่นี่ได้โดยไม่ถาม เพิกถอนได้ใต้ สิทธิ์..</string>
     <string name="nm_risk_preview_device">สิ่งที่อุปกรณ์ขอ</string>
     <string name="nm_risk_title_scheduled">อนุญาตให้ %1$s ทำขั้นตอนนี้บน “%2$s” ไหม</string>
     <string name="nm_risk_desc_scheduled">งานตามกำหนดเวลา “%1$s” กำลังทำงานบน “%2$s” และรอคำตอบจากคุณ ขั้นตอนนี้ทำที่เครื่องนั้น ไม่ใช่บนโทรศัพท์เครื่องนี้</string>
@@ -696,9 +696,9 @@
     <string name="nm_welcome_feat_hands_sub">จองรถไฟ สั่งอาหาร ค้นหาบางอย่างในแอป คุณดูอยู่ และหยุดได้ทุกเมื่อ</string>
     <string name="nm_welcome_feat_reach">สั่งงานคอมพิวเตอร์ของคุณจากที่นี่</string>
     <string name="nm_welcome_feat_reach_sub">ติดตั้ง nanoMuse Desktop บนเครื่อง Mac, Windows หรือ Linux ลงชื่อเข้าใช้ด้วยบัญชีเดียวกัน แล้วมอบงานให้จากโทรศัพท์</string>
-    <string name="nm_welcome_notice">nanoMuse เป็นโครงการชุมชนโอเพนซอร์สที่ไม่แสวงหากำไร ฟรีตลอดไป โมเดลมาพร้อมโควตาฟรีที่ผู้พัฒนาออกค่าใช้จ่ายให้ หลังจากนั้นใช้คีย์ของคุณเอง ไม่มีการขายอะไร สิ่งที่รีเลย์เก็บไว้ระบุในนโยบายความเป็นส่วนตัว และ การตั้งค่า → การควบคุมข้อมูล เป็นของคุณ</string>
+    <string name="nm_welcome_notice">nanoMuse เป็นโครงการชุมชนโอเพนซอร์สที่ไม่แสวงหากำไร ฟรีตลอดไป โมเดลมาพร้อมโควตาฟรีที่ผู้พัฒนาออกค่าใช้จ่ายให้ หลังจากนั้นใช้คีย์ของคุณเอง ไม่มีการขายอะไร สิ่งที่รีเลย์เก็บไว้ระบุในนโยบายความเป็นส่วนตัว และ การตั้งค่า → การควบคุมข้อมูล เป็นของคุณ..</string>
     <string name="nm_welcome_hands_title">ให้มันใช้โทรศัพท์ของคุณ</string>
-    <string name="nm_welcome_hands_sub">ด้วยสิทธิ์สองอย่าง มันจะเปิดแอป แตะ และพิมพ์แทนคุณได้ แคปซูลที่แสดงแต่ละขั้นตอนพร้อมปุ่มหยุดจะอยู่บนหน้าจอ การล็อกอิน รหัสผ่าน และรหัสยืนยันเป็นของคุณเสมอ</string>
+    <string name="nm_welcome_hands_sub">ด้วยสิทธิ์สองอย่าง มันจะเปิดแอป แตะ และพิมพ์แทนคุณได้ แคปซูลที่แสดงแต่ละขั้นตอนพร้อมปุ่มหยุดจะอยู่บนหน้าจอ การล็อกอิน รหัสผ่าน และรหัสยืนยันเป็นของคุณเสมอ.</string>
     <string name="nm_welcome_hands_turn_on">เปิด</string>
     <string name="nm_welcome_skip">ข้ามไปก่อน</string>
     <string name="nm_welcome_hands_fine_print">อย่างอื่นทั้งหมดทำงานได้โดยไม่ต้องใช้สิทธิ์เหล่านี้ อยู่ใต้ การตั้งค่า → มือ เมื่อคุณต้องการ</string>
@@ -725,7 +725,7 @@
     <string name="nm_cloud_server_now">เซิร์ฟเวอร์: %1$s</string>
     <string name="nm_cloud_server_ok">%1$s ตอบกลับแล้ว: รีเลย์ %2$s</string>
     <string name="nm_cloud_server_bad_url">กรอกที่อยู่ของรีเลย์ เช่น https://relay.example.org</string>
-    <string name="nm_cloud_server_https">ใช้ https สำหรับเซิร์ฟเวอร์นอกเครือข่ายของคุณเอง ส่วนที่อยู่ส่วนตัว (10.x, 192.168.x, 172.16-31.x, localhost, ชื่อ .local หรือ .ts.net) ใช้ http ได้</string>
+    <string name="nm_cloud_server_https">ใช้ https สำหรับเซิร์ฟเวอร์นอกเครือข่ายของคุณเอง ส่วนที่อยู่ส่วนตัว (10.x, 192.168.x, 172.16-31.x, localhost, ชื่อ .local หรือ .ts.net) ใช้ http ได้.</string>
     <string name="nm_lan_only_https">http:// แบบไม่เข้ารหัสใช้ได้เฉพาะที่อยู่ในเครือข่ายของคุณเอง (10.x, 172.16-31.x, 192.168.x, ชื่อ .local) สำหรับ %1$s ให้ใช้ https://</string>
     <string name="nm_cloud_server_unreachable">ไม่มีรีเลย์ตอบกลับที่ %1$s ตรวจสอบที่อยู่และดูว่ารีเลย์กำลังทำงานอยู่</string>
     <string name="nm_cloud_server_default">กลับไปใช้ nanoMuse Cloud</string>
@@ -735,7 +735,7 @@
 
     <!-- Text-message codes: said on the sign-in screen before asking, and for the relay's phone_region answer -->
     <string name="nm_cloud_sms_region">รหัสทาง SMS ส่งถึงเฉพาะหมายเลขในจีนแผ่นดินใหญ่เท่านั้น โปรดใช้ที่อยู่อีเมลแทน</string>
-    <string name="nm_cloud_fine_print">รีเลย์เก็บรหัสบัญชี ตัวระบุที่ปิดบังบางส่วน จำนวนการใช้งาน และชื่อกับรูปลักษณ์ของเอเจนต์ของคุณ สิ่งอื่นที่เก็บและสิ่งที่คุณปิดได้ ระบุในนโยบายความเป็นส่วนตัว</string>
+    <string name="nm_cloud_fine_print">รีเลย์เก็บรหัสบัญชี ตัวระบุที่ปิดบังบางส่วน จำนวนการใช้งาน และชื่อกับรูปลักษณ์ของเอเจนต์ของคุณ สิ่งอื่นที่เก็บและสิ่งที่คุณปิดได้ ระบุในนโยบายความเป็นส่วนตัว.</string>
     <string name="nm_cloud_not_signed_in">ยังไม่ได้ลงชื่อเข้าใช้</string>
     <string name="nm_cloud_not_signed_in_sub">ลงชื่อเข้าใช้ด้วยหมายเลขโทรศัพท์หรืออีเมลเพื่อรับโควตาฟรี ผู้ให้บริการของคุณเองยังอยู่เหมือนเดิม</string>
     <string name="nm_cloud_sign_in">ลงชื่อเข้าใช้</string>
@@ -768,7 +768,7 @@
     <string name="nm_cloud_err_out_of_tokens">โควตาฟรีหมดแล้ว</string>
     <string name="nm_cloud_err_daily_cap">โควตาโทเค็นของวันนี้หมดแล้ว จะกลับมาใหม่ในวันพรุ่งนี้</string>
     <string name="nm_cloud_err_allowance">โควตาฟรีหมดแล้ว ชวนเพื่อน (รับคนละ +¥%1$s) หรือเพิ่มคีย์ของคุณเองใต้ การตั้งค่า → ผู้ให้บริการ Alibaba Cloud Bailian เป็นทางที่เร็วที่สุด</string>
-    <string name="nm_cloud_err_allowance_abroad">โควตาฟรีหมดแล้ว ชวนเพื่อน (รับคนละ +¥%1$s) หรือเพิ่มคีย์ของคุณเองใต้ การตั้งค่า → ผู้ให้บริการ OpenRouter เป็นทางที่เร็วที่สุด: บัญชีเดียว คีย์เดียว จ่ายตามการใช้งาน</string>
+    <string name="nm_cloud_err_allowance_abroad">โควตาฟรีหมดแล้ว ชวนเพื่อน (รับคนละ +¥%1$s) หรือเพิ่มคีย์ของคุณเองใต้ การตั้งค่า → ผู้ให้บริการ OpenRouter เป็นทางที่เร็วที่สุด.</string>
     <string name="nm_cloud_warn_line">โควตาฟรีใกล้หมดแล้ว: เหลือ ¥%1$s จาก ¥%2$s ชวนเพื่อน (รับคนละ +¥%3$s) หรือเพิ่มคีย์ของคุณเอง ทั้งสองอย่างอยู่ใต้ บัญชี</string>
     <string name="nm_cloud_err_rate_limited">มีคำขอพร้อมกันมากเกินไป รอสักครู่</string>
     <string name="nm_cloud_err_unreachable">ติดต่อ nanoMuse Cloud ไม่ได้ ตรวจสอบการเชื่อมต่อ</string>
@@ -789,7 +789,7 @@
     <string name="nm_cloud_err_provider_busy_wait">ผู้ให้บริการโมเดลกำลังยุ่งอยู่ ลองอีกครั้งในอีก %1$s</string>
     <string name="nm_cloud_err_model_not_offered">nanoMuse Cloud ไม่ให้บริการโมเดลนี้แล้ว เลือกโมเดลอื่นได้ที่ การตั้งค่า → nanoMuse Cloud</string>
     <string name="nm_cloud_err_relay_down">nanoMuse Cloud ไม่ตอบกลับ ลองอีกครั้งในอีกสักครู่</string>
-    <string name="nm_cloud_err_allowance_paused">โควตาฟรีบนรีเลย์นี้หยุดชั่วคราว ไม่ได้หมด เพิ่มคีย์ของคุณเองหรือลงชื่อเข้าใช้ด้วยแพ็กเกจที่จ่ายอยู่แล้วได้ที่ การตั้งค่า → nanoMuse Cloud การลงชื่อเข้าใช้ อุปกรณ์ และโควตาที่เหลือยังอยู่เหมือนเดิม</string>
+    <string name="nm_cloud_err_allowance_paused">โควตาฟรีบนรีเลย์นี้หยุดชั่วคราว ไม่ได้หมด เพิ่มคีย์ของคุณเองหรือลงชื่อเข้าใช้ด้วยแพ็กเกจที่จ่ายอยู่แล้วได้ที่ การตั้งค่า → nanoMuse Cloud การลงชื่อเข้าใช้ อุปกรณ์ และโควตาที่เหลือยังอยู่เหมือนเดิม..</string>
     <string name="nm_cloud_err_service_paused">ผู้ดูแลหยุด nanoMuse Cloud ไว้ชั่วคราว การลงชื่อเข้าใช้และข้อมูลของคุณยังเก็บไว้ ลองอีกครั้งภายหลัง</string>
     <string name="nm_cloud_err_sync_paused">การซิงค์บทสนทนาบนรีเลย์นี้หยุดชั่วคราว สิ่งที่เก็บไว้ยังอยู่ และอุปกรณ์ของคุณยังใช้งานต่อได้ด้วยตัวเอง</string>
     <string name="nm_cloud_err_hub_paused">การเชื่อมต่อระหว่างอุปกรณ์บนรีเลย์นี้หยุดชั่วคราว แต่ละอุปกรณ์ยังใช้งานต่อได้ด้วยตัวเอง</string>
@@ -858,7 +858,7 @@
     <string name="nm_ways_less">ย่อ</string>
     <string name="nm_ways_sub_title">การสมัครสมาชิกที่คุณจ่ายอยู่แล้ว</string>
     <string name="nm_ways_sub_body">แพ็กเกจ ChatGPT, Claude หรือ Kimi ลงชื่อเข้าใช้ที่นี่ได้โดยไม่ต้องใช้คีย์ รองรับแชทและหน้าจอ ไม่รองรับรูปภาพหรือคลิป</string>
-    <string name="nm_ways_chatgpt_note">ข้อกำหนดของ OpenAI อนุญาตให้ใช้แพ็กเกจ ChatGPT ได้เฉพาะใน Codex ของ OpenAI เอง แอปอื่นเคยถูกตัดการเข้าถึงนี้มาแล้ว (OpenCode, มกราคม 2026) หากใช้ไม่ได้ คีย์ API ยังใช้ได้</string>
+    <string name="nm_ways_chatgpt_note">ข้อกำหนดของ OpenAI อนุญาตให้ใช้แพ็กเกจ ChatGPT ได้เฉพาะใน Codex ของ OpenAI เอง แอปอื่นเคยถูกตัดการเข้าถึงนี้มาแล้ว (OpenCode, มกราคม 2026) หากใช้ไม่ได้ คีย์ API ยังใช้ได้..</string>
     <string name="nm_cap_chat">แชท</string>
     <string name="nm_cap_screen">หน้าจอ</string>
     <string name="nm_cap_pictures">รูปภาพ</string>
@@ -876,8 +876,8 @@
     <string name="nm_cloud_ev_contribute_default">การควบคุมข้อมูล: เปิดสำหรับบัญชีใหม่</string>
     <string name="nm_data_title">การควบคุมข้อมูล</string>
     <string name="nm_data_improve">ช่วยปรับปรุงโมเดล AI ของ nanoMuse</string>
-    <string name="nm_data_why">ขณะที่เปิดอยู่ ข้อความในแชทเหล่านี้ (สิ่งที่คุณเขียน สิ่งที่โมเดลตอบ และเครื่องมือที่มันเลือกเรียก) จะเข้าชุดฝึกของโมเดลเปิดของชุมชนด้วย: ไม่รวมความทรงจำหรือ SOUL ของคุณ (พรอมต์ระบบ) สิ่งที่เครื่องมือส่งกลับ รูปภาพ หรือตัวตนของคุณ เมื่อปิด จะไม่มีอะไรเข้าเพิ่มอีก ส่วนบันทึกเองยังอยู่จนกว่าคุณจะลบ รอบที่ใช้คีย์ของคุณเองอยู่ในบันทึกเท่านั้น ไม่เคยอยู่ในชุดฝึก</string>
-    <string name="nm_data_record_why">nanoMuse Cloud เก็บทุกรอบสนทนาของคุณกับโมเดลของมันไว้ครบถ้วนเป็นบันทึกของบัญชีคุณ: สิ่งที่ส่งไปให้โมเดล สิ่งที่มันตอบ เครื่องมือและสิ่งที่เครื่องมือส่งกลับ รูปภาพเก็บเป็นไฟล์ ตั้งแต่แอป 1.0.7 รอบที่ตอบด้วยคีย์ของคุณเองก็เข้ามาด้วย นี่คือข้อมูลของคุณ มีเพียงอุปกรณ์ของคุณและผู้ที่ดูแลรีเลย์เท่านั้นที่อ่านได้</string>
+    <string name="nm_data_why">ขณะที่เปิดอยู่ ข้อความในแชทเหล่านี้ (สิ่งที่คุณเขียน สิ่งที่โมเดลตอบ และเครื่องมือที่มันเลือกเรียก) จะเข้าชุดฝึกของโมเดลเปิดของชุมชนด้วย.</string>
+    <string name="nm_data_record_why">nanoMuse Cloud เก็บทุกรอบสนทนาของคุณกับโมเดลของมันไว้ครบถ้วนเป็นบันทึกของบัญชีคุณ.</string>
     <string name="nm_data_record_held">บันทึกมี %1$d รอบสนทนาของบัญชีนี้ (%2$d รอบใช้คีย์ของคุณเอง) และรูปภาพ %3$d รูป</string>
     <string name="nm_data_record_empty">บันทึกยังไม่มีอะไรจากบัญชีนี้</string>
     <string name="nm_data_record_keep_days">รีเลย์นี้เก็บรอบสนทนาไว้ %1$d วัน</string>
@@ -931,15 +931,15 @@
     <string name="nm_cloud_sign_out_everywhere">ออกจากระบบทุกอุปกรณ์</string>
     <string name="nm_cloud_sign_out_everywhere_confirm">ทุกอุปกรณ์ที่ลงชื่อเข้าใช้บัญชีนี้จะเสียคีย์ รวมถึงโทรศัพท์เครื่องนี้ บัญชียังอยู่ ลงชื่อเข้าใช้อีกครั้งได้ทุกเมื่อ</string>
     <string name="nm_cloud_delete_account">ลบบัญชี</string>
-    <string name="nm_cloud_delete_account_confirm">บัญชี การลงชื่อเข้าใช้ การใช้งาน และประวัติจะถูกลบที่รีเลย์ และแชท ความทรงจำ ฟีด เป้าหมาย และใบหน้าของบัญชีนี้จะถูกลบออกจากโทรศัพท์เครื่องนี้ ย้อนกลับไม่ได้</string>
+    <string name="nm_cloud_delete_account_confirm">บัญชี การลงชื่อเข้าใช้ การใช้งาน และประวัติจะถูกลบที่รีเลย์ และแชท ความทรงจำ ฟีด เป้าหมาย และใบหน้าของบัญชีนี้จะถูกลบออกจากโทรศัพท์เครื่องนี้ ย้อนกลับไม่ได้.</string>
     <string name="nm_cloud_keep_chats">เก็บแชทของบัญชีนี้ไว้บนอุปกรณ์เครื่องนี้</string>
     <string name="nm_cloud_keep_chats_sub">ปิด: แชท ความทรงจำ ฟีด เป้าหมาย และใบหน้าของบัญชีนี้จะถูกลบออกจากโทรศัพท์เครื่องนี้ ถ้าเปิดซิงค์ไว้ รีเลย์ยังมีแชทอยู่สำหรับการลงชื่อเข้าใช้ครั้งถัดไป</string>
     <string name="nm_cloud_sign_in_ended">การลงชื่อเข้าใช้บนโทรศัพท์เครื่องนี้สิ้นสุดแล้ว ลงชื่อเข้าใช้อีกครั้งเพื่อใช้งานต่อ ระหว่างนี้แชทของคุณจะยังอยู่บนอุปกรณ์เครื่องนี้</string>
 
     <!-- 0.1.20: the coding agents on the account's computers -->
     <string name="nm_coding_title">เอเจนต์เขียนโค้ด</string>
-    <string name="nm_coding_intro">Cursor, Codex และ Claude Code บนคอมพิวเตอร์ของคุณ: เซสชัน คำตอบล่าสุด และส่งข้อความถึงตัวใดก็ได้ จากที่นี่ ไม่มีอะไรของพวกมันถูกคัดลอกมาที่โทรศัพท์</string>
-    <string name="nm_coding_no_computer">ไม่มีคอมพิวเตอร์ที่มีเอเจนต์เขียนโค้ดออนไลน์อยู่ รัน nanoMuse บนคอมพิวเตอร์ที่ติดตั้ง Cursor, Codex หรือ Claude Code ไว้ โดยลงชื่อเข้าใช้ด้วยบัญชีนี้</string>
+    <string name="nm_coding_intro">Cursor, Codex และ Claude Code บนคอมพิวเตอร์ของคุณ.</string>
+    <string name="nm_coding_no_computer">ไม่มีคอมพิวเตอร์ที่มีเอเจนต์เขียนโค้ดออนไลน์อยู่ รัน nanoMuse บนคอมพิวเตอร์ที่ติดตั้ง Cursor, Codex หรือ Claude Code ไว้ โดยลงชื่อเข้าใช้ด้วยบัญชีนี้.</string>
     <string name="nm_coding_account_hint">โทรศัพท์เครื่องนี้ลงชื่อเข้าใช้เป็น %1$s คอมพิวเตอร์ต้องใช้บัญชีเดียวกัน</string>
     <string name="nm_coding_refresh">รีเฟรช</string>
     <string name="nm_coding_all">ทั้งหมด</string>
@@ -973,7 +973,7 @@
     <string name="nm_cloud_tokens_line">%1$s โทเค็นทั้งหมด · %2$s วันนี้</string>
     <string name="nm_cloud_notice_title">ฟรี โอเพนซอร์ส ไม่แสวงหากำไร</string>
     <string name="nm_cloud_notice_closing">พบบั๊ก อยากได้ฟีเจอร์ หรือมีแพตช์ ที่เก็บโค้ดบน GitHub คือที่ที่ควรไป</string>
-    <string name="nm_cloud_notice">nanoMuse เป็นโครงการชุมชนโอเพนซอร์สที่ไม่แสวงหากำไร ฟรีตลอดไป โมเดลมาพร้อมโควตาฟรีที่ผู้พัฒนาออกค่าใช้จ่ายให้ หลังจากนั้นใช้คีย์ของคุณเอง ไม่มีการขายอะไร สิ่งที่รีเลย์เก็บไว้ระบุในนโยบายความเป็นส่วนตัว และ การตั้งค่า → การควบคุมข้อมูล เป็นของคุณ ลบบัญชีได้ทุกเมื่อที่ต้องการ</string>
+    <string name="nm_cloud_notice">nanoMuse เป็นโครงการชุมชนโอเพนซอร์สที่ไม่แสวงหากำไร ฟรีตลอดไป โมเดลมาพร้อมโควตาฟรีที่ผู้พัฒนาออกค่าใช้จ่ายให้ หลังจากนั้นใช้คีย์ของคุณเอง ไม่มีการขายอะไร สิ่งที่รีเลย์เก็บไว้ระบุในนโยบายความเป็นส่วนตัว และ การตั้งค่า → การควบคุมข้อมูล เป็นของคุณ ลบบัญชีได้ทุกเมื่อที่ต้องการ..</string>
 
     <!-- nanoMuse: devices on the hub -->
     <string name="nm_hub_channel">ข้อความจากอุปกรณ์ของคุณ</string>
@@ -1010,7 +1010,7 @@
     <string name="nm_devices_forget_sub">เอาอุปกรณ์นี้ออกจากรายการ มันจะกลับมาเมื่อลงชื่อเข้าใช้ด้วยบัญชีนี้อีกครั้ง</string>
     <string name="nm_devices_how">ในแชท แค่สั่งว่า: “บน Mac ของฉัน แสดงรายการโฟลเดอร์ดาวน์โหลด”, “บอก PC ของฉันให้บิลด์โปรเจกต์แล้วส่งล็อกมาให้” การอนุมัติแสดงบนโทรศัพท์เครื่องนี้</string>
     <string name="nm_run_on_title">เรียกใช้แชทบน</string>
-    <string name="nm_run_on_intro">ที่ที่เอเจนต์ทำงาน บนเซิร์ฟเวอร์ โทรศัพท์นี้แสดงเพียงบทสนทนา เทิร์นทำงานบนอุปกรณ์นั้น ซึ่งเป็นรันไทม์เดียวกับที่คอนโซลเว็บควบคุม และไฟล์ เชลล์ และเครื่องมือยังอยู่ที่นั่น</string>
+    <string name="nm_run_on_intro">ที่ที่เอเจนต์ทำงาน บนเซิร์ฟเวอร์ โทรศัพท์นี้แสดงเพียงบทสนทนา เทิร์นทำงานบนอุปกรณ์นั้น ซึ่งเป็นรันไทม์เดียวกับที่คอนโซลเว็บควบคุม และไฟล์ เชลล์ และเครื่องมือยังอยู่ที่นั่น..</string>
     <string name="nm_run_on_local">โทรศัพท์นี้</string>
     <string name="nm_run_on_local_sub">เอเจนต์ทำงานที่นี่ ด้วยไฟล์และแอปของโทรศัพท์นี้</string>
     <string name="nm_run_on_server">เซิร์ฟเวอร์</string>
@@ -1036,7 +1036,7 @@
 
     <!-- 0.1.32: Settings → Connectors: the services the agent can be let into (the desktop's catalogue) -->
     <string name="nm_connectors_title">ตัวเชื่อมต่อ</string>
-    <string name="nm_connectors_intro">ให้เอเจนต์เข้าถึงบริการที่คุณใช้ แต่ละตัวคือเซิร์ฟเวอร์ MCP ระยะไกลของผู้ให้บริการเอง ส่วนใหญ่ลงชื่อเข้าใช้ด้วยบัญชีที่คุณมีอยู่แล้ว บางตัวต้องใช้คีย์ บริการที่เชื่อมต่อแล้วคือรายการเซิร์ฟเวอร์ MCP ที่เอเจนต์ใช้ได้ในทุกแชท</string>
+    <string name="nm_connectors_intro">ให้เอเจนต์เข้าถึงบริการที่คุณใช้ แต่ละตัวคือเซิร์ฟเวอร์ MCP ระยะไกลของผู้ให้บริการเอง ส่วนใหญ่ลงชื่อเข้าใช้ด้วยบัญชีที่คุณมีอยู่แล้ว บางตัวต้องใช้คีย์ บริการที่เชื่อมต่อแล้วคือรายการเซิร์ฟเวอร์ MCP ที่เอเจนต์ใช้ได้ในทุกแชท..</string>
     <string name="nm_connectors_connected_n">เชื่อมต่อแล้ว %1$d รายการ</string>
     <string name="nm_connectors_manage">จัดการใน MCP</string>
     <string name="nm_connectors_connected">เชื่อมต่อแล้ว</string>
@@ -1067,7 +1067,7 @@
     <string name="nm_connectors_elsewhere_only">เชื่อมต่อแล้วบน %1$s ไม่อยู่ในแคตตาล็อกของโทรศัพท์เครื่องนี้ เพิ่มใต้ เซิร์ฟเวอร์ของคุณเอง หากต้องการใช้ที่นี่</string>
     <string name="nm_connectors_elsewhere_device">อุปกรณ์อื่น</string>
     <string name="nm_connectors_own_n">ของคุณเอง %1$d รายการ · เพิ่มด้วยที่อยู่ คำสั่ง หรือ JSON</string>
-    <string name="nm_connectors_how_client">%1$s ไม่ลงทะเบียนแอปให้เอง จึงต้องตั้งค่าสักครู่เพียงครั้งเดียว: สร้างแอป OAuth ของคุณเองในการตั้งค่านักพัฒนาของบริการ ใส่ที่อยู่ callback ด้านล่างให้แอป แล้ววาง client ID ของแอปที่นี่ (และ secret ถ้ามี) ทั้งสองอย่างอยู่บนโทรศัพท์เครื่องนี้</string>
+    <string name="nm_connectors_how_client">%1$s ไม่ลงทะเบียนแอปให้เอง จึงต้องตั้งค่าสักครู่เพียงครั้งเดียว.</string>
     <string name="nm_connectors_client_developer">เปิดการตั้งค่านักพัฒนาของ %1$s</string>
     <string name="nm_connectors_client_redirect">ที่อยู่ callback (redirect) สำหรับแอป แตะเพื่อคัดลอก:</string>
     <string name="nm_connectors_client_copy">คัดลอก</string>
@@ -1153,7 +1153,7 @@
     <string name="nm_network_test_fail">เข้าถึง %1$s ผ่านพร็อกซีไม่ได้: %2$s</string>
     <string name="nm_network_test_status">HTTP %1$d</string>
     <string name="nm_network_invalid">กรอกโฮสต์และพอร์ตระหว่าง 1 ถึง 65535</string>
-    <string name="nm_network_proxy_caption">เฉพาะคำขอไปยังผู้ให้บริการที่คุณเพิ่มด้วยคีย์ของตัวเองและแผน ChatGPT เท่านั้นที่ผ่านพร็อกซี nanoMuse Cloud คอมพิวเตอร์ของคุณ และเครือข่ายท้องถิ่นไม่ผ่านเลย เก็บไว้ในโทรศัพท์เครื่องนี้เท่านั้น</string>
+    <string name="nm_network_proxy_caption">เฉพาะคำขอไปยังผู้ให้บริการที่คุณเพิ่มด้วยคีย์ของตัวเองและแผน ChatGPT เท่านั้นที่ผ่านพร็อกซี nanoMuse Cloud คอมพิวเตอร์ของคุณ และเครือข่ายท้องถิ่นไม่ผ่านเลย เก็บไว้ในโทรศัพท์เครื่องนี้เท่านั้น..</string>
     <string name="nm_network_hosts_caption">ผ่านพร็อกซี: %1$s</string>
     <string name="nm_ways_title_day">โควตาฟรีส่วนของวันนี้หมดแล้ว</string>
     <string name="nm_ways_day_sub">จะกลับมาในวันใหม่ วิธีด้านล่างใช้ได้ตอนนี้เลย</string>
@@ -1181,7 +1181,7 @@
     <string name="nm_models_cloud_off_sub">ปิดอยู่: จะไม่มีอะไรทำงานบน nanoMuse Cloud เว้นแต่คุณแตะ \"ใช้ nanoMuse Cloud ครั้งนี้\" คุณยังคงลงชื่อเข้าใช้อยู่เพื่อการซิงค์และอุปกรณ์ของคุณ</string>
     <string name="nm_models_cloud_off_refused">เพิ่มผู้ให้บริการของคุณเองก่อน เมื่อปิด nanoMuse Cloud แล้วจะไม่มีอะไรอื่นตอบได้</string>
     <string name="nm_chat_no_model">ตอนนี้ไม่มีโมเดลที่ตอบได้ เลือกสักตัวใน การตั้งค่า › โมเดล</string>
-    <string name="nm_cloud_provider_no_delete">ผู้ให้บริการนี้คือบัญชี nanoMuse Cloud ของคุณ ปิดสวิตช์ด้านบนเพื่อเลิกใช้โมเดลของมัน หากต้องการออกจากระบบ ให้เปิด การตั้งค่า › nanoMuse Cloud</string>
+    <string name="nm_cloud_provider_no_delete">ผู้ให้บริการนี้คือบัญชี nanoMuse Cloud ของคุณ ปิดสวิตช์ด้านบนเพื่อเลิกใช้โมเดลของมัน หากต้องการออกจากระบบ ให้เปิด การตั้งค่า › nanoMuse Cloud.</string>
     <string name="nm_welcome_own_key">ใช้คีย์ API ของตัวเองแทน</string>
     <string name="nm_useit_title">ใช้ทำอะไร</string>
     <string name="nm_useit_body_signed_out">เลือกว่าคีย์นี้จะรับผิดชอบอะไร</string>
@@ -1212,7 +1212,7 @@
     <string name="nm_a11y_not_liked">ยังไม่ถูกใจ</string>
     <string name="nm_a11y_post_details">รายละเอียดโพสต์</string>
     <string name="nm_claude_sign_in_unavailable">บิลด์นี้ใช้การลงชื่อเข้าใช้ด้วย Claude ไม่ได้ ให้เพิ่ม Anthropic ด้วยคีย์ API แทน</string>
-    <string name="nm_oauth_rescue_hint">ถ้าเบราว์เซอร์แสดงหน้าข้อผิดพลาดที่ localhost แสดงว่าพร็อกซีหรือ VPN ในเครื่องดักการเรียกกลับไว้ ให้เพิ่ม localhost ในรายการยกเว้นของมัน หรือคัดลอกที่อยู่ของหน้านั้นมาวางที่นี่</string>
+    <string name="nm_oauth_rescue_hint">ถ้าเบราว์เซอร์แสดงหน้าข้อผิดพลาดที่ localhost แสดงว่าพร็อกซีหรือ VPN ในเครื่องดักการเรียกกลับไว้ ให้เพิ่ม localhost ในรายการยกเว้นของมัน หรือคัดลอกที่อยู่ของหน้านั้นมาวางที่นี่..</string>
     <string name="nm_oauth_rescue_placeholder">วางที่อยู่ที่นี่</string>
     <string name="nm_oauth_rescue_continue">ดำเนินการต่อ</string>
     <string name="nm_oauth_rescue_no_code">ที่อยู่นี้ไม่มีรหัสลงชื่อเข้าใช้</string>
@@ -1227,10 +1227,10 @@
     <!-- nanoMuse: backup choices and the headless run (#560, #561) -->
     <string name="nm_backup_chat_files">ไฟล์ในแชท</string>
     <string name="nm_backup_chat_files_on">ไฟล์แนบ ไฟล์ถ่ายโอน และไฟล์พื้นที่ทำงานทุกไฟล์ไปพร้อมกับข้อความ</string>
-    <string name="nm_backup_chat_files_off">เฉพาะข้อความ ไฟล์จะถูกระบุไว้แต่ไม่ถูกนำไปด้วย การกู้คืนจะนำแชทกลับมาโดยไม่มีไฟล์ แพ็กเกจจึงเล็กพอสำหรับเซิร์ฟเวอร์ที่ปฏิเสธการอัปโหลดขนาดใหญ่</string>
-    <string name="nm_backup_hint_too_large">เซิร์ฟเวอร์ปฏิเสธแพ็กเกจเพราะขนาด ส่วนใหญ่เป็นขีดจำกัดการอัปโหลดของเซิร์ฟเวอร์ (nginx: client_max_body_size) ให้เพิ่มขีดจำกัด หรือสำรองแชทโดยไม่รวมไฟล์</string>
+    <string name="nm_backup_chat_files_off">เฉพาะข้อความ ไฟล์จะถูกระบุไว้แต่ไม่ถูกนำไปด้วย การกู้คืนจะนำแชทกลับมาโดยไม่มีไฟล์ แพ็กเกจจึงเล็กพอสำหรับเซิร์ฟเวอร์ที่ปฏิเสธการอัปโหลดขนาดใหญ่.</string>
+    <string name="nm_backup_hint_too_large">เซิร์ฟเวอร์ปฏิเสธแพ็กเกจเพราะขนาด ส่วนใหญ่เป็นขีดจำกัดการอัปโหลดของเซิร์ฟเวอร์ (nginx.</string>
     <string name="nm_backup_delivery_failed">ส่งไม่สำเร็จ</string>
-    <string name="nm_backup_run_needs_passphrase">เปิดการเข้ารหัสอยู่ และต้องพิมพ์รหัสผ่านในหน้าสำรองข้อมูล การเรียกจากเชลล์ขอรหัสไม่ได้ ให้เริ่มสำรองข้อมูลจากหน้านั้น หรือปิดการเข้ารหัสที่นั่น</string>
+    <string name="nm_backup_run_needs_passphrase">เปิดการเข้ารหัสอยู่ และต้องพิมพ์รหัสผ่านในหน้าสำรองข้อมูล การเรียกจากเชลล์ขอรหัสไม่ได้ ให้เริ่มสำรองข้อมูลจากหน้านั้น หรือปิดการเข้ารหัสที่นั่น.</string>
     <string name="nm_backup_run_started">เริ่มสำรองข้อมูลจากเชลล์แล้ว</string>
 
     <!-- The line under the typing dots while the model has not said anything yet -->
@@ -1513,7 +1513,7 @@
     <string name="nm_safety_unattended">ไม่ต้องเฝ้าดู</string>
     <string name="nm_safety_cautious_detail">ยืนยันการดำเนินการที่ละเอียดอ่อนและการติดตั้งซอฟต์แวร์</string>
     <string name="nm_safety_balanced_detail">ใช้กฎและสิทธิ์ที่บันทึกไว้ตามปกติ</string>
-    <string name="nm_safety_unattended_detail">ทำงานทั่วไปบนเครื่องโดยไม่ถามยืนยัน แม้ทำเป็นครั้งแรก ขั้นตอนจำเป็นอย่างการลงชื่อเข้าใช้ในเบราว์เซอร์หรือข้อมูลที่ขาดยังจะถามคุณ สิทธิ์ระบบและการดำเนินการที่ได้รับการปกป้องยังต้องได้รับอนุญาตแยกต่างหาก</string>
+    <string name="nm_safety_unattended_detail">ทำงานทั่วไปบนเครื่องโดยไม่ถามยืนยัน แม้ทำเป็นครั้งแรก ขั้นตอนจำเป็นอย่างการลงชื่อเข้าใช้ในเบราว์เซอร์หรือข้อมูลที่ขาดยังจะถามคุณ สิทธิ์ระบบและการดำเนินการที่ได้รับการปกป้องยังต้องได้รับอนุญาตแยกต่างหาก..</string>
     <string name="nm_safety_unattended_upgrade">ยังใช้การตั้งค่าเดิมอยู่ เลือก «ไม่ต้องเฝ้าดู» เพื่อเริ่มทำงานใหม่บนเครื่องโดยไม่ถามยืนยัน</string>
     <string name="nm_risk_decline_reason">เหตุผลที่ปฏิเสธ (ไม่บังคับ)</string>
     <string name="nm_risk_previous_decline">เหตุผลก่อนหน้า: %1$s</string>
@@ -1542,7 +1542,7 @@
     <string name="nm_voice_input_button_title">ปุ่มป้อนข้อมูลด้วยเสียงในตัว</string>
     <string name="nm_voice_input_button_sub">ปิดไว้เป็นค่าเริ่มต้น ใช้การป้อนด้วยเสียงของแป้นพิมพ์ หรือเปิดเพื่อให้แสดงแผงเสียงในตัวในช่องข้อความ</string>
     <string name="nm_psync_title">ซิงก์ผู้ให้บริการ API ระหว่างอุปกรณ์ของฉัน</string>
-    <string name="nm_psync_caption">ที่อยู่ API รายชื่อโมเดล และคีย์ของคุณจะถูกเข้ารหัสด้วย AES-256-GCM บน nanoMuse Cloud เพื่อให้ทุกอุปกรณ์ที่ลงชื่อเข้าใช้ใช้งานร่วมกันได้ ที่อยู่ loopback ในเครื่องและการเข้าสู่ระบบผ่าน OAuth จะอยู่เฉพาะในอุปกรณ์นี้</string>
+    <string name="nm_psync_caption">ที่อยู่ API รายชื่อโมเดล และคีย์ของคุณจะถูกเข้ารหัสด้วย AES-256-GCM บน nanoMuse Cloud เพื่อให้ทุกอุปกรณ์ที่ลงชื่อเข้าใช้ใช้งานร่วมกันได้ ที่อยู่ loopback ในเครื่องและการเข้าสู่ระบบผ่าน OAuth จะอยู่เฉพาะในอุปกรณ์นี้..</string>
     <string name="nm_psync_sign_in">ลงชื่อเข้าใช้เพื่อซิงก์</string>
     <string name="nm_psync_kept">ซิงก์แล้ว %1$d รายการ</string>
     <string name="nm_psync_on_toast">เปิดแล้ว กำลังซิงก์ผู้ให้บริการ API ของคุณ</string>

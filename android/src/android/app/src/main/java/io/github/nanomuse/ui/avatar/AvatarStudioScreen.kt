@@ -498,6 +498,8 @@ fun AvatarStudioScreen(onBack: () -> Unit, onOpenSoul: () -> Unit, onOpenMediaMo
                                     AgentMood.ERROR -> R.string.nm_avatar_mood_error
                                 }),
                                 modifier = Modifier.weight(1f),
+                                fontSize = 14.sp,
+                                color = MaterialTheme.colorScheme.onSurface,
                             )
                             TextButton(onClick = { clipChooser.choose(state) }) {
                                 Text(stringResource(if (ownMoods.containsKey(state)) R.string.nm_own_clip_replace else R.string.nm_own_clip_choose))

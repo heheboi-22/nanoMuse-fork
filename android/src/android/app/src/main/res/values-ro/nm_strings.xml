@@ -22,7 +22,7 @@
     <string name="nm_star_action">Dă o stea pe GitHub</string>
     <string name="nm_star_later">Nu acum</string>
     <string name="nm_star_done">Am dat deja steaua</string>
-    <string name="nm_star_signed_in">Bine ai venit. nanoMuse este gratuit, open source și nonprofit: un agent personal pentru oricine îl rulează. Dacă asta înseamnă ceva pentru tine, o stea pe GitHub este felul în care următoarea persoană îl găsește.</string>
+    <string name="nm_star_signed_in">Bine ai venit. nanoMuse este gratuit, open source și nonprofit: un agent personal pentru oricine îl rulează.</string>
     <plurals name="nm_star_tasks">
         <item quantity="one">O sarcină încheiată. Dacă nanoMuse a ajutat, o stea pe GitHub le spune celor care îl construiesc că a făcut-o.</item>
         <item quantity="few">%1$d sarcini încheiate. Dacă nanoMuse e util, o stea pe GitHub ajută următoarea persoană să-l găsească.</item>
@@ -37,7 +37,7 @@
     </plurals>
     <string name="nm_star_goal_done">Obiectiv atins. Dacă nanoMuse te-a ajutat să ajungi aici, o stea pe GitHub le spune celor care îl construiesc.</string>
     <string name="nm_star_new_look">O față nouă, desenată pentru tine. Dacă îți place direcția în care merge nanoMuse, o stea pe GitHub ajută mai mulți oameni să-l găsească.</string>
-    <string name="nm_star_exhausted">Creditul gratuit s-a epuizat. Mulțumim că ai ajuns până aici. Dacă nanoMuse a meritat-o, o stea pe GitHub ține proiectul la vedere pentru următoarea persoană.</string>
+    <string name="nm_star_exhausted">Creditul gratuit s-a epuizat. Mulțumim că ai ajuns până aici.</string>
     <string name="nm_chat_menu_rename">Redenumește chatul</string>
 
     <!-- Foreground-service notification title while no tool is running -->
@@ -45,7 +45,7 @@
 
     <!-- First conversation: the scripted opening (see io.github.nanomuse.onboarding) -->
     <string name="nm_intro_hello">Bună, sunt nanoMuse, asistentul care trăiește pe telefonul tău. Lasă-mă să-ți iau câteva lucruri de pe cap.</string>
-    <string name="nm_intro_how_i_work">Câteva lucruri despre cum lucrez:\n\n- Am propriul computer (un sandbox Linux și un browser), așa că pot rula comenzi, deschide site-uri și completa formulare.\n- Pot citi și organiza fișierele și fotografiile pe care mi le pui la dispoziție și pot avea grijă de mementouri și de sarcinile programate.\n- Înainte de orice pas care contează, te întreb mai întâi.\n- Totul rulează pe acest telefon. Mesajele tale ajung la modelul pe care l-ai configurat; cu nanoMuse Cloud, această conversație te urmează și pe celelalte dispozitive; se poate opri din Controlul datelor.</string>
+    <string name="nm_intro_how_i_work">Câteva lucruri despre cum lucrez:</string>
     <string name="nm_intro_ask_name">Înainte să începem, cum să-ți spun?</string>
 
     <!-- First conversation: the name chooser -->
@@ -207,7 +207,7 @@
     <string name="nm_grants_revoke">Revocă</string>
     <string name="nm_grants_revoke_confirm">Revoci această aprobare? Data viitoare când apare, vei fi întrebat din nou.</string>
     <string name="nm_risk_remember_money">Memorează și rulează data viitoare în %1$s</string>
-    <string name="nm_risk_remember_money_note">Confirmat cu blocarea ecranului. Plățile din această aplicație sau de pe acest site vor rula apoi fără card de aprobare; apar primele sub Setări → Permisiuni, de unde le poți revoca oricând.</string>
+    <string name="nm_risk_remember_money_note">Confirmat cu blocarea ecranului. Plățile din această aplicație sau de pe acest site vor rula apoi fără card de aprobare.</string>
     <string name="nm_risk_remember_money_needs_lock">Ca să memorezi plăți, setează mai întâi o blocare a ecranului (Setări → Securitate): memorarea uneia se confirmă cu ea.</string>
     <string name="nm_risk_lock_title">Confirmă că ești tu</string>
     <string name="nm_risk_lock_subtitle">nanoMuse va memora aprobările de plată pentru %1$s și le va rula fără să întrebe.</string>
@@ -215,7 +215,7 @@
     <string name="nm_risk_tier_highest">Rulează fără să întrebe · plăți</string>
     <string name="nm_risk_tier_confirm">Memorate de pe card · ștergere și trimitere</string>
     <string name="nm_risk_tier_notice">Rulează, apoi te anunță · instalări</string>
-    <string name="nm_grants_footer_tiers">Grupate după cât contează. Plățile vin primele: acelea rulează fără card, doar în aplicația sau pe site-ul confirmat cu blocarea ecranului. Ștergerea și trimiterea au fost memorate de pe card cu „Permite întotdeauna pentru …”. Instalările nu întreabă niciodată; ești anunțat după. Atinge orice rând pentru a-l revoca; data viitoare când apare vei fi întrebat din nou.</string>
+    <string name="nm_grants_footer_tiers">Grupate după cât contează. Plățile vin primele: acelea rulează fără card, doar în aplicația sau pe site-ul confirmat cu blocarea ecranului.</string>
 
     <!-- 0.1.5: feed -->
     <string name="nm_tab_feed">Flux</string>
@@ -224,7 +224,7 @@
     <string name="nm_feed_prompt">Scrie fluxul de azi.</string>
     <string name="nm_feed_default_preferences">Construiește-mi un flux despre ce mă interesează. Scurt și direct, ușor de parcurs, fără clickbait.</string>
     <string name="nm_feed_intro_title">Despre flux</string>
-    <string name="nm_feed_intro_desc">Postări scurte pe care agentul tău le scrie pentru tine din ce își amintește: fișierele de memorie, jurnalul ultimei săptămâni, obiectivele tale. Propoziția de mai jos ghidează fiecare postare de acum înainte; o poți edita oricând.</string>
+    <string name="nm_feed_intro_desc">Postări scurte pe care agentul tău le scrie pentru tine din ce își amintește.</string>
     <string name="nm_feed_edit">Editează</string>
     <string name="nm_feed_got_it">Am înțeles</string>
     <string name="nm_feed_save">Salvează</string>
@@ -248,7 +248,7 @@
     <string name="nm_feed_type_memory">Amintire</string>
     <string name="nm_feed_type_note">Notă</string>
     <string name="nm_feed_empty_title">Nimic în flux încă</string>
-    <string name="nm_feed_empty_body">La %1$s, fluxul caută legături între obiectivele tale și notițele recente. Dacă găsește ceva util, aici apare o ciornă, o listă de verificare sau o întrebare.</string>
+    <string name="nm_feed_empty_body">La %1$s, fluxul caută legături între obiectivele tale și notițele recente.</string>
     <string name="nm_feed_nothing_new">Nu este nimic nou de pregătit momentan.</string>
     <string name="nm_feed_empty_how_title">Ghidează-l cu o propoziție</string>
     <string name="nm_feed_empty_how_body">Atinge butonul de reglaje din dreapta sus ca să-mi spui ce vrei mai mult, să oprești rutina zilnică sau să mă pui să scriu prima zi acum.</string>
@@ -280,13 +280,13 @@
     <string name="nm_sysfiles_sort_recent">Modificate recent</string>
     <string name="nm_sysfiles_sort_toggle">Schimbă ordinea</string>
     <string name="nm_sysfiles_open_memory">Deschide memoria</string>
-    <string name="nm_sysfiles_footer">Aceste fișiere sunt ale agentului: cine este, ce știe despre tine, ce își amintește, ce scrie pentru tine și când se trezește. Stau în memoria telefonului; agentul le citește și le editează din shell-ul lui sub /var/minis/memory, iar tu poți edita orice aici.</string>
+    <string name="nm_sysfiles_footer">Aceste fișiere sunt ale agentului: cine este, ce știe despre tine, ce își amintește, ce scrie pentru tine și când se trezește.</string>
     <string name="nm_sysfile_about_lead">Despre acest fișier.</string>
-    <string name="nm_sysfile_about_soul">Aceasta este persona agentului: valorile și obiceiurile pe care încearcă să le respecte în fiecare conversație, numele lui și stilul în care răspunde. Pornește de la un șablon livrat cu nanoMuse; agentul îl poate rafina în timp și îți spune când o face. Îl poți edita oricând. Această notă nu face parte din fișier.</string>
-    <string name="nm_sysfile_about_user">Agentul ține acest fișier ca notițe de lucru despre tine: numele tău, cum vrei să ți se adreseze, fusul tău orar și contextul de care are nevoie ca să fie util, de exemplu la ce lucrezi. Îl completează în timp din conversațiile voastre și îl citește la începutul fiecăreia. Reflectă înțelegerea actuală a agentului, așa că poate fi incomplet sau depășit. Poți edita orice aici, iar agentul va urma ce scrii. Această notă nu face parte din fișier.</string>
-    <string name="nm_sysfile_about_memory">Notițe durabile pe care agentul le păstrează de la o conversație la alta: lucrurile care merită reținute, cu cuvintele lui, plus tot ce ai importat de la alt asistent. Jurnalul zi cu zi stă alături, în dosarul de memorie. Citit la începutul fiecărei conversații când memoria e pornită. Această notă nu face parte din fișier.</string>
-    <string name="nm_sysfile_about_feed">Un paragraf care ghidează fluxul: ce vrei mai mult, ce să sară, cât de lungi să fie postările. Rutina zilnică a fluxului îl citește înainte de a scrie. Această notă nu face parte din fișier.</string>
-    <string name="nm_sysfile_about_heartbeat">Când se trezește agentul de unul singur: fiecare rutină și fiecare verificare de obiectiv, cu programul ei și cum a mers ultima rulare. Generat din rutine, deci aici e doar pentru citire; schimbă-le din Obiective → Rutine. Această notă nu face parte din fișier.</string>
+    <string name="nm_sysfile_about_soul">Aceasta este persona agentului: valorile și obiceiurile pe care încearcă să le respecte în fiecare conversație, numele lui și stilul în care răspunde.</string>
+    <string name="nm_sysfile_about_user">Agentul ține acest fișier ca notițe de lucru despre tine.</string>
+    <string name="nm_sysfile_about_memory">Notițe durabile pe care agentul le păstrează de la o conversație la alta.</string>
+    <string name="nm_sysfile_about_feed">Un paragraf care ghidează fluxul: ce vrei mai mult, ce să sară, cât de lungi să fie postările.</string>
+    <string name="nm_sysfile_about_heartbeat">Când se trezește agentul de unul singur: fiecare rutină și fiecare verificare de obiectiv, cu programul ei și cum a mers ultima rulare.</string>
     <string name="nm_sysfile_edit">Editează</string>
     <string name="nm_sysfile_copy">Copiază conținutul</string>
     <string name="nm_sysfile_share">Partajează</string>
@@ -304,7 +304,7 @@
 
     <!-- 0.1.5: memory import -->
     <string name="nm_import_title">Importă memoria</string>
-    <string name="nm_import_intro">Adu ce știe deja alt asistent despre tine. Cere-i cu promptul de mai jos, lipește răspunsul lui aici, iar el se adaugă în GLOBAL.md sub „Importat”, de unde agentul tău îl citește la începutul fiecărei conversații.</string>
+    <string name="nm_import_intro">Adu ce știe deja alt asistent despre tine. Cere-i cu promptul de mai jos, lipește răspunsul lui aici, iar el se adaugă în GLOBAL.md sub „Importat”, de unde agentul tău îl citește la începutul fiecărei conversații...</string>
     <string name="nm_import_step1">Întreabă-ți celălalt asistent</string>
     <string name="nm_import_step2">Lipește răspunsul lui</string>
     <string name="nm_import_prompt">Te rog adună tot ce îți amintești despre mine într-o listă concisă de puncte: cine sunt, cum vreau să mi te adresezi, unde locuiesc și fusul meu orar, ce fac, la ce lucrez acum, preferințele și obiceiurile mele și orice ți s-a spus să faci întotdeauna sau niciodată. Text simplu, fără titluri, fără secrete sau parole.</string>
@@ -343,7 +343,7 @@
     <string name="nm_avatar_moods_partial">%1$d din %2$d stări desenate; restul folosesc imaginea principală.</string>
     <string name="nm_avatar_retry">Reîncearcă</string>
     <string name="nm_avatar_describe_title">Descrie o față nouă</string>
-    <string name="nm_avatar_describe_body">O propoziție e de ajuns: ce este, ce poartă, ce stare transmite. Alege un stil, iar modelul tău de imagine desenează patru variante din care să alegi.</string>
+    <string name="nm_avatar_describe_body">O propoziție e de ajuns: ce este, ce poartă, ce stare transmite.</string>
     <string name="nm_avatar_preset_moss_name">Curierul de mușchi</string>
     <string name="nm_avatar_preset_moss_description">un curier mic acoperit cu mușchi, cu urechi ca frunzele și o geantă simplă din pânză</string>
     <string name="nm_avatar_preset_tide_name">Meșterul mareelor</string>
@@ -372,10 +372,10 @@
     <string name="nm_avatar_pick_body">Poți desena încă patru oricând; cele vechi se păstrează până atunci.</string>
     <string name="nm_avatar_use_this">Folosește-o pe aceasta</string>
     <string name="nm_avatar_use_this_hint">Stările (lucrează, așteaptă, gata, ups) se desenează din ea în continuare, în fundal.</string>
-    <string name="nm_avatar_footer">Imaginile stau în spațiul propriu al aplicației pe acest telefon, pe care niciun manager de fișiere nu îl poate deschide. „Salvează în galerie” din meniu copiază fața, stările ei și clipurile în Pictures și Movies sub nanoMuse/avatar. Fiecare față costă cinci imagini de la furnizorul tău: una aleasă de tine plus patru stări.</string>
+    <string name="nm_avatar_footer">Imaginile stau în spațiul propriu al aplicației pe acest telefon, pe care niciun manager de fișiere nu îl poate deschide.</string>
     <string name="nm_own_clip_title">Clipul tău</string>
-    <string name="nm_own_clip_body">Un videoclip scurt al tău rulează ca față în repaus, iar celelalte stări îl folosesc și ele. MP4 sau MOV cu video H.264, cel mult 15 secunde și 30 MB; rulează fără sunet, în buclă.</string>
-    <string name="nm_own_clip_on">Clipul tău este activ și rulează pentru fiecare stare; acolo unde se arată o imagine statică rămân imaginile desenate. „Fața implicită” îl elimină.</string>
+    <string name="nm_own_clip_body">Un videoclip scurt al tău rulează ca față în repaus, iar celelalte stări îl folosesc și ele.</string>
+    <string name="nm_own_clip_on">Clipul tău este activ și rulează pentru fiecare stare; acolo unde se arată o imagine statică rămân imaginile desenate.</string>
     <string name="nm_own_clip_local">Clipul rămâne pe acest telefon. Nu este încărcat în nanoMuse Cloud și nu este sincronizat cu celelalte dispozitive ale tale.</string>
     <string name="nm_own_clip_choose">Alege un clip</string>
     <string name="nm_own_clip_replace">Înlocuiește clipul</string>
@@ -420,15 +420,15 @@
     <string name="nm_version_failed">Nu s-a putut verifica, atinge pentru a reîncerca</string>
     <string name="nm_appearance_section_home">Acasă</string>
     <string name="nm_appearance_header_model_title">Arată modelul sub nume</string>
-    <string name="nm_appearance_header_model_footer">Muse arată doar numele. Pornește asta ca să vezi grupul de modele și furnizor · model dedesubt; atinge-le pentru a comuta. Oprit, modelul e sub ••• → Model și în Setări.</string>
+    <string name="nm_appearance_header_model_footer">Muse arată doar numele. Pornește asta ca să vezi grupul de modele și furnizor · model dedesubt; atinge-le pentru a comuta.</string>
     <string name="nm_appearance_section_chat">Conversație</string>
     <string name="nm_appearance_steps_title">Arată pașii agentului</string>
-    <string name="nm_appearance_steps_footer">Oprit, chatul păstrează doar răspunsurile, iar rândul de sub față spune ce face agentul chiar acum. Pornit, fiecare pas apare în chat: fiecare unealtă folosită, raționamentul lui și o bară deasupra câmpului de scris care deschide detaliile pasului.</string>
+    <string name="nm_appearance_steps_footer">Oprit, chatul păstrează doar răspunsurile, iar rândul de sub față spune ce face agentul chiar acum.</string>
     <string name="nm_chat_menu_model">Model</string>
     <string name="nm_model_switched">S-a trecut la %1$s pentru această conversație</string>
     <string name="nm_model_switched_sticky">S-a trecut la %1$s; îl folosesc și conversațiile noi</string>
     <string name="nm_picker_more_models">Mai multe modele pe contul tău</string>
-    <string name="nm_picker_more_models_note">Nu sunt în meniu, dar le poți folosi cu contul tău; facturate ca modelul cel mai apropiat din meniu. Ecranul e citit cu unul dintre ele doar când îl alegi.</string>
+    <string name="nm_picker_more_models_note">Nu sunt în meniu, dar le poți folosi cu contul tău; facturate ca modelul cel mai apropiat din meniu.</string>
     <string name="nm_attach_commands">Comenzi</string>
     <string name="nm_composer_placeholder">Mesaj</string>
 
@@ -495,15 +495,15 @@
 
     <!-- 0.1.10 · Motion -->
     <string name="nm_media_title">Modele de imagine și video</string>
-    <string name="nm_media_intro">Trei modele, fiecare ales separat: modelul de chat cu care vorbești, un model de imagine pentru avatar și imagini, un model video care pune avatarul în mișcare. O singură cheie Alibaba Cloud Model Studio le acoperă pe toate trei.</string>
+    <string name="nm_media_intro">Trei modele, fiecare ales separat: modelul de chat cu care vorbești, un model de imagine pentru avatar și imagini, un model video care pune avatarul în mișcare.</string>
     <string name="nm_media_section_chat">Model de chat</string>
     <string name="nm_media_chat_footer">Grupul de modele implicit. Fiecare conversație, fluxul și rutinele zilnice rulează pe el.</string>
     <string name="nm_media_section_image">Model de imagine</string>
-    <string name="nm_media_image_footer">Schimbările de avatar, cele patru candidate și pozele, plus orice imagine ceri în chat. Lista e ce raportează furnizorul tău pentru această cheie, filtrată la modelele care desenează. Alibaba Cloud Model Studio: qwen-image-3.0 (desenează și pozează; ¥0.18 pe imagine) sau nivelul Pro. OpenAI: gpt-image-1. Merge orice furnizor cu endpointul de imagini OpenAI.</string>
+    <string name="nm_media_image_footer">Schimbările de avatar, cele patru candidate și pozele, plus orice imagine ceri în chat.</string>
     <string name="nm_media_image_off">Până e setat unul, avatarul nu poate fi schimbat și nu se pot desena imagini. Agentul îți va spune dacă ceri.</string>
     <string name="nm_media_need_model">Scrie un nume de model mai jos</string>
     <string name="nm_media_section_video">Model video</string>
-    <string name="nm_media_video_footer">Pune avatarul în mișcare (un clip scurt în buclă pentru fiecare stare) și face orice clip ceri. Alibaba Cloud Model Studio: wan2.2-i2v-flash (recomandat, ¥0.10 pe secundă la 480P), alt model Wan sau MiniMax/MiniMax-H3; lista arată modelele pe care le poate folosi această cheie, fiecare activat o dată pe fișa modelului din consola Model Studio. Facturat pe secundă de video; un avatar înseamnă patru clipuri de câteva secunde.</string>
+    <string name="nm_media_video_footer">Pune avatarul în mișcare (un clip scurt în buclă pentru fiecare stare) și face orice clip ceri.</string>
     <string name="nm_media_video_off">Opțional. Fără unul, avatarul stă nemișcat și nu se pot face clipuri.</string>
     <string name="nm_media_video_off_option">Fără model video</string>
     <string name="nm_media_not_set">Nesetat</string>
@@ -531,9 +531,9 @@
     <string name="nm_hands_on">Pornit</string>
     <string name="nm_hands_off">Oprit</string>
     <string name="nm_hands_this_phone">acest telefon</string>
-    <string name="nm_hands_intro">Pentru aplicațiile fără API, folosește telefonul așa cum o faci tu: o captură de ecran, apoi atingeri, tastare și glisări. Abilitățile, comenzile și browserul vin primele; ecranul e ultima soluție. Oprit până îl pornești.</string>
+    <string name="nm_hands_intro">Pentru aplicațiile fără API, folosește telefonul așa cum o faci tu: o captură de ecran, apoi atingeri, tastare și glisări.</string>
     <string name="nm_hands_switch">Lasă agentul să folosească ecranul</string>
-    <string name="nm_hands_switch_footer">Cât lucrează, o capsulă în partea de sus a ecranului arată fiecare pas și un buton Stop. Autentificările, parolele și codurile îți rămân întotdeauna ție.</string>
+    <string name="nm_hands_switch_footer">Cât lucrează, o capsulă în partea de sus a ecranului arată fiecare pas și un buton Stop.</string>
     <string name="nm_hands_preview_show">Arată</string>
     <string name="nm_hands_preview_hide">Ascunde</string>
     <string name="nm_hands_preview_pause">Pauză</string>
@@ -544,8 +544,8 @@
     <string name="nm_hands_preview_wait">Se așteaptă ecranul din fundal</string>
     <string name="nm_hands_wireless_title">Configurarea ecranului în fundal</string>
     <string name="nm_hands_wireless_settings">Deschide setările telefonului</string>
-    <string name="nm_hands_wireless_prepare">Conectează telefonul la Wi-Fi și activează depanarea wireless din opțiunile pentru dezvoltatori. Dacă sunt ascunse, atinge de șapte ori numărul versiunii în Despre telefon.</string>
-    <string name="nm_hands_wireless_pair_help">În Depanare wireless, alege asocierea unui dispozitiv cu un cod. Lasă dialogul deschis pe ecranul divizat și introdu aici portul și codul din șase cifre.</string>
+    <string name="nm_hands_wireless_prepare">Conectează telefonul la Wi-Fi și activează depanarea wireless din opțiunile pentru dezvoltatori.</string>
+    <string name="nm_hands_wireless_pair_help">În Depanare wireless, alege asocierea unui dispozitiv cu un cod.</string>
     <string name="nm_hands_wireless_connect_help">Introdu portul de după cele două puncte de pe pagina principală de depanare wireless. Dialogul de asociere arată un alt port.</string>
     <string name="nm_hands_wireless_auto_port">Lasă câmpul gol pentru a căuta portul pe acest telefon.</string>
     <string name="nm_hands_wireless_code">Cod de asociere din șase cifre</string>
@@ -555,16 +555,16 @@
     <string name="nm_hands_wireless_pair_error">Asocierea a eșuat. Solicită un cod nou și verifică portul.</string>
     <string name="nm_hands_wireless_connect_error">Conectarea a eșuat. Verifică depanarea wireless și portul de pe pagina principală.</string>
     <string name="nm_hands_wireless_notification">Introdu codul printr-o notificare</string>
-    <string name="nm_hands_wireless_notification_help">Deschide codul de asociere în setările sistemului și răspunde aici cu cele șase cifre. Pentru a specifica portul, scrie-l înaintea codului și separă-le printr-un spațiu.</string>
+    <string name="nm_hands_wireless_notification_help">Deschide codul de asociere în setările sistemului și răspunde aici cu cele șase cifre.</string>
     <string name="nm_hands_wireless_notification_disabled">Notificările nu sunt disponibile. Permite-le în Setări sau introdu codul aici pe ecranul divizat.</string>
     <string name="nm_hands_wireless_notification_again">Nu s-a primit un cod valid. Solicită altă notificare sau introdu codul aici.</string>
     <string name="nm_hands_wireless_forget">Uită această asociere</string>
     <string name="nm_hands_wireless_forget_hint">Cheia salvată va fi eliminată din nanoMuse. Poți elimina nanoMuse și din lista dispozitivelor asociate din Depanare wireless.</string>
     <string name="nm_hands_wireless_forget_error">Asocierea nu a putut fi eliminată. Încearcă din nou.</string>
     <string name="nm_hands_background_screen">Ecran în fundal</string>
-    <string name="nm_hands_background_detail">Asistentul folosește o aplicație compatibilă pe un ecran separat, iar tu poți folosi în continuare telefonul. Sarcina se oprește dacă trebuie să preiei controlul.</string>
+    <string name="nm_hands_background_detail">Asistentul folosește o aplicație compatibilă pe un ecran separat, iar tu poți folosi în continuare telefonul.</string>
     <string name="nm_hands_background_unsupported">Necesită Android 14 sau o versiune ulterioară și un telefon care poate deschide aplicații pe un ecran secundar.</string>
-    <string name="nm_hands_background_input_rejected">Android nu a putut trimite comenzi aplicației din fundal. Verifică permisiunile de introducere prin depanare sau preia controlul pe telefon.</string>
+    <string name="nm_hands_background_input_rejected">Android nu a putut trimite comenzi aplicației din fundal.</string>
     <string name="nm_hands_background_protected">Acest ecran necesită intervenția ta. Deschide aplicația.</string>
     <string name="nm_hands_background_secret">Deschide aplicația și introdu personal informațiile confidențiale.</string>
     <string name="nm_hands_status_off">Oprit; agentul îți va spune când o sarcină are nevoie de ecran</string>
@@ -573,7 +573,7 @@
     <string name="nm_hands_status_working">Lucrează pe ecran acum</string>
     <string name="nm_hands_stop_run">Oprește ce face</string>
     <string name="nm_hands_section_needs">De ce are nevoie</string>
-    <string name="nm_hands_needs_footer">Serviciul de accesibilitate face captura de ecran și execută gesturile; nu citește conținutul ecranului. Afișarea peste alte aplicații e pentru capsulă.</string>
+    <string name="nm_hands_needs_footer">Serviciul de accesibilitate face captura de ecran și execută gesturile; nu citește conținutul ecranului.</string>
     <string name="nm_hands_need_a11y">Serviciu de accesibilitate</string>
     <string name="nm_hands_need_a11y_fix">Pornește nanoMuse sub Aplicații instalate în setările de accesibilitate</string>
     <string name="nm_hands_need_overlay">Afișare peste alte aplicații</string>
@@ -587,7 +587,7 @@
     <string name="nm_hands_need_ok">Gata</string>
     <string name="nm_hands_need_set_up">Configurează</string>
     <string name="nm_hands_section_model">Modelul mâinilor</string>
-    <string name="nm_hands_model_footer">Fiecare pas trimite o captură de ecran acestui model; e o setare separată de modelul de chat. Modelele de viziune mai mici sunt potrivite aici și costă mai puțin. Un model din catalogul extins al Cloud-ului e folosit doar când îl alegi.</string>
+    <string name="nm_hands_model_footer">Fiecare pas trimite o captură de ecran acestui model; e o setare separată de modelul de chat.</string>
     <string name="nm_hands_why_chosen">ales aici</string>
     <string name="nm_hands_why_default">implicitul mâinilor sub propria ta cheie</string>
     <string name="nm_hands_why_chat">modelul de chat ales de tine</string>
@@ -644,7 +644,7 @@
     <!-- Reach (0.1.13): the phone drives your computer -->
     <string name="nm_pc_title">Computere</string>
     <string name="nm_pc_none_short">Niciunul</string>
-    <string name="nm_pc_intro">Spui aici, se face pe computerul tău: o comandă, un fișier, o pagină în browserul lui, o privire pe ecranul lui sau o sarcină întreagă pentru nanoMuse de acolo. Telefonul conduce computerul, niciodată invers; fiecare aprobare se decide mai întâi aici.</string>
+    <string name="nm_pc_intro">Spui aici, se face pe computerul tău: o comandă, un fișier, o pagină în browserul lui, o privire pe ecranul lui sau o sarcină întreagă pentru nanoMuse de acolo.</string>
     <string name="nm_pc_hub_title">Calea simplă: nanoMuse Desktop, același cont</string>
     <string name="nm_pc_hub_body">Instalează nanoMuse Desktop pe computer și conectează-te cu contul acestui telefon; apare sub Cont → Dispozitive în câteva secunde.</string>
     <string name="nm_pc_hub_download">Descarcă nanoMuse Desktop</string>
@@ -652,7 +652,7 @@
     <string name="nm_pc_section_paired">Computere pe acest cont</string>
     <string name="nm_pc_none">Niciun computer încă</string>
     <string name="nm_pc_none_footer">Până când un computer se conectează cu acest cont, agentul îți va spune când o sarcină ține de computerul tău.</string>
-    <string name="nm_pc_paired_footer">Atinge un computer ca să verifici dacă răspunde. Un computer care lipsește aici s-a conectat cel mai adesea cu alt cont; indicația de mai sus e cea de folosit.</string>
+    <string name="nm_pc_paired_footer">Atinge un computer ca să verifici dacă răspunde. Un computer care lipsește aici s-a conectat cel mai adesea cu alt cont.</string>
     <string name="nm_pc_last_seen">văzut %1$s</string>
     <string name="nm_pc_offline">offline</string>
     <string name="nm_pc_online">online</string>
@@ -666,11 +666,11 @@
     <string name="nm_risk_desc_on_computer">Pe computerul „%1$s”, nu pe acest telefon.</string>
     <string name="nm_risk_preview_computer">Comandă pe computer</string>
     <string name="nm_risk_title_device">Permiți ca „%1$s” să opereze acest telefon?</string>
-    <string name="nm_risk_desc_device">„%1$s”, alt dispozitiv din contul tău, vrea să %2$s pe acest telefon. Ce anume e afișat mai jos. „Întotdeauna” lasă acel dispozitiv să facă astfel de lucruri aici fără să întrebe; retrage asta sub Permisiuni.</string>
+    <string name="nm_risk_desc_device">„%1$s”, alt dispozitiv din contul tău, vrea să %2$s pe acest telefon.</string>
     <string name="nm_risk_preview_device">Ce a cerut dispozitivul</string>
     <string name="nm_risk_title_scheduled">Permiți ca %1$s să facă acest pas pe „%2$s”?</string>
-    <string name="nm_risk_desc_scheduled">Sarcina programată „%1$s” rulează pe „%2$s” și așteaptă răspunsul tău. Pasul rulează acolo, nu pe acest telefon.</string>
-    <string name="nm_risk_desc_scheduled_app">Sarcina programată „%1$s” rulează pe „%2$s” și vrea să acționeze în %3$s. Așteaptă răspunsul tău; pasul rulează acolo, nu pe acest telefon.</string>
+    <string name="nm_risk_desc_scheduled">Sarcina programată „%1$s” rulează pe „%2$s” și așteaptă răspunsul tău.</string>
+    <string name="nm_risk_desc_scheduled_app">Sarcina programată „%1$s” rulează pe „%2$s” și vrea să acționeze în %3$s.</string>
     <string name="nm_risk_preview_scheduled">Pasul de pe computer</string>
     <string name="nm_risk_allow_task">Mereu în această sarcină</string>
     <string name="nm_risk_task_remembered_toast">Păstrat pe „%1$s”: această sarcină nu mai întreabă acolo. Revocă din Setări → Permisiuni pe acel computer.</string>
@@ -685,11 +685,11 @@
     <!-- nanoMuse: the first-run pages -->
     <string name="nm_welcome_tagline">Un agent personal open source pentru fiecare dispozitiv pe care îl ai.</string>
     <string name="nm_welcome_email">Conectează-te (gratuit)</string>
-    <string name="nm_welcome_fine_print">Un singur cont îți ține dispozitivele împreună și poartă utilizarea gratuită a modelului; nu se percepe nimic. Propria cheie API poate fi adăugată imediat după.</string>
+    <string name="nm_welcome_fine_print">Un singur cont îți ține dispozitivele împreună și poartă utilizarea gratuită a modelului; nu se percepe nimic.</string>
     <string name="nm_setup_source_title">Care model răspunde?</string>
     <string name="nm_setup_source_sub">Contul tău aduce deja unul. Poți adăuga și propria cheie API și poți comuta oricând.</string>
     <string name="nm_setup_source_cloud">Folosește modelul nanoMuse Cloud</string>
-    <string name="nm_setup_source_cloud_sub">DeepSeek pentru chat și Qwen pentru mâini, cu un credit gratuit per cont plătit de dezvoltator. Nimic de configurat.</string>
+    <string name="nm_setup_source_cloud_sub">DeepSeek pentru chat și Qwen pentru mâini, cu un credit gratuit per cont plătit de dezvoltator.</string>
     <string name="nm_setup_source_own_sub">OpenAI, Anthropic, DeepSeek, Bailian și alte endpointuri compatibile OpenAI. Cheia rămâne pe acest telefon.</string>
     <string name="nm_setup_source_fine_print">Cele două nu concurează: modelul Cloud rămâne disponibil, iar fiecare grup de modele își alege propriul.</string>
     <string name="nm_setup_password_title">Setează o parolă</string>
@@ -702,9 +702,9 @@
     <string name="nm_welcome_feat_hands_sub">Rezervă trenul, comandă masa, caută ceva într-o aplicație; tu privești și îl poți opri oricând</string>
     <string name="nm_welcome_feat_reach">Acces: computerele tale, de aici</string>
     <string name="nm_welcome_feat_reach_sub">Instalează nanoMuse Desktop pe un Mac, un Windows sau un Linux, conectează-te cu același cont și dă-i de lucru de pe telefon</string>
-    <string name="nm_welcome_notice">nanoMuse este un proiect comunitar open source, nonprofit: gratuit, pentru totdeauna. Modelul vine cu un credit gratuit plătit de dezvoltator; după aceea, propria ta cheie. Nimic nu se vinde; ce păstrează relay-ul e în politica de confidențialitate, iar Setări → Controlul datelor e al tău.</string>
+    <string name="nm_welcome_notice">nanoMuse este un proiect comunitar open source, nonprofit: gratuit, pentru totdeauna.</string>
     <string name="nm_welcome_hands_title">Lasă-l să-ți folosească telefonul</string>
-    <string name="nm_welcome_hands_sub">Cu două permisiuni poate deschide aplicații, atinge și tasta pentru tine. O capsulă cu fiecare pas și un buton Stop rămâne pe ecran; autentificările, parolele și codurile sunt întotdeauna ale tale.</string>
+    <string name="nm_welcome_hands_sub">Cu două permisiuni poate deschide aplicații, atinge și tasta pentru tine.</string>
     <string name="nm_welcome_hands_turn_on">Pornește</string>
     <string name="nm_welcome_skip">Sari peste deocamdată</string>
     <string name="nm_welcome_hands_fine_print">Tot restul merge și fără ele. Le găsești sub Setări → Mâini oricând le vrei.</string>
@@ -731,17 +731,17 @@
     <string name="nm_cloud_server_now">Server: %1$s</string>
     <string name="nm_cloud_server_ok">%1$s a răspuns: relay %2$s.</string>
     <string name="nm_cloud_server_bad_url">Introdu adresa relay-ului, de exemplu https://relay.example.org.</string>
-    <string name="nm_cloud_server_https">Folosește https pentru un server din afara propriei rețele. http e în regulă pentru o adresă privată (10.x, 192.168.x, 172.16-31.x, localhost, un nume .local sau .ts.net).</string>
+    <string name="nm_cloud_server_https">Folosește https pentru un server din afara propriei rețele.</string>
     <string name="nm_lan_only_https">http:// necriptat funcționează doar pentru adrese din propria rețea (10.x, 172.16-31.x, 192.168.x, nume .local); folosește https:// pentru %1$s.</string>
     <string name="nm_cloud_server_unreachable">Niciun relay nu a răspuns la %1$s. Verifică adresa și dacă relay-ul rulează.</string>
     <string name="nm_cloud_server_default">Înapoi la nanoMuse Cloud</string>
     <string name="nm_cloud_server_row">Server</string>
     <string name="nm_cloud_server_change">Schimbă</string>
-    <string name="nm_cloud_server_change_confirm">Cheia acestui telefon aparține serverului actual. Deconectează-te mai întâi aici, apoi conectează-te la celălalt server din ecranul de conectare.</string>
+    <string name="nm_cloud_server_change_confirm">Cheia acestui telefon aparține serverului actual. Deconectează-te mai întâi aici, apoi conectează-te la celălalt server din ecranul de conectare..</string>
 
     <!-- Text-message codes: said on the sign-in screen before asking, and for the relay's phone_region answer -->
     <string name="nm_cloud_sms_region">Codurile prin SMS ajung doar la numere din China continentală. Folosește în schimb o adresă de e-mail.</string>
-    <string name="nm_cloud_fine_print">Relay-ul păstrează un id de cont, un identificator mascat, contoare de utilizare și numele și aspectul agentului tău; ce altceva, și ce poți opri tu, e în politica de confidențialitate.</string>
+    <string name="nm_cloud_fine_print">Relay-ul păstrează un id de cont, un identificator mascat, contoare de utilizare și numele și aspectul agentului tău.</string>
     <string name="nm_cloud_not_signed_in">Neconectat</string>
     <string name="nm_cloud_not_signed_in_sub">Conectează-te cu un număr de telefon sau un e-mail pentru un credit gratuit. Furnizorii tăi rămân așa cum sunt.</string>
     <string name="nm_cloud_sign_in">Conectează-te</string>
@@ -755,7 +755,7 @@
     <string name="nm_cloud_used_today_open">Azi %1$s</string>
     <string name="nm_cloud_refresh">Actualizează soldul</string>
     <string name="nm_cloud_refreshing">Se actualizează…</string>
-    <string name="nm_cloud_how_it_works">nanoMuse Cloud e un furnizor obișnuit în această aplicație: modelele lui sunt listate sub Furnizori și pot fi combinate cu ale tale într-un grup de modele.</string>
+    <string name="nm_cloud_how_it_works">nanoMuse Cloud e un furnizor obișnuit în această aplicație.</string>
     <string name="nm_cloud_open_provider">Setările furnizorului</string>
     <string name="nm_cloud_sign_out">Deconectează-te</string>
     <string name="nm_cloud_sign_out_sub">Cheia acestui telefon e revocată și furnizorul Cloud e eliminat; creditul rămâne la contul tău.</string>
@@ -773,9 +773,9 @@
     <string name="nm_cloud_err_account_deleted">Acest cont a fost șters. Conectează-te din nou ca să începi unul nou.</string>
     <string name="nm_cloud_err_out_of_tokens">Creditul s-a epuizat.</string>
     <string name="nm_cloud_err_daily_cap">Cota de tokenuri de azi s-a epuizat; revine mâine.</string>
-    <string name="nm_cloud_err_allowance">Creditul gratuit s-a epuizat. Invită un prieten (+¥%1$s pentru fiecare dintre voi) sau adaugă propria cheie sub Setări → Furnizori; Alibaba Cloud Bailian e varianta rapidă.</string>
-    <string name="nm_cloud_err_allowance_abroad">Creditul gratuit s-a epuizat. Invită un prieten (+¥%1$s pentru fiecare dintre voi) sau adaugă propria cheie sub Setări → Furnizori; OpenRouter e varianta rapidă: un cont, o cheie, plată după consum.</string>
-    <string name="nm_cloud_warn_line">Creditul gratuit e aproape epuizat: ¥%1$s din ¥%2$s rămași. Invită un prieten (+¥%3$s pentru fiecare dintre voi) sau adaugă propria cheie, ambele sub Cont.</string>
+    <string name="nm_cloud_err_allowance">Creditul gratuit s-a epuizat. Invită un prieten (+¥%1$s pentru fiecare dintre voi) sau adaugă propria cheie sub Setări → Furnizori.</string>
+    <string name="nm_cloud_err_allowance_abroad">Creditul gratuit s-a epuizat. Invită un prieten (+¥%1$s pentru fiecare dintre voi) sau adaugă propria cheie sub Setări → Furnizori.</string>
+    <string name="nm_cloud_warn_line">Creditul gratuit e aproape epuizat: ¥%1$s din ¥%2$s rămași.</string>
     <string name="nm_cloud_err_rate_limited">Prea multe cereri deodată. O clipă, te rog.</string>
     <string name="nm_cloud_err_unreachable">Nu s-a putut contacta nanoMuse Cloud. Verifică conexiunea.</string>
     <string name="nm_cloud_err_generic">Ceva n-a mers.</string>
@@ -787,17 +787,17 @@
     <string name="nm_cloud_err_password_short">Parola are nevoie de cel puțin 8 caractere.</string>
     <string name="nm_cloud_err_password_weak">Parola e prea ușor de ghicit.</string>
     <string name="nm_cloud_err_signup_closed">Înscrierile sunt oprite pe acest relay deocamdată. Un cont care există deja se poate conecta în continuare.</string>
-    <string name="nm_cloud_err_domain_limited">Adresele din acel domeniu au atins azi limita de înscrieri pe acest relay. Încearcă mâine sau folosește altă adresă.</string>
+    <string name="nm_cloud_err_domain_limited">Adresele din acel domeniu au atins azi limita de înscrieri pe acest relay.</string>
     <string name="nm_cloud_err_channel_unsupported">Acest relay nu trimite coduri la acest tip de adresă. Folosește celălalt tip (e-mail sau număr de telefon) sau conectează-te cu parola.</string>
     <string name="nm_cloud_err_too_large">Mesajul acesta e prea mare pentru model. Scurtează-l, renunță la câteva atașamente sau începe o conversație nouă.</string>
-    <string name="nm_cloud_err_content_rejected">Verificarea de conținut a furnizorului modelului a respins această cerere. Încearcă alte cuvinte sau, dacă se repetă, începe o conversație nouă: cuvintele respinse pot fi mai devreme în conversație.</string>
+    <string name="nm_cloud_err_content_rejected">Verificarea de conținut a furnizorului modelului a respins această cerere.</string>
     <string name="nm_cloud_err_provider_busy">Furnizorul modelului e ocupat acum. Reîncearcă peste puțin timp.</string>
     <string name="nm_cloud_err_provider_busy_wait">Furnizorul modelului e ocupat acum. Reîncearcă peste %1$s.</string>
     <string name="nm_cloud_err_model_not_offered">nanoMuse Cloud nu mai oferă acest model. Alege altul din Setări → nanoMuse Cloud.</string>
     <string name="nm_cloud_err_relay_down">nanoMuse Cloud nu a răspuns. Reîncearcă peste puțin timp.</string>
-    <string name="nm_cloud_err_allowance_paused">Creditul gratuit e oprit pe acest relay deocamdată, nu epuizat. Adaugă o cheie proprie sau conectează-te cu un abonament pe care îl plătești deja, din Setări → nanoMuse Cloud. Conectarea, dispozitivele și ce a rămas stau așa cum sunt.</string>
+    <string name="nm_cloud_err_allowance_paused">Creditul gratuit e oprit pe acest relay deocamdată, nu epuizat.</string>
     <string name="nm_cloud_err_service_paused">nanoMuse Cloud e oprit de operator deocamdată; conectarea și datele tale sunt păstrate. Reîncearcă mai târziu.</string>
-    <string name="nm_cloud_err_sync_paused">Sincronizarea conversațiilor e oprită pe acest relay deocamdată; ce e stocat se păstrează, iar dispozitivele tale merg mai departe pe cont propriu.</string>
+    <string name="nm_cloud_err_sync_paused">Sincronizarea conversațiilor e oprită pe acest relay deocamdată.</string>
     <string name="nm_cloud_err_hub_paused">Legătura între dispozitive e oprită pe acest relay deocamdată; fiecare dispozitiv merge mai departe pe cont propriu.</string>
     <string name="nm_refusal_relay_says">Relay-ul spune: %1$s</string>
     <string name="nm_refusal_new_chat">Conversație nouă</string>
@@ -815,7 +815,7 @@
     <string name="nm_cloud_password_new">Parolă nouă (8 caractere sau mai multe)</string>
     <string name="nm_cloud_password_confirm">Repetă parola nouă</string>
     <string name="nm_cloud_password_mismatch">Cele două parole diferă.</string>
-    <string name="nm_cloud_password_why">Cu o parolă te poți conecta pe alt dispozitiv fără să aștepți un cod. Imediat după o conectare cu cod, parola actuală poate fi lăsată goală.</string>
+    <string name="nm_cloud_password_why">Cu o parolă te poți conecta pe alt dispozitiv fără să aștepți un cod.</string>
     <string name="nm_cloud_password_remove">Elimină parola</string>
     <string name="nm_cloud_password_saved">Parolă salvată.</string>
     <string name="nm_cloud_password_removed">Parolă eliminată.</string>
@@ -854,7 +854,7 @@
     <string name="nm_ways_sub">Două căi mai departe; conectarea și dispozitivele tale merg oricum.</string>
     <string name="nm_ways_key_title">Folosește propria cheie de model</string>
     <string name="nm_ways_key_guide">Ghid pas cu pas</string>
-    <string name="nm_ways_region_cn">Întâi Alibaba Cloud Bailian: o cheie acoperă chatul, ecranul, imaginile și clipurile și înregistrează conturi din China continentală. Fiecare furnizor de mai jos spune ce acoperă.</string>
+    <string name="nm_ways_region_cn">Întâi Alibaba Cloud Bailian: o cheie acoperă chatul, ecranul, imaginile și clipurile și înregistrează conturi din China continentală.</string>
     <string name="nm_ways_region_global">Întâi OpenRouter sau OpenAI: o cheie, cele mai multe modele, plată după consum. Fiecare furnizor de mai jos spune ce acoperă.</string>
     <string name="nm_ways_add">Adaugă</string>
     <string name="nm_ways_add_named">Adaugă %1$s</string>
@@ -863,8 +863,8 @@
     <string name="nm_ways_more">Mai mulți furnizori</string>
     <string name="nm_ways_less">Mai puțini furnizori</string>
     <string name="nm_ways_sub_title">Un abonament pe care îl plătești deja</string>
-    <string name="nm_ways_sub_body">Un plan ChatGPT, Claude sau Kimi se poate conecta aici în locul unei chei. Acoperă chatul și ecranul, nu imaginile sau clipurile.</string>
-    <string name="nm_ways_chatgpt_note">Termenii OpenAI acoperă folosirea unui plan ChatGPT doar în propriul Codex al OpenAI; altor aplicații li s-a tăiat acest acces înainte (OpenCode, ianuarie 2026). Dacă nu mai merge, o cheie API merge.</string>
+    <string name="nm_ways_sub_body">Un plan ChatGPT, Claude sau Kimi se poate conecta aici în locul unei chei.</string>
+    <string name="nm_ways_chatgpt_note">Termenii OpenAI acoperă folosirea unui plan ChatGPT doar în propriul Codex al OpenAI.</string>
     <string name="nm_cap_chat">chat</string>
     <string name="nm_cap_screen">ecran</string>
     <string name="nm_cap_pictures">imagini</string>
@@ -882,8 +882,8 @@
     <string name="nm_cloud_ev_contribute_default">Controlul datelor: pornit pentru conturile noi</string>
     <string name="nm_data_title">Controlul datelor</string>
     <string name="nm_data_improve">Ajută la îmbunătățirea modelelor AI nanoMuse</string>
-    <string name="nm_data_why">Cât e pornit, textul acestor conversații (ce ai scris, ce a răspuns modelul și uneltele pe care a ales să le apeleze) intră și în setul de antrenare al modelului deschis al comunității: fără memoria ta sau SOUL (promptul de sistem), fără ce au returnat uneltele, fără imagini și fără cine ești. Oprit, nimic în plus nu mai intră; înregistrarea în sine rămâne până o ștergi. Schimburile cu propria ta cheie sunt în înregistrare, niciodată în setul de antrenare.</string>
-    <string name="nm_data_record_why">nanoMuse Cloud păstrează întreg fiecare schimb al conversațiilor tale cu modelele sale ca înregistrare a contului tău: ce a plecat spre model, ce a răspuns, uneltele și ce au returnat, imaginile ca fișiere. De la aplicația 1.0.7 intră și schimburile la care s-a răspuns cu propria ta cheie. Sunt datele tale: doar dispozitivele tale și cine ține relay-ul le pot citi.</string>
+    <string name="nm_data_why">Cât e pornit, textul acestor conversații (ce ai scris, ce a răspuns modelul și uneltele pe care a ales să le apeleze) intră și în setul de antrenare al modelului deschis al comunității..</string>
+    <string name="nm_data_record_why">nanoMuse Cloud păstrează întreg fiecare schimb al conversațiilor tale cu modelele sale ca înregistrare a contului tău.</string>
     <string name="nm_data_record_held">Înregistrarea ține %1$d schimburi ale acestui cont (%2$d cu propriile tale chei), cu %3$d imagini.</string>
     <string name="nm_data_record_empty">Înregistrarea nu ține încă nimic din acest cont.</string>
     <string name="nm_data_record_keep_days">Acest relay păstrează un schimb %1$d zile.</string>
@@ -894,7 +894,7 @@
     <string name="nm_data_on_toast">Pornit. Îl poți opri de aici oricând.</string>
     <string name="nm_data_off_toast">Oprit. Nimic în plus nu mai intră în setul de antrenare.</string>
     <string name="nm_data_delete">Șterge înregistrarea și conversațiile păstrate</string>
-    <string name="nm_data_delete_sub">Elimină înregistrarea conversațiilor acestui cont și fiecare schimb de antrenare păstrat din ea, fie că întrerupătorul e acum pornit sau oprit. Oprirea întrerupătorului păstrează ce s-a păstrat până ștergi aici.</string>
+    <string name="nm_data_delete_sub">Elimină înregistrarea conversațiilor acestui cont și fiecare schimb de antrenare păstrat din ea, fie că întrerupătorul e acum pornit sau oprit.</string>
     <string name="nm_data_delete_confirm">Înregistrarea conversațiilor tale și schimburile de antrenare păstrate sunt eliminate de pe server. Nu se poate anula.</string>
     <string name="nm_data_deleted">Șters: %1$d schimburi din înregistrare, %2$d fișiere, %3$d schimburi de antrenare.</string>
     <string name="nm_data_sign_in">Conectează-te la nanoMuse Cloud pentru a-l folosi.</string>
@@ -935,17 +935,17 @@
     <string name="nm_cloud_ev_upstream_error">Furnizorul modelului a returnat o eroare</string>
     <string name="nm_cloud_sign_out_here">Deconectează-te pe acest telefon</string>
     <string name="nm_cloud_sign_out_everywhere">Deconectează-te de peste tot</string>
-    <string name="nm_cloud_sign_out_everywhere_confirm">Fiecare dispozitiv conectat la acest cont își pierde cheia, inclusiv acest telefon. Contul rămâne; te poți conecta din nou oricând.</string>
+    <string name="nm_cloud_sign_out_everywhere_confirm">Fiecare dispozitiv conectat la acest cont își pierde cheia, inclusiv acest telefon.</string>
     <string name="nm_cloud_delete_account">Șterge contul</string>
-    <string name="nm_cloud_delete_account_confirm">Contul, conectările, utilizarea și istoricul lui sunt șterse de pe relay, iar conversațiile, memoria, fluxul, obiectivele și chipul acestui cont sunt eliminate de pe acest telefon. Nu se poate anula.</string>
+    <string name="nm_cloud_delete_account_confirm">Contul, conectările, utilizarea și istoricul lui sunt șterse de pe relay, iar conversațiile, memoria, fluxul, obiectivele și chipul acestui cont sunt eliminate de pe acest telefon...</string>
     <string name="nm_cloud_keep_chats">Păstrează conversațiile acestui cont pe acest dispozitiv</string>
-    <string name="nm_cloud_keep_chats_sub">Oprit: conversațiile, memoria, fluxul, obiectivele și chipul acestui cont sunt eliminate de pe acest telefon. Cu sincronizarea pornită, relay-ul păstrează conversațiile pentru următoarea conectare.</string>
+    <string name="nm_cloud_keep_chats_sub">Oprit: conversațiile, memoria, fluxul, obiectivele și chipul acestui cont sunt eliminate de pe acest telefon.</string>
     <string name="nm_cloud_sign_in_ended">Conectarea ta pe acest telefon s-a încheiat. Conectează-te din nou ca să continui; până atunci conversațiile tale rămân pe acest dispozitiv.</string>
 
     <!-- 0.1.20: the coding agents on the account's computers -->
     <string name="nm_coding_title">Agenți de programare</string>
-    <string name="nm_coding_intro">Cursor, Codex și Claude Code de pe computerele tale: sesiunile lor, ultimul lor răspuns și un mesaj către oricare dintre ei, de aici. Nimic de-al lor nu e copiat pe telefon.</string>
-    <string name="nm_coding_no_computer">Niciun computer cu un agent de programare nu e online. Rulează nanoMuse pe computerul unde e instalat Cursor, Codex sau Claude Code, conectat cu acest cont.</string>
+    <string name="nm_coding_intro">Cursor, Codex și Claude Code de pe computerele tale: sesiunile lor, ultimul lor răspuns și un mesaj către oricare dintre ei, de aici.</string>
+    <string name="nm_coding_no_computer">Niciun computer cu un agent de programare nu e online. Rulează nanoMuse pe computerul unde e instalat Cursor, Codex sau Claude Code, conectat cu acest cont..</string>
     <string name="nm_coding_account_hint">Acest telefon e conectat ca %1$s; computerul trebuie să folosească același cont.</string>
     <string name="nm_coding_refresh">Reîmprospătează</string>
     <string name="nm_coding_all">Toate</string>
@@ -979,7 +979,7 @@
     <string name="nm_cloud_tokens_line">%1$s tokenuri în total · %2$s azi</string>
     <string name="nm_cloud_notice_title">Gratuit, open source, nonprofit</string>
     <string name="nm_cloud_notice_closing">Ai găsit o eroare, vrei o funcție, ai un patch? Depozitul GitHub e locul potrivit.</string>
-    <string name="nm_cloud_notice">nanoMuse este un proiect comunitar open source, nonprofit: gratuit, pentru totdeauna. Modelul vine cu un credit gratuit plătit de dezvoltator; după aceea, propria ta cheie. Nimic nu se vinde; ce păstrează relay-ul e în politica de confidențialitate, iar Setări → Controlul datelor e al tău. Șterge contul oricând vrei.</string>
+    <string name="nm_cloud_notice">nanoMuse este un proiect comunitar open source, nonprofit: gratuit, pentru totdeauna.</string>
 
     <!-- nanoMuse: devices on the hub -->
     <string name="nm_hub_channel">Mesaje de la dispozitivele tale</string>
@@ -1000,9 +1000,9 @@
     <string name="nm_devices_title">Dispozitive</string>
     <string name="nm_devices_intro">Fiecare dispozitiv conectat la acest cont (acest telefon, computerele tale, consola web) le poate cere celorlalte lucruri, din orice rețea.</string>
     <string name="nm_devices_join">Accesibil de pe dispozitivele tale</string>
-    <string name="nm_devices_join_sub">Ține acest telefon conectat, ca celelalte dispozitive ale tale să-i poată cere lucruri. Cât e pornit, apare o notificare discretă.</string>
+    <string name="nm_devices_join_sub">Ține acest telefon conectat, ca celelalte dispozitive ale tale să-i poată cere lucruri.</string>
     <string name="nm_devices_remote_control">Lasă alte dispozitive să opereze acest telefon</string>
-    <string name="nm_devices_remote_control_sub">Shell, fișiere, ecran și sarcini pentru agentul acestui telefon. Oprit, acest telefon tot le vede pe celelalte și le poate opera.</string>
+    <string name="nm_devices_remote_control_sub">Shell, fișiere, ecran și sarcini pentru agentul acestui telefon.</string>
     <string name="nm_devices_name">Numele acestui telefon</string>
     <string name="nm_devices_connected">Conectat</string>
     <string name="nm_devices_connecting">Se conectează…</string>
@@ -1016,15 +1016,15 @@
     <string name="nm_devices_web_copied">Link copiat</string>
     <string name="nm_devices_forget">Uită</string>
     <string name="nm_devices_forget_sub">Scoate acest dispozitiv de pe listă. Revine data viitoare când se conectează cu acest cont.</string>
-    <string name="nm_devices_how">Într-o conversație, pur și simplu cere: „pe Mac-ul meu, listează dosarul de descărcări”, „spune-i PC-ului să construiască proiectul și să-mi trimită logul”. Aprobările apar pe acest telefon.</string>
+    <string name="nm_devices_how">Într-o conversație, pur și simplu cere: „pe Mac-ul meu, listează dosarul de descărcări”, „spune-i PC-ului să construiască proiectul și să-mi trimită logul”.</string>
     <string name="nm_run_on_title">Rulează chatul pe</string>
-    <string name="nm_run_on_intro">Unde lucrează agentul. Pe un server, acest telefon afișează doar conversația: tura rulează pe acel dispozitiv, același runtime pe care îl conduce consola web, iar fișierele, shellul și uneltele rămân acolo.</string>
+    <string name="nm_run_on_intro">Unde lucrează agentul. Pe un server, acest telefon afișează doar conversația.</string>
     <string name="nm_run_on_local">Acest telefon</string>
     <string name="nm_run_on_local_sub">Agentul rulează aici, cu fișierele și aplicațiile acestui telefon.</string>
     <string name="nm_run_on_server">Un server</string>
     <string name="nm_run_on_auto">Orice computer care este online</string>
     <string name="nm_run_on_none">Niciun alt dispozitiv al acestui cont nu poate prelua o tură</string>
-    <string name="nm_run_on_hint">Se aplică chatului principal. Un mesaj care începe cu @ merge în continuare la dispozitivul numit. Serverul trebuie să fie online; dacă nu este, tura este refuzată în loc să ruleze aici.</string>
+    <string name="nm_run_on_hint">Se aplică chatului principal. Un mesaj care începe cu @ merge în continuare la dispozitivul numit.</string>
 
     <!-- 0.1.21: hub and coding errors in words; the devices row when the relay refuses -->
     <string name="nm_hub_err_disconnected">Momentan nu există conexiune la hub.</string>
@@ -1044,7 +1044,7 @@
 
     <!-- 0.1.32: Settings → Connectors: the services the agent can be let into (the desktop's catalogue) -->
     <string name="nm_connectors_title">Conectori</string>
-    <string name="nm_connectors_intro">Lasă agentul în serviciile pe care le folosești. Fiecare e serverul MCP la distanță al furnizorului însuși; cele mai multe se conectează cu contul pe care îl ai deja, câteva cer o cheie. Un serviciu conectat e o intrare de server MCP pe care agentul o poate folosi în orice conversație.</string>
+    <string name="nm_connectors_intro">Lasă agentul în serviciile pe care le folosești. Fiecare e serverul MCP la distanță al furnizorului însuși.</string>
     <string name="nm_connectors_connected_n">%1$d conectate</string>
     <string name="nm_connectors_manage">Gestionează în MCP</string>
     <string name="nm_connectors_connected">Conectat</string>
@@ -1053,7 +1053,7 @@
     <string name="nm_connectors_sign_in">Conectează-te</string>
     <string name="nm_connectors_disconnect">Deconectează</string>
     <string name="nm_connectors_docs">Pagina furnizorului despre acest server</string>
-    <string name="nm_connectors_how_oauth">Se conectează cu contul tău %1$s în browser; nanoMuse se înregistrează singur la serviciu, așa că nu e nimic de tastat. Tokenul rămâne pe acest telefon.</string>
+    <string name="nm_connectors_how_oauth">Se conectează cu contul tău %1$s în browser; nanoMuse se înregistrează singur la serviciu, așa că nu e nimic de tastat.</string>
     <string name="nm_connectors_how_key">Are nevoie de o cheie de la serviciu: %1$s. E păstrată doar în intrarea MCP de pe acest telefon.</string>
     <string name="nm_connectors_how_none">Deschis tuturor; nu e nevoie de conectare.</string>
     <string name="nm_connectors_how_auto">Verifică mai întâi de ce are nevoie serverul: nimic, o conectare sau o cheie.</string>
@@ -1075,7 +1075,7 @@
     <string name="nm_connectors_elsewhere_only">Conectat pe %1$s. Nu e în catalogul acestui telefon; adaugă-l sub Serverele tale dacă ai nevoie de el aici.</string>
     <string name="nm_connectors_elsewhere_device">alt dispozitiv</string>
     <string name="nm_connectors_own_n">%1$d ale tale · adaugă după adresă, comandă sau JSON</string>
-    <string name="nm_connectors_how_client">%1$s nu înregistrează aplicații de unul singur, așa că asta cere un minut de configurare, o singură dată: creează o aplicație OAuth proprie în setările lui pentru dezvoltatori, dă-i adresa de callback de mai jos și lipește aici ID-ul de client al aplicației (și secretul, dacă există). Ambele rămân pe acest telefon.</string>
+    <string name="nm_connectors_how_client">%1$s nu înregistrează aplicații de unul singur, așa că asta cere un minut de configurare, o singură dată.</string>
     <string name="nm_connectors_client_developer">Deschide setările pentru dezvoltatori %1$s</string>
     <string name="nm_connectors_client_redirect">Adresa de callback (redirect) pentru aplicație, atinge pentru a copia:</string>
     <string name="nm_connectors_client_copy">Copiază</string>
@@ -1097,12 +1097,12 @@
 
     <!-- Conversation sync between the account's devices (contract C7) -->
     <string name="nm_sync_title">Sincronizează conversațiile între dispozitivele mele</string>
-    <string name="nm_sync_caption">Textul conversațiilor tale e păstrat pe nanoMuse Cloud, ca fiecare dispozitiv să arate aceleași conversații. Fișierele și imaginile rămân pe dispozitivul pe care au fost create.</string>
+    <string name="nm_sync_caption">Textul conversațiilor tale e păstrat pe nanoMuse Cloud, ca fiecare dispozitiv să arate aceleași conversații.</string>
     <string name="nm_sync_sign_in">Conectează-te pentru a sincroniza</string>
     <string name="nm_sync_on_toast">Pornit. Conversațiile acestui telefon se trimit.</string>
     <string name="nm_sync_off_toast">Oprit. Ce era păstrat a fost șters.</string>
     <string name="nm_sync_delete">Șterge conversațiile sincronizate</string>
-    <string name="nm_sync_delete_sub">Elimină textul conversațiilor tale de pe nanoMuse Cloud. Fiecare dispozitiv păstrează ce are deja; sincronizarea rămâne pornită.</string>
+    <string name="nm_sync_delete_sub">Elimină textul conversațiilor tale de pe nanoMuse Cloud.</string>
     <string name="nm_sync_delete_confirm">Conversațiile păstrate pe nanoMuse Cloud sunt eliminate. Conversațiile de pe dispozitivele tale rămân așa cum sunt.</string>
     <string name="nm_sync_deleted">Conversațiile sincronizate au fost șterse.</string>
     <string name="nm_sync_from">De la %1$s</string>
@@ -1110,7 +1110,7 @@
 
     <!-- Contract C9 (0.1.38): side chats stay local unless asked for; the device working on a line -->
     <string name="nm_sync_side_title">Sincronizează și conversațiile secundare</string>
-    <string name="nm_sync_side_sub">Oprit: conversațiile secundare rămân pe acest dispozitiv. Pornit: conversațiile secundare ale acestui dispozitiv merg în cont, iar cele ale celorlalte dispozitive vin aici.</string>
+    <string name="nm_sync_side_sub">Oprit: conversațiile secundare rămân pe acest dispozitiv.</string>
     <string name="nm_sync_working">%1$s se ocupă…</string>
     <string name="nm_sync_working_step">%1$s se ocupă: %2$s</string>
     <string name="nm_sync_waiting">%1$s te așteaptă</string>
@@ -1161,7 +1161,7 @@
     <string name="nm_network_test_fail">%1$s nu a putut fi atins prin proxy: %2$s</string>
     <string name="nm_network_test_status">HTTP %1$d</string>
     <string name="nm_network_invalid">Introdu o gazdă și un port între 1 și 65535.</string>
-    <string name="nm_network_proxy_caption">Doar cererile către furnizorii adăugați cu cheia ta și către planul ChatGPT trec prin el. nanoMuse Cloud, computerele tale și rețeaua locală, niciodată. Păstrat doar pe acest telefon.</string>
+    <string name="nm_network_proxy_caption">Doar cererile către furnizorii adăugați cu cheia ta și către planul ChatGPT trec prin el.</string>
     <string name="nm_network_hosts_caption">Trece prin proxy: %1$s</string>
     <string name="nm_ways_title_day">Partea de azi a creditului gratuit s-a epuizat.</string>
     <string name="nm_ways_day_sub">Revine cu ziua nouă; căile de mai jos funcționează acum.</string>
@@ -1172,7 +1172,7 @@
     <string name="nm_ways_devices">Dispozitive</string>
     <!-- 0.1.41 Choice: Settings → Models, the "Use it for" card, one turn on the Cloud -->
     <string name="nm_models_title">Modele</string>
-    <string name="nm_models_intro">Care model face ce. Fiecare rând deschide o listă de alegere; acolo apar nanoMuse Cloud și furnizorii adăugați de tine, cu modelele potrivite.</string>
+    <string name="nm_models_intro">Care model face ce. Fiecare rând deschide o listă de alegere.</string>
     <string name="nm_models_chat_title">Chat</string>
     <string name="nm_models_chat_sub">Modelul care vorbește cu tine.</string>
     <string name="nm_models_hands_title">Operarea ecranului</string>
@@ -1186,10 +1186,10 @@
     <string name="nm_models_media_more_sub">Scrie numele unui model, vezi ce se oprește fără fiecare model sau verifică din nou ce modele video poate folosi o cheie.</string>
     <string name="nm_models_cloud_switch">Folosește modelele nanoMuse Cloud</string>
     <string name="nm_models_cloud_on_sub">nanoMuse Cloud este una dintre sursele rândurilor de mai jos; ce rulează pe el se scade din cota ta.</string>
-    <string name="nm_models_cloud_off_sub">Oprit: nimic nu rulează pe nanoMuse Cloud decât dacă atingi \"Folosește nanoMuse Cloud de data asta\". Rămâi conectat pentru sincronizare și dispozitivele tale.</string>
+    <string name="nm_models_cloud_off_sub">Oprit: nimic nu rulează pe nanoMuse Cloud decât dacă atingi \"Folosește nanoMuse Cloud de data asta\".</string>
     <string name="nm_models_cloud_off_refused">Adaugă mai întâi un furnizor al tău; cu nanoMuse Cloud oprit, nimic altceva nu ar putea răspunde.</string>
     <string name="nm_chat_no_model">Niciun model nu poate răspunde acum. Alege unul în Setări › Modele.</string>
-    <string name="nm_cloud_provider_no_delete">Acest furnizor este contul tău nanoMuse Cloud. Oprește-l mai sus ca să nu-i mai folosești modelele; pentru deconectare, deschide Setări › nanoMuse Cloud.</string>
+    <string name="nm_cloud_provider_no_delete">Acest furnizor este contul tău nanoMuse Cloud. Oprește-l mai sus ca să nu-i mai folosești modelele.</string>
     <string name="nm_welcome_own_key">Folosește propria cheie API</string>
     <string name="nm_useit_title">La ce să o folosești</string>
     <string name="nm_useit_body_signed_out">Alege de ce să se ocupe această cheie.</string>
@@ -1220,7 +1220,7 @@
     <string name="nm_a11y_not_liked">Neapreciat</string>
     <string name="nm_a11y_post_details">Detaliile postării</string>
     <string name="nm_claude_sign_in_unavailable">Această versiune nu poate folosi autentificarea cu Claude. Adaugă Anthropic cu o cheie API.</string>
-    <string name="nm_oauth_rescue_hint">Dacă browserul arată o pagină de eroare la localhost, proxy-ul sau VPN-ul tău înghite răspunsul. Adaugă localhost în lista lui de excepții, sau copiază adresa paginii și lipește-o aici.</string>
+    <string name="nm_oauth_rescue_hint">Dacă browserul arată o pagină de eroare la localhost, proxy-ul sau VPN-ul tău înghite răspunsul.</string>
     <string name="nm_oauth_rescue_placeholder">Lipește adresa aici</string>
     <string name="nm_oauth_rescue_continue">Continuă</string>
     <string name="nm_oauth_rescue_no_code">Adresa aceea nu conține niciun cod de autentificare.</string>
@@ -1235,10 +1235,10 @@
     <!-- nanoMuse: backup choices and the headless run (#560, #561) -->
     <string name="nm_backup_chat_files">Fișierele din conversații</string>
     <string name="nm_backup_chat_files_on">Fiecare atașament, fișier descărcat și fișier din spațiul de lucru pleacă împreună cu mesajele.</string>
-    <string name="nm_backup_chat_files_off">Doar mesajele. Fișierele sunt listate, nu incluse; o restaurare aduce conversațiile înapoi fără ele. Ține pachetul mic pentru un server care refuză încărcările mari.</string>
-    <string name="nm_backup_hint_too_large">Serverul a refuzat pachetul din cauza mărimii. De cele mai multe ori este limita lui de încărcare (nginx: client_max_body_size); mărește-o sau salvează conversațiile fără fișiere.</string>
+    <string name="nm_backup_chat_files_off">Doar mesajele. Fișierele sunt listate, nu incluse; o restaurare aduce conversațiile înapoi fără ele.</string>
+    <string name="nm_backup_hint_too_large">Serverul a refuzat pachetul din cauza mărimii. De cele mai multe ori este limita lui de încărcare (nginx.</string>
     <string name="nm_backup_delivery_failed">Livrarea a eșuat.</string>
-    <string name="nm_backup_run_needs_passphrase">Criptarea este pornită, iar fraza de acces se introduce pe pagina Backup; o rulare din shell nu o poate cere. Pornește backupul din pagină sau oprește criptarea acolo.</string>
+    <string name="nm_backup_run_needs_passphrase">Criptarea este pornită, iar fraza de acces se introduce pe pagina Backup; o rulare din shell nu o poate cere.</string>
     <string name="nm_backup_run_started">Backup pornit din shell.</string>
 
     <!-- The line under the typing dots while the model has not said anything yet -->
@@ -1439,7 +1439,7 @@
     <string name="nm_hands_wireless_step_connect">Conectare automată</string>
     <string name="nm_hands_wireless_step_connect_body">După asociere, nanoMuse se conectează automat și pornește serviciul de ecran în fundal.</string>
     <string name="nm_hands_wireless_step_connect_brief">Se conectează automat după asociere</string>
-    <string name="nm_hands_wireless_auto_read">Așteaptă câteva secunde pe dialogul codului de asociere. nanoMuse citește codul și finalizează asocierea automat fără a părăsi ecranul.</string>
+    <string name="nm_hands_wireless_auto_read">Așteaptă câteva secunde pe dialogul codului de asociere.</string>
     <string name="nm_hands_wireless_auto_read_fallback">Dacă nu se întâmplă nimic după câteva secunde, trage bara de notificări și răspunde la „%1$s”.</string>
     <string name="nm_hands_wireless_guide_1">Atinge Asociază dispozitivul cu un cod de asociere</string>
     <string name="nm_hands_wireless_guide_2">Urmărește notificarea din partea de sus a ecranului</string>
@@ -1521,14 +1521,14 @@
     <string name="nm_safety_unattended">Nesupravegheat</string>
     <string name="nm_safety_cautious_detail">Confirmă acțiunile sensibile și instalarea de software.</string>
     <string name="nm_safety_balanced_detail">Folosește regulile obișnuite și permisiunile salvate.</string>
-    <string name="nm_safety_unattended_detail">Execută acțiunile locale fără confirmări obișnuite, inclusiv prima dată. Pașii esențiali, precum conectarea în browser sau datele lipsă, îți vor cere în continuare ajutorul. Permisiunile sistemului și acțiunile protejate cer aprobare separată.</string>
+    <string name="nm_safety_unattended_detail">Execută acțiunile locale fără confirmări obișnuite, inclusiv prima dată.</string>
     <string name="nm_safety_unattended_upgrade">Setarea anterioară este încă activă. Alege „Nesupravegheat” pentru a executa noile acțiuni locale fără confirmare.</string>
     <string name="nm_risk_decline_reason">Motivul refuzului (opțional)</string>
     <string name="nm_risk_previous_decline">Motivul anterior: %1$s</string>
     <string name="nm_hands_capsule_expand">Extinde</string>
     <string name="nm_hands_capsule_collapse">Ascunde</string>
     <string name="nm_hands_overlay_section">Fereastră în fundal</string>
-    <string name="nm_hands_overlay_footer">Alege cum apare o rulare pe ecranul din fundal peste alte aplicații. Poți urmări sau opri oricând rularea din chat.</string>
+    <string name="nm_hands_overlay_footer">Alege cum apare o rulare pe ecranul din fundal peste alte aplicații.</string>
     <string name="nm_hands_overlay_compact_title">Capsulă compactă</string>
     <string name="nm_hands_overlay_compact_sub">Pornește restrânsă ca o capsulă mică cu Extinde și Oprește</string>
     <string name="nm_hands_overlay_preview_title">Previzualizare live</string>
@@ -1550,25 +1550,25 @@
     <string name="nm_voice_input_button_title">Buton integrat de introducere vocală</string>
     <string name="nm_voice_input_button_sub">Dezactivat implicit; folosește dictarea tastaturii pentru voce în text sau activează-l pentru a deschide panoul vocal integrat</string>
     <string name="nm_psync_title">Sincronizează furnizorii API între dispozitivele mele</string>
-    <string name="nm_psync_caption">Adresele API, modelele și cheile tale sunt criptate cu AES-256-GCM în nanoMuse Cloud pentru a fi partajate între toate dispozitivele conectate. Adresele locale loopback și conectările OAuth rămân pe acest dispozitiv.</string>
+    <string name="nm_psync_caption">Adresele API, modelele și cheile tale sunt criptate cu AES-256-GCM în nanoMuse Cloud pentru a fi partajate între toate dispozitivele conectate..</string>
     <string name="nm_psync_sign_in">Conectează-te pentru a sincroniza.</string>
     <string name="nm_psync_kept">%1$d sincronizați până acum.</string>
     <string name="nm_psync_on_toast">Activat. Furnizorii tăi API sunt în curs de sincronizare.</string>
     <string name="nm_psync_off_toast">Dezactivat. Furnizorii API sincronizați au fost șterși din nanoMuse Cloud.</string>
-    <string name="nm_psync_off_confirm">Dezactivarea șterge imediat toți furnizorii API sincronizați din nanoMuse Cloud. Configurările locale de pe fiecare dispozitiv rămân.</string>
+    <string name="nm_psync_off_confirm">Dezactivarea șterge imediat toți furnizorii API sincronizați din nanoMuse Cloud.</string>
     <string name="nm_psync_turn_off">Dezactivează</string>
     <string name="nm_psync_delete">Șterge furnizorii API sincronizați</string>
     <string name="nm_psync_delete_sub">Elimină copiile criptate din nanoMuse Cloud. Fiecare dispozitiv păstrează ce are deja; sincronizarea rămâne activă.</string>
-    <string name="nm_psync_delete_confirm">Furnizorii API sincronizați și cheile criptate vor fi șterși din nanoMuse Cloud. Configurările de pe dispozitivele tale rămân neschimbate.</string>
+    <string name="nm_psync_delete_confirm">Furnizorii API sincronizați și cheile criptate vor fi șterși din nanoMuse Cloud.</string>
     <string name="nm_psync_deleted">Furnizorii API sincronizați au fost șterși.</string>
 
     <string name="nm_data_deleted_simple">Înregistrările salvate au fost șterse.</string>
     <string name="nm_data_keep_on">Păstrează activat</string>
     <string name="nm_data_off_action">Dezactivează</string>
-    <string name="nm_data_off_confirm">Dezactivarea trece contul de la cota gratuită nelimitată la cota gratuită limitată standard. O poți reactiva oricând. Dezactivezi oricum?</string>
+    <string name="nm_data_off_confirm">Dezactivarea trece contul de la cota gratuită nelimitată la cota gratuită limitată standard.</string>
     <string name="nm_data_off_title">Dezactivezi „Ajută la îmbunătățirea nanoMuse”?</string>
     <string name="nm_hands_overlay_scale_title">Dimensiunea previzualizării flotante</string>
-    <string name="nm_sync_media_sub">Activat implicit. Sincronizează fotografiile, capturile de ecran și fișierele audio și video din conversații între dispozitive. Dezactivează pentru a sincroniza doar textul și numele fișierelor.</string>
+    <string name="nm_sync_media_sub">Activat implicit. Sincronizează fotografiile, capturile de ecran și fișierele audio și video din conversații între dispozitive.</string>
     <string name="nm_sync_media_title">Sincronizează imagini și fișiere media</string>
     <string name="nm_wait_relay_retrying">Model ocupat, se reîncearcă automat (%1$d s)…</string>
     <string name="nm_wait_retrying">Model ocupat, se reîncearcă automat (%1$d/%2$d)…</string>
