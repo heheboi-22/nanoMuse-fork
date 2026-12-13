@@ -775,7 +775,7 @@
     <string name="nm_cloud_err_daily_cap">Cota de tokenuri de azi s-a epuizat; revine mâine.</string>
     <string name="nm_cloud_err_allowance">Creditul gratuit s-a epuizat. Invită un prieten (+¥%1$s pentru fiecare dintre voi) sau adaugă propria cheie sub Setări → Furnizori.</string>
     <string name="nm_cloud_err_allowance_abroad">Creditul gratuit s-a epuizat. Invită un prieten (+¥%1$s pentru fiecare dintre voi) sau adaugă propria cheie sub Setări → Furnizori.</string>
-    <string name="nm_cloud_warn_line">Creditul gratuit e aproape epuizat: ¥%1$s din ¥%2$s rămași.</string>
+    <string name="nm_cloud_warn_line">Creditul gratuit e aproape epuizat: ¥%1$s din ¥%2$s rămași (+¥%3$s).</string>
     <string name="nm_cloud_err_rate_limited">Prea multe cereri deodată. O clipă, te rog.</string>
     <string name="nm_cloud_err_unreachable">Nu s-a putut contacta nanoMuse Cloud. Verifică conexiunea.</string>
     <string name="nm_cloud_err_generic">Ceva n-a mers.</string>

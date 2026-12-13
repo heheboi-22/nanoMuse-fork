@@ -769,7 +769,7 @@
     <string name="nm_cloud_err_daily_cap">Kuota token hari ini sudah habis; ia kembali esok.</string>
     <string name="nm_cloud_err_allowance">Peruntukan percuma sudah habis. Jemput rakan (+¥%1$s untuk setiap seorang daripada anda) atau tambah kunci anda sendiri di bawah Tetapan → Penyedia.</string>
     <string name="nm_cloud_err_allowance_abroad">Peruntukan percuma sudah habis. Jemput rakan (+¥%1$s untuk setiap seorang daripada anda) atau tambah kunci anda sendiri di bawah Tetapan → Penyedia.</string>
-    <string name="nm_cloud_warn_line">Peruntukan percuma hampir habis: ¥%1$s daripada ¥%2$s berbaki.</string>
+    <string name="nm_cloud_warn_line">Peruntukan percuma hampir habis: ¥%1$s daripada ¥%2$s berbaki (+¥%3$s).</string>
     <string name="nm_cloud_err_rate_limited">Terlalu banyak permintaan serentak. Sebentar.</string>
     <string name="nm_cloud_err_unreachable">Tidak dapat menghubungi nanoMuse Cloud. Semak sambungan.</string>
     <string name="nm_cloud_err_generic">Ada yang tidak kena.</string>

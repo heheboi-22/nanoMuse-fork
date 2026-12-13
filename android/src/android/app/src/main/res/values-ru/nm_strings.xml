@@ -778,7 +778,7 @@
     <string name="nm_cloud_err_daily_cap">Дневная квота токенов исчерпана; она вернётся завтра.</string>
     <string name="nm_cloud_err_allowance">Бесплатный лимит исчерпан. Пригласите друга (+¥%1$s каждому из вас) или добавьте свой ключ в Настройки → Провайдеры.</string>
     <string name="nm_cloud_err_allowance_abroad">Бесплатный лимит исчерпан. Пригласите друга (+¥%1$s каждому из вас) или добавьте свой ключ в Настройки → Провайдеры.</string>
-    <string name="nm_cloud_warn_line">Бесплатный лимит почти исчерпан: осталось ¥%1$s из ¥%2$s.</string>
+    <string name="nm_cloud_warn_line">Бесплатный лимит почти исчерпан: осталось ¥%1$s из ¥%2$s (+¥%3$s).</string>
     <string name="nm_cloud_err_rate_limited">Слишком много запросов сразу. Минуту, пожалуйста.</string>
     <string name="nm_cloud_err_unreachable">Не удалось связаться с nanoMuse Cloud. Проверьте соединение.</string>
     <string name="nm_cloud_err_generic">Что-то пошло не так.</string>

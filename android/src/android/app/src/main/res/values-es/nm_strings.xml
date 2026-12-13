@@ -772,7 +772,7 @@
     <string name="nm_cloud_err_daily_cap">La cuota de tokens de hoy se ha agotado; vuelve mañana.</string>
     <string name="nm_cloud_err_allowance">El saldo gratuito se ha agotado. Invita a un amigo (+¥%1$s para cada uno) o añade tu propia clave en Ajustes → Proveedores.</string>
     <string name="nm_cloud_err_allowance_abroad">El saldo gratuito se ha agotado. Invita a un amigo (+¥%1$s para cada uno) o añade tu propia clave en Ajustes → Proveedores.</string>
-    <string name="nm_cloud_warn_line">El saldo gratuito está casi agotado: quedan ¥%1$s de ¥%2$s.</string>
+    <string name="nm_cloud_warn_line">El saldo gratuito está casi agotado: quedan ¥%1$s de ¥%2$s (+¥%3$s).</string>
     <string name="nm_cloud_err_rate_limited">Demasiadas solicitudes a la vez. Un momento, por favor.</string>
     <string name="nm_cloud_err_unreachable">No se pudo conectar con nanoMuse Cloud. Revisa la conexión.</string>
     <string name="nm_cloud_err_generic">Algo salió mal.</string>

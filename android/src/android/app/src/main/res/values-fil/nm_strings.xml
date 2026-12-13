@@ -772,7 +772,7 @@
     <string name="nm_cloud_err_daily_cap">Naubos na ang token quota ngayong araw; babalik ito bukas.</string>
     <string name="nm_cloud_err_allowance">Naubos na ang libreng allowance. Mag-imbita ng kaibigan (+¥%1$s para sa inyong dalawa) o magdagdag ng sarili mong key sa ilalim ng Mga setting → Mga provider.</string>
     <string name="nm_cloud_err_allowance_abroad">Naubos na ang libreng allowance. Mag-imbita ng kaibigan (+¥%1$s para sa inyong dalawa) o magdagdag ng sarili mong key sa ilalim ng Mga setting → Mga provider.</string>
-    <string name="nm_cloud_warn_line">Malapit nang maubos ang libreng allowance: ¥%1$s sa ¥%2$s ang natitira.</string>
+    <string name="nm_cloud_warn_line">Malapit nang maubos ang libreng allowance: ¥%1$s sa ¥%2$s ang natitira (+¥%3$s).</string>
     <string name="nm_cloud_err_rate_limited">Masyadong maraming request nang sabay-sabay. Sandali lang.</string>
     <string name="nm_cloud_err_unreachable">Hindi maabot ang nanoMuse Cloud. Suriin ang koneksyon.</string>
     <string name="nm_cloud_err_generic">May nagkamali.</string>

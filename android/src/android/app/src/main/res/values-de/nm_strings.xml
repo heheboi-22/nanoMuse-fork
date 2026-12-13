@@ -772,7 +772,7 @@
     <string name="nm_cloud_err_daily_cap">Das Token-Kontingent für heute ist aufgebraucht; morgen gibt es wieder welches.</string>
     <string name="nm_cloud_err_allowance">Das kostenlose Guthaben ist aufgebraucht. Lade jemanden ein (+¥%1$s für euch beide) oder füge unter Einstellungen → Anbieter deinen eigenen Schlüssel hinzu.</string>
     <string name="nm_cloud_err_allowance_abroad">Das kostenlose Guthaben ist aufgebraucht. Lade jemanden ein (+¥%1$s für euch beide) oder füge unter Einstellungen → Anbieter deinen eigenen Schlüssel hinzu.</string>
-    <string name="nm_cloud_warn_line">Das kostenlose Guthaben ist fast aufgebraucht: ¥%1$s von ¥%2$s übrig.</string>
+    <string name="nm_cloud_warn_line">Das kostenlose Guthaben ist fast aufgebraucht: ¥%1$s von ¥%2$s übrig (+¥%3$s).</string>
     <string name="nm_cloud_err_rate_limited">Zu viele Anfragen auf einmal. Einen Moment bitte.</string>
     <string name="nm_cloud_err_unreachable">nanoMuse Cloud ist nicht erreichbar. Prüfe die Verbindung.</string>
     <string name="nm_cloud_err_generic">Etwas ist schiefgegangen.</string>
