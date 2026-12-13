@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 
@@ -39,11 +40,15 @@ data class HermesServerState(
     val memories: List<HermesMemoryItem> = emptyList(),
     val loadingProfileData: Boolean = false,
     val loadingThread: String? = null,
+    val queuedMessages: Map<String, List<HermesQueuedMessage>> = emptyMap(),
 ) {
     val activeEvents: List<HermesTimelineEvent> get() = events[activeThread].orEmpty()
     val activeStream: HermesStream? get() = streams[activeThread]
     val activeThreadMeta: HermesThreadMeta? get() = threads.firstOrNull { it.id == activeThread }
     val activeHasMore: Boolean get() = hasMore[activeThread] == true
+    val activeQueued: List<HermesQueuedMessage> get() = queuedMessages[activeThread].orEmpty()
+    fun isThreadWorking(threadId: String): Boolean =
+        (status.isWorking && status.thread == threadId) || streams[threadId] != null
     val isActiveThreadWorking: Boolean
         get() = (status.isWorking && status.thread == activeThread) || activeStream != null
     val mergedActivityTools: List<HermesActivityToolCall>
@@ -51,6 +56,22 @@ data class HermesServerState(
     val mergedActivityTurns: List<HermesActivityTurn>
         get() = HermesServerReducer.mergeActivityTurns(activityTurns, events, threads)
 }
+
+/** A message waiting for the current turn to finish (client-side queue). */
+data class HermesQueuedMessage(
+    val id: String,
+    val text: String,
+    val files: List<HermesAttachment> = emptyList(),
+    val language: String = "",
+    val tsMillis: Long = System.currentTimeMillis(),
+)
+
+/** Bytes picked on the phone, not yet uploaded to the server workspace. */
+class HermesPendingUpload(
+    val name: String,
+    val mime: String,
+    val bytes: ByteArray,
+)
 
 /**
  * Pure state reducer mirroring `nanoMuse/web/src/store.tsx`.
@@ -564,6 +585,7 @@ object HermesServerStore {
                             streams = st.streams - threadId,
                             threads = st.threads.filterNot { it.id == threadId },
                             pendingApprovals = st.pendingApprovals.filterNot { it.thread == threadId },
+                            queuedMessages = st.queuedMessages - threadId,
                             activeThread = if (st.activeThread == threadId) HermesStatus.MAIN_THREAD else st.activeThread,
                         )
                     }
@@ -582,6 +604,7 @@ object HermesServerStore {
                         st.copy(
                             events = st.events + (threadId to emptyList()),
                             streams = st.streams - threadId,
+                            queuedMessages = st.queuedMessages - threadId,
                             pendingApprovals = st.pendingApprovals.filterNot { it.thread == threadId },
                         )
                     }
@@ -592,34 +615,147 @@ object HermesServerStore {
         }
     }
 
-    fun sendMessage(threadId: String, text: String, language: String = "") {
+    fun sendMessage(
+        threadId: String,
+        text: String,
+        language: String = "",
+        pendingFiles: List<HermesPendingUpload> = emptyList(),
+        uploadedFiles: List<HermesAttachment> = emptyList(),
+    ) {
         val trimmed = text.trim()
-        if (trimmed.isEmpty()) return
+        if (trimmed.isEmpty() && pendingFiles.isEmpty() && uploadedFiles.isEmpty()) return
         _state.update { it.copy(error = null) }
         scope.launch {
-            runCatching { client.send(threadId, trimmed, language) }
-                .onSuccess { (ev, meta) ->
-                    _state.update { st ->
-                        var next = st
-                        if (ev != null) {
-                            val currentList = next.events[threadId].orEmpty()
-                            if (currentList.none { it.id == ev.id }) {
-                                next = next.copy(events = next.events + (threadId to (currentList + ev)))
-                            }
-                        }
-                        if (meta != null) {
-                            next = next.copy(
-                                threads = next.threads.map { if (it.id == meta.id) meta else it },
-                            )
-                        }
-                        next
-                    }
-                }
-                .onFailure { err ->
-                    _state.update { it.copy(error = err.message) }
-                }
+            val attachments = uploadedFiles + pendingFiles.mapNotNull { pending ->
+                runCatching { client.uploadFile(pending.name, pending.bytes, pending.mime) }
+                    .onFailure { err -> _state.update { it.copy(error = err.message) } }
+                    .getOrNull()
+            }
+            if (trimmed.isEmpty() && attachments.isEmpty()) return@launch
+            dispatchSend(threadId, trimmed, attachments, language)
         }
     }
+
+    private val queueProcessors = mutableSetOf<String>()
+
+    private fun dispatchSend(
+        threadId: String,
+        text: String,
+        files: List<HermesAttachment>,
+        language: String,
+    ) {
+        val st = _state.value
+        val mustQueue = st.isThreadWorking(threadId) ||
+            st.queuedMessages[threadId].orEmpty().isNotEmpty()
+        if (!mustQueue) {
+            scope.launch {
+                runCatching { performSend(threadId, text, files, language) }
+                    .onFailure { err -> _state.update { it.copy(error = err.message) } }
+            }
+            return
+        }
+        val queued = HermesQueuedMessage(
+            id = "queued:" + java.util.UUID.randomUUID().toString(),
+            text = text,
+            files = files,
+            language = language,
+        )
+        _state.update {
+            it.copy(
+                queuedMessages = it.queuedMessages +
+                    (threadId to (it.queuedMessages[threadId].orEmpty() + queued)),
+            )
+        }
+        startQueueProcessor(threadId)
+    }
+
+    /**
+     * Sends queued messages one at a time, each only after the previous turn
+     * has finished. The head stays visible (and in the queue) until its send
+     * succeeds, so a failure never silently drops the person's words.
+     */
+    private fun startQueueProcessor(threadId: String) {
+        synchronized(queueProcessors) {
+            if (!queueProcessors.add(threadId)) return
+        }
+        scope.launch {
+            try {
+                while (true) {
+                    val head = _state.value.queuedMessages[threadId].orEmpty().firstOrNull()
+                        ?: break
+                    while (_state.value.isThreadWorking(threadId)) delay(300)
+                    val result = runCatching {
+                        performSend(threadId, head.text, head.files, head.language, queuedId = head.id)
+                    }
+                    if (result.isFailure) {
+                        _state.update { it.copy(error = result.exceptionOrNull()?.message) }
+                        break
+                    }
+                    // Wait for the turn we just started to show as working,
+                    // then for it to finish, before sending the next one.
+                    var waitedMs = 0
+                    while (!_state.value.isThreadWorking(threadId) && waitedMs < 5_000) {
+                        delay(250)
+                        waitedMs += 250
+                    }
+                }
+            } finally {
+                synchronized(queueProcessors) { queueProcessors.remove(threadId) }
+            }
+        }
+    }
+
+    fun cancelQueued(threadId: String, queuedId: String) {
+        _state.update {
+            it.copy(
+                queuedMessages = it.queuedMessages + (threadId to
+                    it.queuedMessages[threadId].orEmpty().filterNot { q -> q.id == queuedId }),
+            )
+        }
+    }
+
+    fun retryQueue(threadId: String) {
+        _state.update { it.copy(error = null) }
+        startQueueProcessor(threadId)
+    }
+
+    private suspend fun performSend(
+        threadId: String,
+        text: String,
+        files: List<HermesAttachment>,
+        language: String,
+        queuedId: String? = null,
+    ) {
+        val (ev, meta) = client.send(threadId, text, language, files.map { it.path })
+        _state.update { st ->
+            var next = st
+            if (queuedId != null) {
+                next = next.copy(
+                    queuedMessages = next.queuedMessages + (threadId to
+                        next.queuedMessages[threadId].orEmpty().filterNot { it.id == queuedId }),
+                )
+            }
+            if (ev != null) {
+                val currentList = next.events[threadId].orEmpty()
+                if (currentList.none { it.id == ev.id }) {
+                    next = next.copy(events = next.events + (threadId to (currentList + ev)))
+                }
+            }
+            if (meta != null) {
+                next = next.copy(
+                    threads = next.threads.map { if (it.id == meta.id) meta else it },
+                )
+            }
+            next
+        }
+    }
+
+    fun fileUrl(path: String): String = client.fileUrl(path)
+
+    fun fileAuthHeader(): String = client.authHeaderValue()
+
+    suspend fun downloadAttachment(attachment: HermesAttachment): ByteArray =
+        client.fetchFileBytes(attachment.path)
 
     fun stopThread(threadId: String) {
         scope.launch {
@@ -768,10 +904,15 @@ object HermesServerStore {
                         val nextStatus = if (approved) "approved" else "denied"
                         val nextEvents = st.events.mapValues { (_, list) ->
                             list.map { ev ->
-                                if (ev is HermesTimelineEvent.Approval && ev.id == approvalId) {
-                                    ev.copy(status = nextStatus, scope = scopeChoice)
-                                } else {
-                                    ev
+                                when {
+                                    ev is HermesTimelineEvent.Approval && ev.id == approvalId ->
+                                        ev.copy(status = nextStatus, scope = scopeChoice)
+                                    ev is HermesTimelineEvent.Question && ev.id == approvalId ->
+                                        ev.copy(
+                                            status = if (approved) "answered" else "denied",
+                                            answer = reason,
+                                        )
+                                    else -> ev
                                 }
                             }
                         }

@@ -104,15 +104,69 @@ class HermesServerClient(
         threadId: String,
         text: String,
         language: String = "",
+        files: List<String> = emptyList(),
     ): Pair<HermesTimelineEvent?, HermesThreadMeta?> = withContext(Dispatchers.IO) {
         val body = JSONObject()
             .put("text", text)
-            .put("files", JSONArray())
+            .put("files", JSONArray(files))
             .put("language", language)
         val obj = postJson("/api/threads/${enc(threadId)}/send", body)
         val ev = obj.optJSONObject("event")?.let { HermesTimelineEvent.fromJson(it) }
         val meta = obj.optJSONObject("thread")?.let { HermesThreadMeta.fromJson(it) }
         ev to meta
+    }
+
+    /** Upload one attachment; the reply's path is what `send(files=…)` takes. */
+    suspend fun uploadFile(
+        name: String,
+        bytes: ByteArray,
+        mime: String = "application/octet-stream",
+    ): HermesAttachment = withContext(Dispatchers.IO) {
+        val base = HermesServerConfig.normalizeUrl(baseUrlProvider())
+        if (base.isEmpty()) throw IOException("Server URL is not configured.")
+        val media = runCatching { mime.toMediaType() }
+            .getOrElse { "application/octet-stream".toMediaType() }
+        val builder = Request.Builder()
+            .url("$base/api/files/upload?name=${enc(name)}")
+            .post(bytes.toRequestBody(media))
+        val bearer = tokenProvider().trim()
+        if (bearer.isNotEmpty()) builder.header("Authorization", "Bearer $bearer")
+        httpClient.newCall(builder.build()).execute().use { res ->
+            if (res.code == 401) throw HermesAuthException()
+            val text = res.body?.string().orEmpty()
+            if (!res.isSuccessful) {
+                val detail = runCatching { JSONObject(text).optString("detail") }.getOrNull()
+                    ?.takeIf { it.isNotBlank() }
+                    ?: "Upload failed (${res.code})"
+                throw HermesApiException(res.code, detail)
+            }
+            HermesAttachment.fromJson(JSONObject(text))
+                ?: throw IOException("Upload reply had no file path.")
+        }
+    }
+
+    /** Raw bytes of a workspace file, for opening an attachment locally. */
+    suspend fun fetchFileBytes(path: String): ByteArray = withContext(Dispatchers.IO) {
+        val builder = Request.Builder().url(fileUrl(path))
+        val bearer = tokenProvider().trim()
+        if (bearer.isNotEmpty()) builder.header("Authorization", "Bearer $bearer")
+        httpClient.newCall(builder.build()).execute().use { res ->
+            if (res.code == 401) throw HermesAuthException()
+            if (!res.isSuccessful) throw HermesApiException(res.code, "Download failed (${res.code})")
+            res.body?.bytes() ?: throw IOException("Empty download.")
+        }
+    }
+
+    /** Absolute URL of a workspace file (needs the Authorization header). */
+    fun fileUrl(path: String): String {
+        val base = HermesServerConfig.normalizeUrl(baseUrlProvider())
+        val encoded = path.split('/').joinToString("/") { enc(it) }
+        return "$base/api/files/$encoded"
+    }
+
+    fun authHeaderValue(): String {
+        val bearer = tokenProvider().trim()
+        return if (bearer.isEmpty()) "" else "Bearer $bearer"
     }
 
     suspend fun stopThread(threadId: String): Boolean = withContext(Dispatchers.IO) {

@@ -94,6 +94,8 @@ data class HermesThreadMeta(
     val title: String,
     val createdAt: String = "",
     val updatedAt: String = "",
+    val channel: String = "",
+    val source: String = "",
 ) {
     val isMain: Boolean get() = id == HermesStatus.MAIN_THREAD
 
@@ -103,6 +105,8 @@ data class HermesThreadMeta(
             title = obj.optString("title", ""),
             createdAt = obj.optString("created_at", ""),
             updatedAt = obj.optString("updated_at", ""),
+            channel = obj.optString("channel", ""),
+            source = obj.optString("source", ""),
         )
 
         fun listFromJson(arr: JSONArray?): List<HermesThreadMeta> {
@@ -139,6 +143,47 @@ enum class HermesToolStatus {
     }
 }
 
+/** A workspace file attached to a message (server `Attachment` record). */
+data class HermesAttachment(
+    val path: String,
+    val name: String,
+    val size: Long = 0,
+    val kind: String = "",
+    val mime: String = "",
+) {
+    val isImage: Boolean
+        get() = kind == "image" || mime.startsWith("image/") ||
+            name.lowercase().substringAfterLast('.', "") in
+            setOf("png", "jpg", "jpeg", "gif", "webp", "bmp", "heic", "heif")
+    val isAudio: Boolean
+        get() = kind == "audio" || mime.startsWith("audio/") ||
+            name.lowercase().substringAfterLast('.', "") in
+            setOf("m4a", "mp3", "wav", "ogg", "opus", "aac", "flac")
+
+    companion object {
+        fun fromJson(obj: JSONObject): HermesAttachment? {
+            val path = obj.optString("path")
+            if (path.isBlank()) return null
+            return HermesAttachment(
+                path = path,
+                name = obj.optString("name").ifBlank { path.substringAfterLast('/') },
+                size = obj.optLong("size", 0),
+                kind = obj.optString("kind", ""),
+                mime = obj.optString("mime", ""),
+            )
+        }
+
+        fun listFromJson(arr: JSONArray?): List<HermesAttachment> {
+            if (arr == null) return emptyList()
+            return buildList(arr.length()) {
+                for (i in 0 until arr.length()) {
+                    arr.optJSONObject(i)?.let { fromJson(it)?.let(::add) }
+                }
+            }
+        }
+    }
+}
+
 sealed interface HermesTimelineEvent {
     val id: String
     val ts: String
@@ -151,6 +196,7 @@ sealed interface HermesTimelineEvent {
         override val thread: String,
         override val source: String = "user",
         val text: String,
+        val files: List<HermesAttachment> = emptyList(),
     ) : HermesTimelineEvent
 
     data class Assistant(
@@ -162,6 +208,7 @@ sealed interface HermesTimelineEvent {
         val reasoning: String = "",
         val quiet: Boolean = false,
         val modelUsed: String = "",
+        val files: List<HermesAttachment> = emptyList(),
     ) : HermesTimelineEvent
 
     data class Tool(
@@ -206,7 +253,10 @@ sealed interface HermesTimelineEvent {
         val text: String,
         val status: String = "pending",
         val answer: String = "",
-    ) : HermesTimelineEvent
+        val options: List<String> = emptyList(),
+    ) : HermesTimelineEvent {
+        val isPending: Boolean get() = status == "pending"
+    }
 
     data class Notice(
         override val id: String,
@@ -258,6 +308,7 @@ sealed interface HermesTimelineEvent {
                     thread = thread,
                     source = source,
                     text = obj.optString("text", ""),
+                    files = HermesAttachment.listFromJson(obj.optJSONArray("files")),
                 )
                 "assistant" -> Assistant(
                     id = id,
@@ -268,6 +319,7 @@ sealed interface HermesTimelineEvent {
                     reasoning = obj.optString("reasoning", ""),
                     quiet = obj.optBoolean("quiet", false),
                     modelUsed = obj.optString("model_used", ""),
+                    files = HermesAttachment.listFromJson(obj.optJSONArray("files")),
                 )
                 "tool" -> {
                     val argsObj = obj.optJSONObject("args")
@@ -315,6 +367,9 @@ sealed interface HermesTimelineEvent {
                     text = obj.optString("text", ""),
                     status = obj.optString("status", "pending"),
                     answer = obj.optString("answer", ""),
+                    options = stringList(
+                        obj.optJSONArray("options") ?: obj.optJSONArray("choices"),
+                    ),
                 )
                 "notice" -> Notice(
                     id = id,
