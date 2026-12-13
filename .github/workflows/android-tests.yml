@@ -26,11 +26,13 @@ jobs:
     env:
       LANG: C.UTF-8
       LC_ALL: C.UTF-8
+      HOME: /tmp
     container:
       image: ghcr.io/heheboi-22/nanomuse-android-builder:ndk27.2.12479018-go1.26-jdk21
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
+      options: --user 1001
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
