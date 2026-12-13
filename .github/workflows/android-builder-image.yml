@@ -23,6 +23,14 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+
+      - name: Dependency hash tag
+        id: deps
+        run: |
+          hash=$(cat android/src/android/build.gradle.kts                      android/src/android/app/build.gradle.kts                      android/src/android/settings.gradle.kts                      android/src/android/gradle/libs.versions.toml                      android/deps/rclone-mobile/go.mod                      android/deps/rclone-mobile/go.sum 2>/dev/null | sha256sum | cut -c1-12)
+          echo "tag=deps-$hash" >> "$GITHUB_OUTPUT"
 
       - uses: docker/setup-buildx-action@v3
 
@@ -34,10 +42,12 @@ jobs:
 
       - uses: docker/build-push-action@v6
         with:
-          context: .github/ci/android-builder
+          context: .
+          file: .github/ci/android-builder/Dockerfile
           push: true
           tags: |
             ghcr.io/heheboi-22/nanomuse-android-builder:ndk27.2.12479018-go1.26-jdk21
+            ghcr.io/heheboi-22/nanomuse-android-builder:${{ steps.deps.outputs.tag }}
             ghcr.io/heheboi-22/nanomuse-android-builder:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
