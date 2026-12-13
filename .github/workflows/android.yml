@@ -86,11 +86,32 @@ jobs:
           export PATH="$GOPATH/bin:$PATH" # gomobile / gobind land there
           bash scripts/android/build-natives.sh
 
+      # nanoMuse fork: restore the persistent signing keystore from secrets
+      # so debug APKs share one signature and update in place. Absent on
+      # upstream/PRs from forks, where the ephemeral debug key is used.
+      - name: Restore signing keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.NANOMUSE_KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.NANOMUSE_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > android/nanomuse.jks
+            {
+              echo "storeFile=../../../nanomuse.jks"
+              echo "storePassword=$KEYSTORE_PASSWORD"
+              echo "keyAlias=nanomuse"
+              echo "keyPassword=$KEYSTORE_PASSWORD"
+            } > android/keystore.properties
+            echo "persistent signing key restored"
+          else
+            echo "no signing secret; ephemeral debug key"
+          fi
+
       - name: assembleDebug
         working-directory: android/src/android
         run: |
           export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION"
-          ./gradlew :app:assembleDebug --console=plain --no-daemon
+          ./gradlew :app:assembleDebug -Pnm.versionCode=$((1000 + GITHUB_RUN_NUMBER)) --console=plain --no-daemon
 
       # Our unit tests (io.github.nanomuse.*: the guards, the hub client, the sandbox paths, the
       # strings' parity), plus the upstream provider and sandbox tests, the two OpenMinis packages

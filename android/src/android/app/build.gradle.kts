@@ -57,7 +57,8 @@ android {
         applicationId = "io.github.nanomuse.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 58
+        // nanoMuse fork: CI passes -Pnm.versionCode=<run> so every APK is an update
+        versionCode = (project.findProperty("nm.versionCode") as String?)?.toIntOrNull() ?: 58
         versionName = "1.0.11"
 
         testInstrumentationRunner = "io.github.nanomuse.testing.AccessibilityPreservingRunner"
@@ -105,6 +106,13 @@ android {
     }
 
     buildTypes {
+        debug {
+            // nanoMuse fork: sign CI debug builds with the persistent project
+            // key when android/keystore.properties is present, so each new APK
+            // installs over the previous one instead of conflicting with the
+            // ephemeral per-runner debug key.
+            signingConfigs.findByName("nanomuse")?.let { signingConfig = it }
+        }
         release {
             isMinifyEnabled = true
             proguardFiles(
