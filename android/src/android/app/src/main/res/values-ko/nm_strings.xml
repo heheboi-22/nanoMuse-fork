@@ -1573,4 +1573,6 @@
     <string name="nm_server_remove_attachment">첨부 제거</string>
     <string name="nm_server_queued">대기 중</string>
     <string name="nm_server_recording">녹음 중</string>
+    <string name="nm_tab_spaces">스페이스</string>
+    <string name="nm_server_message_in">%1$s에 메시지…</string>
 </resources>

@@ -1557,4 +1557,6 @@
     <string name="nm_server_remove_attachment">Remove attachment</string>
     <string name="nm_server_queued">Queued</string>
     <string name="nm_server_recording">Recording</string>
+    <string name="nm_tab_spaces">Spaces</string>
+    <string name="nm_server_message_in">Message in %1$s…</string>
 </resources>

@@ -1585,4 +1585,6 @@
     <string name="nm_server_remove_attachment">Удалить вложение</string>
     <string name="nm_server_queued">В очереди</string>
     <string name="nm_server_recording">Запись</string>
+    <string name="nm_tab_spaces">Пространства</string>
+    <string name="nm_server_message_in">Сообщение в %1$s…</string>
 </resources>

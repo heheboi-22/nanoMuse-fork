@@ -1581,4 +1581,6 @@
     <string name="nm_server_remove_attachment">Elimină atașamentul</string>
     <string name="nm_server_queued">În coadă</string>
     <string name="nm_server_recording">Înregistrare</string>
+    <string name="nm_tab_spaces">Spații</string>
+    <string name="nm_server_message_in">Mesaj în %1$s…</string>
 </resources>

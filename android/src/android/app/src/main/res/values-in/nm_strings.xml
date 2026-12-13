@@ -1573,4 +1573,6 @@
     <string name="nm_server_remove_attachment">Hapus lampiran</string>
     <string name="nm_server_queued">Antre</string>
     <string name="nm_server_recording">Merekam</string>
+    <string name="nm_tab_spaces">Spaces</string>
+    <string name="nm_server_message_in">Pesan di %1$s…</string>
 </resources>

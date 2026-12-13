@@ -141,9 +141,8 @@ fun NanoMuseHome(
         }
     }
     val directFeatures = if (hermesState.loaded) hermesState.features else directCfg.features
-    val visibleTabs = remember(directCfg.enabled, directFeatures.ideas) {
-        HomeTab.entries.filterNot { directCfg.enabled && it == HomeTab.IDEAS && !directFeatures.ideas }
-    }
+    val visibleTabs = HomeTab.entries
+    val hermesFeedOnIdeas = directCfg.enabled && !directFeatures.ideas
     LaunchedEffect(visibleTabs) {
         if (tab !in visibleTabs) tab = HomeTab.CHAT
     }
@@ -551,7 +550,7 @@ fun NanoMuseHome(
                 val holder = rememberSaveableStateHolder()
                 // The page that is (or was last) on top of the chat. Keeping it while the
                 // sheet fades back to the chat means the content does not blink to empty.
-                var pageTab by remember { mutableStateOf(if (tab == HomeTab.CHAT) HomeTab.FEED else tab) }
+                var pageTab by remember { mutableStateOf(if (tab == HomeTab.CHAT) HomeTab.SPACES else tab) }
                 if (tab != HomeTab.CHAT) pageTab = tab
                 AnimatedVisibility(
                     visible = !chatVisible,
@@ -591,7 +590,15 @@ fun NanoMuseHome(
                                 )
                             }
                             when (page) {
-                                HomeTab.FEED -> FeedTab(
+                                HomeTab.SPACES -> if (hermesFeedOnIdeas) {
+                                    IdeasTab(
+                                        header = header,
+                                        onSendToChat = { sendToMainChat(it) },
+                                        onCreateRoutine = { createRoutine(it) },
+                                        onStartGoal = { category, seed -> startGoal(category, seed) },
+                                        bottomInset = bottom,
+                                    )
+                                } else FeedTab(
                                     header = header,
                                     onDiscuss = { discussPost(it) },
                                     onDiscussHermes = { post ->
@@ -607,7 +614,24 @@ fun NanoMuseHome(
                                     onEditRoutine = { navController.safeNavigate(Routes.scheduledTaskEdit(it)) },
                                     bottomInset = bottom,
                                 )
-                                HomeTab.IDEAS -> IdeasTab(
+                                HomeTab.IDEAS -> if (hermesFeedOnIdeas) {
+                                    FeedTab(
+                                        header = header,
+                                        onDiscuss = { discussPost(it) },
+                                        onDiscussHermes = { post ->
+                                            val prompt = "Bahas lebih lanjut tentang Feed ini: \"${post.title}\"\n\n${post.body}"
+                                            io.github.nanomuse.server.HermesServerStore.sendMessage(
+                                                hermesState.activeThread,
+                                                prompt,
+                                                language = java.util.Locale.getDefault().toLanguageTag(),
+                                            )
+                                            tab = HomeTab.CHAT
+                                        },
+                                        onOpenGoal = { goal -> goal.sessionId?.let { showSession(it) } ?: run { tab = HomeTab.GOALS } },
+                                        onEditRoutine = { navController.safeNavigate(Routes.scheduledTaskEdit(it)) },
+                                        bottomInset = bottom,
+                                    )
+                                } else IdeasTab(
                                     header = header,
                                     onSendToChat = { sendToMainChat(it) },
                                     onCreateRoutine = { createRoutine(it) },
@@ -727,7 +751,7 @@ private fun TabHeader(
             )
         },
         trailing = {
-            if (tab == HomeTab.FEED) {
+            if (tab == HomeTab.SPACES || tab == HomeTab.IDEAS) {
                 MuseRoundButton(
                     icon = Icons.Outlined.Tune,
                     contentDescription = stringResource(R.string.nm_feed_settings_title),

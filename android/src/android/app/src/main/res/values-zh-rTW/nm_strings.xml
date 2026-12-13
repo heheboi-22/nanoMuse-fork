@@ -1543,4 +1543,6 @@
     <string name="nm_server_remove_attachment">移除附件</string>
     <string name="nm_server_queued">排隊中</string>
     <string name="nm_server_recording">錄音中</string>
+    <string name="nm_tab_spaces">空間</string>
+    <string name="nm_server_message_in">在 %1$s 中傳訊息…</string>
 </resources>

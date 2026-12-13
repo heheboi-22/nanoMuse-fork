@@ -1549,4 +1549,6 @@
     <string name="nm_server_remove_attachment">移除附件</string>
     <string name="nm_server_queued">排队中</string>
     <string name="nm_server_recording">录音中</string>
+    <string name="nm_tab_spaces">空间</string>
+    <string name="nm_server_message_in">在 %1$s 中发消息…</string>
 </resources>

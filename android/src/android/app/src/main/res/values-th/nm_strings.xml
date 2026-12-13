@@ -1573,4 +1573,6 @@
     <string name="nm_server_remove_attachment">ลบไฟล์แนบ</string>
     <string name="nm_server_queued">อยู่ในคิว</string>
     <string name="nm_server_recording">กำลังบันทึก</string>
+    <string name="nm_tab_spaces">พื้นที่</string>
+    <string name="nm_server_message_in">ข้อความใน %1$s…</string>
 </resources>

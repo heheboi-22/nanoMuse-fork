@@ -211,7 +211,7 @@ private fun FeedPostedCard(o: JSONObject) {
                 }
             }
             TextButton(
-                onClick = { HomeBus.showTab(HomeTab.FEED) },
+                onClick = { HomeBus.showTab(HomeTab.SPACES) },
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp, vertical = 0.dp),
             ) { Text(stringResource(R.string.nm_feed_card_open), fontSize = 13.sp) }
         }

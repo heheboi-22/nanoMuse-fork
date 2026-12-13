@@ -1585,4 +1585,6 @@
     <string name="nm_server_remove_attachment">Usuń załącznik</string>
     <string name="nm_server_queued">W kolejce</string>
     <string name="nm_server_recording">Nagrywanie</string>
+    <string name="nm_tab_spaces">Przestrzenie</string>
+    <string name="nm_server_message_in">Wiadomość w %1$s…</string>
 </resources>

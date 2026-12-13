@@ -1577,4 +1577,6 @@
     <string name="nm_server_remove_attachment">Eki kaldır</string>
     <string name="nm_server_queued">Sırada</string>
     <string name="nm_server_recording">Kaydediliyor</string>
+    <string name="nm_tab_spaces">Alanlar</string>
+    <string name="nm_server_message_in">%1$s içinde mesaj…</string>
 </resources>

@@ -1578,4 +1578,6 @@
     <string name="nm_server_remove_attachment">Retirer la pièce jointe</string>
     <string name="nm_server_queued">En file</string>
     <string name="nm_server_recording">Enregistrement</string>
+    <string name="nm_tab_spaces">Espaces</string>
+    <string name="nm_server_message_in">Message dans %1$s…</string>
 </resources>

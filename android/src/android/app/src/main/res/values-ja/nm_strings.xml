@@ -1573,4 +1573,6 @@
     <string name="nm_server_remove_attachment">添付を削除</string>
     <string name="nm_server_queued">待機中</string>
     <string name="nm_server_recording">録音中</string>
+    <string name="nm_tab_spaces">スペース</string>
+    <string name="nm_server_message_in">%1$s にメッセージ…</string>
 </resources>

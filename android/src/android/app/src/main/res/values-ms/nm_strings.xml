@@ -1573,4 +1573,6 @@
     <string name="nm_server_remove_attachment">Buang lampiran</string>
     <string name="nm_server_queued">Beratur</string>
     <string name="nm_server_recording">Merakam</string>
+    <string name="nm_tab_spaces">Spaces</string>
+    <string name="nm_server_message_in">Mesej dalam %1$s…</string>
 </resources>

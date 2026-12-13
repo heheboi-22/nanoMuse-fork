@@ -126,7 +126,7 @@ object DeepLinkHandler {
                 else -> DeepLinkAction.Unknown
             }
             "settings" -> parseSettingsPath(uri)
-            "feed" -> DeepLinkAction.OpenHomeTab(io.github.nanomuse.ui.home.HomeTab.FEED) // nanoMuse: the feed's notification opens the Feed tab
+            "feed" -> DeepLinkAction.OpenHomeTab(io.github.nanomuse.ui.home.HomeTab.SPACES) // nanoMuse: the feed's notification opens the Feed tab
             "session" -> {
                 // minis://session/<sessionId>                → OpenSession
                 // minis://session/<sessionId>/<resource-path> → OpenHtmlPreview

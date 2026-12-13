@@ -1578,4 +1578,6 @@
     <string name="nm_server_remove_attachment">Remover anexo</string>
     <string name="nm_server_queued">Na fila</string>
     <string name="nm_server_recording">Gravando</string>
+    <string name="nm_tab_spaces">Espaços</string>
+    <string name="nm_server_message_in">Mensagem em %1$s…</string>
 </resources>
