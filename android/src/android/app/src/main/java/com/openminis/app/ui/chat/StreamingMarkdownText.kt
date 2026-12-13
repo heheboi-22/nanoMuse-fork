@@ -522,13 +522,16 @@ private fun MdText(
 // line on dense streams while keeping short replies responsive.
 //   < 500  : 200ms   < 2000 : 300ms   < 32K : 500ms
 //   < 64K  : 1000ms  < 128K : 1500ms  else  : 2000ms
+// nanoMuse fork: much finer sampling so streamed text flows instead of
+// arriving in 200-500ms bursts. Parsing is off-main and conflated, so the
+// cost of a 50ms cadence is bounded; long replies still back off.
 private fun streamingThrottleFor(content: String): Long = when {
-    content.length < 500 -> 200L
-    content.length < 2_000 -> 300L
-    content.length < 32_000 -> 500L
-    content.length < 64_000 -> 1_000L
-    content.length < 128_000 -> 1_500L
-    else -> 2_000L
+    content.length < 500 -> 50L
+    content.length < 2_000 -> 80L
+    content.length < 8_000 -> 120L
+    content.length < 32_000 -> 200L
+    content.length < 64_000 -> 400L
+    else -> 800L
 }
 
 

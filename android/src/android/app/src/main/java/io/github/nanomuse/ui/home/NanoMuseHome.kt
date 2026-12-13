@@ -5,7 +5,6 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.SizeTransform
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -44,7 +43,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
@@ -52,7 +50,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
-import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import com.openminis.app.R
 import com.openminis.app.agent.SoulStore
@@ -388,7 +385,7 @@ fun NanoMuseHome(
 
     // The drawer + tab shell, as a local composable so it can share every piece of state above
     // and still be one branch of the phase switch below.
-    // nanoMuse: the frosted pill bar blurs this shell's content; the shell is the haze source.
+    // nanoMuse: bottom bar no longer blurs; no haze source (full-screen blur recording was jank).
     val hazeState = rememberHazeState()
     val homeShell: @Composable () -> Unit = {
     ModalNavigationDrawer(
@@ -480,26 +477,19 @@ fun NanoMuseHome(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .hazeSource(hazeState)
                     // No bottom inset: the pill bar is an overlay and the content
                     // slides behind it for the frosted blur. The chat and each tab
                     // keep their own scrollable content above the pill.
                     .consumeWindowInsets(PaddingValues(bottom = bottom)),
             ) {
-                // Chat tab — always composed, hidden while another tab is on top.
+                // Chat tab: composed only while visible. Keeping it alive under
+                // other tabs meant every streaming token recomposed the whole
+                // timeline behind the page on top — the tab-switch lag.
                 val chatVisible = tab == HomeTab.CHAT
-                // Fades a touch slower than the page above it fades in, so the switch reads as
-                // one cross-fade rather than a cut to the canvas.
-                val chatAlpha by animateFloatAsState(
-                    targetValue = if (chatVisible) 1f else 0f,
-                    animationSpec = tween(if (chatVisible) 120 else 220),
-                    label = "chatAlpha",
-                )
-                Box(
+                if (chatVisible) Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .zIndex(0f)
-                        .graphicsLayer { alpha = chatAlpha },
+                        .zIndex(0f),
                 ) {
                     val sid = chatSessionId
                     if (directCfg.enabled) {

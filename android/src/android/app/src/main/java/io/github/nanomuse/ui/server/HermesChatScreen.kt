@@ -45,7 +45,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -163,7 +163,7 @@ fun HermesChatScreen(
     val state by HermesServerStore.state.collectAsState()
     var input by rememberSaveable { mutableStateOf("") }
     var menuOpen by remember { mutableStateOf(false) }
-    val listState = rememberLazyListState()
+    val listState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
     val scope = rememberCoroutineScope()
 
     // Attachments picked on the phone, uploaded when the message is sent.
@@ -479,6 +479,10 @@ fun HermesChatScreen(
                         contentType = { _, ev -> ev::class.simpleName ?: "event" },
                     ) { idx, ev ->
                         val prev = visibleEvents.getOrNull(idx - 1)
+                        // Smooth in/out for the just-sent bubble and the
+                        // stream -> final swap instead of a hard cut.
+                        Box(Modifier.animateItem()) {
+                        Column {
                         val divider = formatDividerIfNeeded(prev?.ts, ev.ts)
                         if (divider != null) {
                             Box(
@@ -521,6 +525,8 @@ fun HermesChatScreen(
                                 )
                             },
                         )
+                        }
+                        }
                     }
                     if (stream != null && (stream.text.isNotBlank() || stream.reasoning.isNotBlank())) {
                         item(key = "stream:${stream.id}", contentType = "stream") {

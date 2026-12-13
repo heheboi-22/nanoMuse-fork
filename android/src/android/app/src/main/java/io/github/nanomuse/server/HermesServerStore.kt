@@ -144,7 +144,16 @@ object HermesServerReducer {
                 }
                 val existingList = state.events[ev.thread]
                 val nextEvents = if (existingList != null) {
-                    state.events + (ev.thread to upsertEvent(existingList, ev))
+                    // Drop the optimistic local bubble this server event confirms.
+                    val base = if (ev is HermesTimelineEvent.User) {
+                        existingList.filterNot {
+                            it.id.startsWith("local:") &&
+                                (it as? HermesTimelineEvent.User)?.text == ev.text
+                        }
+                    } else {
+                        existingList
+                    }
+                    state.events + (ev.thread to upsertEvent(base, ev))
                 } else {
                     state.events
                 }
@@ -402,6 +411,24 @@ object HermesServerStore {
 
     private var appContext: Context? = null
     private var wsHandle: HermesServerClient.WsHandle? = null
+    private val deltaBuffer = mutableListOf<JSONObject>()
+    private var deltaFlushScheduled = false
+
+    private fun flushDeltas() {
+        val frames: List<JSONObject>
+        synchronized(deltaBuffer) {
+            if (deltaBuffer.isEmpty()) {
+                deltaFlushScheduled = false
+                return
+            }
+            frames = deltaBuffer.toList()
+            deltaBuffer.clear()
+            deltaFlushScheduled = false
+        }
+        _state.update { prev ->
+            frames.fold(prev) { acc, f -> HermesServerReducer.applyWsFrame(acc, f) }
+        }
+    }
     private var activeUrl: String = ""
 
     private val client: HermesServerClient by lazy {
@@ -454,6 +481,24 @@ object HermesServerStore {
             }
 
             override fun onMessage(frame: JSONObject) {
+                // Stream deltas arrive per token; applying each one recomposes
+                // the whole chat. Buffer them for a frame or two and apply the
+                // batch in a single state update — same text, far less jank.
+                val kind = frame.optString("kind")
+                if (kind == "delta" || kind == "reasoning_delta") {
+                    synchronized(deltaBuffer) {
+                        deltaBuffer.add(frame)
+                        if (!deltaFlushScheduled) {
+                            deltaFlushScheduled = true
+                            scope.launch {
+                                delay(48)
+                                flushDeltas()
+                            }
+                        }
+                    }
+                    return
+                }
+                flushDeltas()
                 var snapshotForPrefs: HermesStateSnapshot? = null
                 _state.update { prev ->
                     val next = HermesServerReducer.applyWsFrame(prev, frame)
@@ -648,9 +693,34 @@ object HermesServerStore {
         val mustQueue = st.isThreadWorking(threadId) ||
             st.queuedMessages[threadId].orEmpty().isNotEmpty()
         if (!mustQueue) {
+            // Optimistic bubble: the message appears the instant send is
+            // tapped instead of after the network round-trip. The server
+            // event replaces it (reducer + performSend drop the local twin);
+            // a failed send removes it and surfaces the error.
+            val localId = "local:" + java.util.UUID.randomUUID().toString()
+            val optimistic = HermesTimelineEvent.User(
+                id = localId,
+                ts = java.time.Instant.now().toString(),
+                thread = threadId,
+                text = text,
+                files = files,
+            )
+            _state.update { st ->
+                val list = st.events[threadId]
+                if (list == null) st
+                else st.copy(events = st.events + (threadId to (list + optimistic)))
+            }
             scope.launch {
-                runCatching { performSend(threadId, text, files, language) }
-                    .onFailure { err -> _state.update { it.copy(error = err.message) } }
+                runCatching { performSend(threadId, text, files, language, localId = localId) }
+                    .onFailure { err ->
+                        _state.update { st ->
+                            st.copy(
+                                error = err.message,
+                                events = st.events + (threadId to
+                                    st.events[threadId].orEmpty().filterNot { it.id == localId }),
+                            )
+                        }
+                    }
             }
             return
         }
@@ -725,10 +795,17 @@ object HermesServerStore {
         files: List<HermesAttachment>,
         language: String,
         queuedId: String? = null,
+        localId: String? = null,
     ) {
         val (ev, meta) = client.send(threadId, text, language, files.map { it.path })
         _state.update { st ->
             var next = st
+            if (localId != null) {
+                next = next.copy(
+                    events = next.events + (threadId to
+                        next.events[threadId].orEmpty().filterNot { it.id == localId }),
+                )
+            }
             if (queuedId != null) {
                 next = next.copy(
                     queuedMessages = next.queuedMessages + (threadId to
