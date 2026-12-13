@@ -1,0 +1,43 @@
+name: Android builder image
+
+# Builds and pushes the base CI image (JDK 21 + Android SDK/NDK + Go) to GHCR
+# so the Android APK workflow starts with everything installed instead of
+# spending ~1:16 on setup actions every run.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, my-fork]
+    paths:
+      - ".github/ci/android-builder/Dockerfile"
+      - ".github/workflows/android-builder-image.yml"
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  image:
+    name: build and push builder image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: docker/setup-buildx-action@8d2750c68a42422c25e1f38df5b89e6a3f796b7 # v3
+
+      - uses: docker/login-action@9780b0c442fbb1117ed29e0efdb90e5acfb2491e # v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@10e90e3645eae34f1e60eebf5f8b7e5e5c3c1a1a # v6
+        with:
+          context: .github/ci/android-builder
+          push: true
+          tags: |
+            ghcr.io/heheboi-22/nanomuse-android-builder:ndk27.2.12479018-go1.26-jdk21
+            ghcr.io/heheboi-22/nanomuse-android-builder:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
