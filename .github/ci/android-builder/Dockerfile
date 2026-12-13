@@ -42,3 +42,28 @@ RUN GOTOOLCHAIN=auto go install golang.org/x/mobile/cmd/gomobile@latest \
     && chmod -R a+rwX /root/go /opt/android-sdk
 
 WORKDIR /workspace
+
+# --- Prewarm: Gradle dependencies + native artifacts baked in ---
+# Re-dispatch the image workflow after dependency/native changes; the APK
+# workflow then only pays for Kotlin incremental compile.
+COPY android /opt/nm-prewarm/android
+COPY scripts /opt/nm-prewarm/scripts
+RUN cd /opt/nm-prewarm \
+    && export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION" \
+    && GOTOOLCHAIN=auto bash scripts/android/build-natives.sh \
+    && mkdir -p /opt/nm-natives/assets /opt/nm-natives/jniLibs/arm64-v8a /opt/nm-natives/libs \
+    && cp android/src/android/app/src/main/assets/proot-aarch64 \
+          android/src/android/app/src/main/assets/alpine-minirootfs.tar.gz \
+          /opt/nm-natives/assets/ \
+    && cp android/src/android/app/src/main/jniLibs/arm64-v8a/libproot.so \
+          android/src/android/app/src/main/jniLibs/arm64-v8a/libproot-loader.so \
+          android/src/android/app/src/main/jniLibs/arm64-v8a/libproot-loader32.so \
+          /opt/nm-natives/jniLibs/arm64-v8a/ 2>/dev/null || true \
+    && cp android/src/android/app/libs/rclone.aar /opt/nm-natives/libs/ \
+    && cd android/src/android \
+    && ./gradlew :app:assembleDebug --console=plain --no-daemon --build-cache \
+    && cd /opt/nm-prewarm \
+    && rm -rf android/src/android/app/build android/src/android/build \
+              android/src/android/.gradle \
+    && rm -rf /root/.gradle/daemon /root/.gradle/.tmp \
+    && chmod -R a+rwX /root/.gradle /opt/nm-natives

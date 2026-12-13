@@ -44,7 +44,18 @@ jobs:
           export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION"
           export GOROOT="$(go env GOROOT)" GOPATH="$(go env GOPATH)"
           export PATH="$GOPATH/bin:$PATH"
-          bash scripts/android/build-natives.sh
+          if [ -f /opt/nm-natives/libs/rclone.aar ]; then
+            # Native artifacts baked into the builder image.
+            mkdir -p android/src/android/app/src/main/assets \
+                     android/src/android/app/src/main/jniLibs/arm64-v8a \
+                     android/src/android/app/libs
+            cp /opt/nm-natives/assets/* android/src/android/app/src/main/assets/
+            cp /opt/nm-natives/jniLibs/arm64-v8a/* android/src/android/app/src/main/jniLibs/arm64-v8a/ 2>/dev/null || true
+            cp /opt/nm-natives/libs/rclone.aar android/src/android/app/libs/
+            echo "native artifacts from builder image"
+          else
+            bash scripts/android/build-natives.sh
+          fi
 
       - name: Unit tests
         working-directory: android/src/android
