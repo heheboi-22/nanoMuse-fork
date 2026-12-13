@@ -23,6 +23,9 @@ jobs:
     name: unit tests
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    env:
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
     container:
       image: ghcr.io/heheboi-22/nanomuse-android-builder:ndk27.2.12479018-go1.26-jdk21
       credentials:
