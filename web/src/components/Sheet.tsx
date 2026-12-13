@@ -39,11 +39,15 @@ export function Sheet({
   // reactive: re-renders when the viewport crosses the breakpoint
   const wide = useSyncExternalStore(
     (cb) => {
+      if (typeof window === "undefined" || typeof window.matchMedia !== "function") return () => {};
       const mq = window.matchMedia("(min-width: 1024px)");
       mq.addEventListener("change", cb);
       return () => mq.removeEventListener("change", cb);
     },
-    () => window.matchMedia("(min-width: 1024px)").matches,
+    () =>
+      typeof window !== "undefined" && typeof window.matchMedia === "function"
+        ? window.matchMedia("(min-width: 1024px)").matches
+        : false,
     () => false,
   );
   const docked = right && wide;

@@ -2033,6 +2033,10 @@ const zhCN: Record<string, string> = {
   "the address must start with http:// or https://": "地址必须以 http:// 或 https:// 开头",
   "that is nanoMuse Cloud; it is the account, not an endpoint": "那是 nanoMuse Cloud；它是账号，不是接口",
   "a key has no spaces in it": "密钥里不会有空格",
+  Completed: "已完成",
+  Running: "运行中",
+  Live: "实时",
+  "Open conversation": "打开对话",
 };
 
 export default zhCN;
