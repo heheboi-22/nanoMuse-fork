@@ -1565,4 +1565,12 @@
     <string name="nm_wait_relay_retrying">モデルが混雑しています。自動で再試行中（%1$d 秒）…</string>
     <string name="nm_wait_retrying">モデルが混雑しています。自動で再試行中（%1$d/%2$d）…</string>
     <string name="nm_wait_retrying_countdown">モデルが混雑しています。%3$d 秒後に自動再試行（%1$d/%2$d）…</string>
+    <string name="nm_server_attach">添付</string>
+    <string name="nm_server_attach_photo">写真</string>
+    <string name="nm_server_attach_file">ファイル</string>
+    <string name="nm_server_voice_note">ボイスメモ</string>
+    <string name="nm_server_voice_input">音声入力</string>
+    <string name="nm_server_remove_attachment">添付を削除</string>
+    <string name="nm_server_queued">待機中</string>
+    <string name="nm_server_recording">録音中</string>
 </resources>

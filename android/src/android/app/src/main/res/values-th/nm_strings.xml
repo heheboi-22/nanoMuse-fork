@@ -1565,4 +1565,12 @@
     <string name="nm_wait_relay_retrying">โมเดลไม่ว่าง กำลังลองใหม่อัตโนมัติ (%1$d วินาที)…</string>
     <string name="nm_wait_retrying">โมเดลไม่ว่าง กำลังลองใหม่อัตโนมัติ (%1$d/%2$d)…</string>
     <string name="nm_wait_retrying_countdown">โมเดลไม่ว่าง จะลองใหม่อัตโนมัติใน %3$d วินาที (%1$d/%2$d)…</string>
+    <string name="nm_server_attach">แนบ</string>
+    <string name="nm_server_attach_photo">รูปภาพ</string>
+    <string name="nm_server_attach_file">ไฟล์</string>
+    <string name="nm_server_voice_note">ข้อความเสียง</string>
+    <string name="nm_server_voice_input">ป้อนด้วยเสียง</string>
+    <string name="nm_server_remove_attachment">ลบไฟล์แนบ</string>
+    <string name="nm_server_queued">อยู่ในคิว</string>
+    <string name="nm_server_recording">กำลังบันทึก</string>
 </resources>

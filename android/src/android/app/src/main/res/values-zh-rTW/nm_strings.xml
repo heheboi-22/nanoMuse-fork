@@ -1535,4 +1535,12 @@
     <string name="nm_wait_relay_retrying">模型繁忙，正在自動重試（%1$d 秒）…</string>
     <string name="nm_wait_retrying">模型繁忙，正在自動重試（%1$d/%2$d）…</string>
     <string name="nm_wait_retrying_countdown">模型繁忙，%3$d 秒後自動重試（%1$d/%2$d）…</string>
+    <string name="nm_server_attach">加入附件</string>
+    <string name="nm_server_attach_photo">照片</string>
+    <string name="nm_server_attach_file">檔案</string>
+    <string name="nm_server_voice_note">語音訊息</string>
+    <string name="nm_server_voice_input">語音輸入</string>
+    <string name="nm_server_remove_attachment">移除附件</string>
+    <string name="nm_server_queued">排隊中</string>
+    <string name="nm_server_recording">錄音中</string>
 </resources>

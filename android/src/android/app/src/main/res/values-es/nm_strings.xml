@@ -1569,4 +1569,12 @@
     <string name="nm_wait_relay_retrying">Modelo ocupado, reintentando automáticamente (%1$d s)…</string>
     <string name="nm_wait_retrying">Modelo ocupado, reintentando automáticamente (%1$d/%2$d)…</string>
     <string name="nm_wait_retrying_countdown">Modelo ocupado, reintentando en %3$d s (%1$d/%2$d)…</string>
+    <string name="nm_server_attach">Adjuntar</string>
+    <string name="nm_server_attach_photo">Foto</string>
+    <string name="nm_server_attach_file">Archivo</string>
+    <string name="nm_server_voice_note">Nota de voz</string>
+    <string name="nm_server_voice_input">Entrada de voz</string>
+    <string name="nm_server_remove_attachment">Quitar adjunto</string>
+    <string name="nm_server_queued">En cola</string>
+    <string name="nm_server_recording">Grabando</string>
 </resources>

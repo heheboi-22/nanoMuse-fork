@@ -1577,4 +1577,12 @@
     <string name="nm_wait_relay_retrying">Model zajęty, automatyczna ponowna próba (%1$d s)…</string>
     <string name="nm_wait_retrying">Model zajęty, automatyczna ponowna próba (%1$d/%2$d)…</string>
     <string name="nm_wait_retrying_countdown">Model zajęty, ponowna próba za %3$d s (%1$d/%2$d)…</string>
+    <string name="nm_server_attach">Załącz</string>
+    <string name="nm_server_attach_photo">Zdjęcie</string>
+    <string name="nm_server_attach_file">Plik</string>
+    <string name="nm_server_voice_note">Notatka głosowa</string>
+    <string name="nm_server_voice_input">Wprowadzanie głosowe</string>
+    <string name="nm_server_remove_attachment">Usuń załącznik</string>
+    <string name="nm_server_queued">W kolejce</string>
+    <string name="nm_server_recording">Nagrywanie</string>
 </resources>

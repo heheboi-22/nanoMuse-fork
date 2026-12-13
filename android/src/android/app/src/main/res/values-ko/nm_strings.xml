@@ -1565,4 +1565,12 @@
     <string name="nm_wait_relay_retrying">모델이 혼잡해 자동으로 다시 시도 중입니다 (%1$d초)…</string>
     <string name="nm_wait_retrying">모델이 혼잡해 자동으로 다시 시도 중입니다 (%1$d/%2$d)…</string>
     <string name="nm_wait_retrying_countdown">모델이 혼잡해 %3$d초 후 자동 재시도합니다 (%1$d/%2$d)…</string>
+    <string name="nm_server_attach">첨부</string>
+    <string name="nm_server_attach_photo">사진</string>
+    <string name="nm_server_attach_file">파일</string>
+    <string name="nm_server_voice_note">음성 메모</string>
+    <string name="nm_server_voice_input">음성 입력</string>
+    <string name="nm_server_remove_attachment">첨부 제거</string>
+    <string name="nm_server_queued">대기 중</string>
+    <string name="nm_server_recording">녹음 중</string>
 </resources>
