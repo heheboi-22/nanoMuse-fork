@@ -48,6 +48,8 @@ WORKDIR /workspace
 # workflow then only pays for Kotlin incremental compile.
 COPY android /opt/nm-prewarm/android
 COPY scripts /opt/nm-prewarm/scripts
+# Compile only in prewarm: packaging would bake a debug-signed APK into the
+# build cache and CI would reuse it, ignoring the real signing key.
 RUN cd /opt/nm-prewarm \
     && export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION" \
     && GOTOOLCHAIN=auto bash scripts/android/build-natives.sh \
