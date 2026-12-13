@@ -45,6 +45,7 @@ _ENV_PATTERN = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)(?::-([^}]*))?\}")
 #: ChatGPT sign-in (``nanomuse chatgpt login``), which needs no key and no URL
 PROTOCOLS: tuple[str, ...] = ("openai", "openai_responses")
 CHATGPT_PROVIDER = "chatgpt"
+GEMINI_OAUTH_PROVIDER = "gemini_oauth"
 
 
 def check_provider(value: str) -> str:
@@ -53,11 +54,13 @@ def check_provider(value: str) -> str:
     v = str(value or "").strip()
     if not v:
         return "openai"
-    if v in PROTOCOLS or v == CHATGPT_PROVIDER:
+    if v in PROTOCOLS or v in (CHATGPT_PROVIDER, GEMINI_OAUTH_PROVIDER):
         return v
     entry = catalogue.load().get(v)
     if entry is None:
-        choices = ", ".join((*PROTOCOLS, CHATGPT_PROVIDER, *catalogue.load().ids()))
+        choices = ", ".join(
+            (*PROTOCOLS, CHATGPT_PROVIDER, GEMINI_OAUTH_PROVIDER, *catalogue.load().ids())
+        )
         raise ValueError(f"unknown provider {v!r}; one of: {choices}")
     if catalogue.protocol_provider(entry.protocol) is None:
         raise ValueError(
@@ -69,9 +72,9 @@ def check_provider(value: str) -> str:
 
 def resolve_provider(provider: str, base_url: str | None) -> tuple[str, str | None]:
     """What a ``provider`` setting means on the wire: the protocol (``openai`` /
-    ``openai_responses`` / ``chatgpt``) and the base URL — the catalogue's when the slot
+    ``openai_responses`` / ``chatgpt`` / ``gemini_oauth``) and the base URL — the catalogue's when the slot
     names an entry and leaves ``base_url`` empty."""
-    if provider in PROTOCOLS or provider == CHATGPT_PROVIDER:
+    if provider in PROTOCOLS or provider in (CHATGPT_PROVIDER, GEMINI_OAUTH_PROVIDER):
         return provider, base_url
     from nanomuse.llm import catalogue
 
@@ -146,7 +149,7 @@ class LLMSettings(BaseModel):
         if "base_url" not in self.model_fields_set:
             self.base_url = None
         if "model" not in self.model_fields_set:
-            if self.provider == CHATGPT_PROVIDER:
+            if self.provider in (CHATGPT_PROVIDER, GEMINI_OAUTH_PROVIDER):
                 self.model = ""
             else:
                 from nanomuse.llm import catalogue
@@ -248,6 +251,8 @@ class AgentSettings(BaseModel):
     # model still knows a screenshot was there. 0 = keep every picture.
     max_context_images: int = 4
     show_thinking: bool = False
+    # Opt-in read-only shadow goal evaluation (records to <data_dir>/goal-shadow.db).
+    goal_shadow_eval: bool = False
     # Optional free-text profile injected into the system prompt.
     user_profile: str = ""
     # Extra instructions appended to the system prompt.
@@ -297,11 +302,17 @@ class ReviewSettings(MediaSettings):
         return self
 
 
+# Keep the original value readable without expanding an existing user's grants.
+UNATTENDED_MODES = ("unattended", "unattended_local")
+SENTINEL_MODES = ("ask", "strict", "auto", *UNATTENDED_MODES)
+
+
 class SentinelSettings(BaseModel):
     # ask    : safe/moderate run freely, sensitive actions need approval (default)
     # strict : moderate *and* sensitive actions need approval
-    # auto   : approve everything except explicit deny rules (unattended runs / CI)
-    mode: Literal["ask", "strict", "auto"] = "ask"
+    # auto   : existing CLI policy, with warnings and private-data checks
+    # unattended_local : skip discretionary approvals for work requested locally
+    mode: Literal["ask", "strict", "auto", "unattended", "unattended_local"] = "ask"
     always_ask_tools: list[str] = Field(default_factory=lambda: ["send_email", "shell"])
     always_allow_tools: list[str] = Field(default_factory=list)
     deny_tools: list[str] = Field(default_factory=list)
@@ -401,15 +412,24 @@ class ContactsSettings(BaseModel):
 
 class SearchSettings(BaseModel):
     """Who answers ``web_search``. DuckDuckGo needs nothing and is the default; Brave,
-    Tavily and Serply want a key, You.com, Parallel and Keenable take one or go without,
+    Tavily, Serply, SpecStream and AI/ML API want a key, You.com, Parallel and Keenable take one or go without,
     SearXNG wants the URL of an instance. A failed search falls back to DuckDuckGo once,
     with a note, so a lapsed key does not stop a task."""
 
     provider: Literal[
-        "duckduckgo", "brave", "tavily", "serply", "you", "parallel", "keenable", "searxng"
+        "duckduckgo",
+        "brave",
+        "tavily",
+        "serply",
+        "you",
+        "parallel",
+        "keenable",
+        "specstream",
+        "aimlapi",
+        "searxng",
     ] = "duckduckgo"
-    # Brave / Tavily / Serply, You.com, Parallel and Keenable optionally. May be a vault
-    # placeholder: the app stores it as {{vault:SEARCH_API_KEY}}.
+    # Brave / Tavily / Serply / SpecStream / AI/ML API, You.com, Parallel and Keenable optionally.
+    # May be a vault placeholder: the app stores it as {{vault:SEARCH_API_KEY}}.
     api_key: str = ""
     # SearXNG: your instance, e.g. "http://127.0.0.1:8080".
     base_url: str = ""
@@ -759,6 +779,10 @@ class Settings(BaseModel):
         return self.data_dir / "goals.db"
 
     @property
+    def goal_shadow_db(self) -> Path:
+        return self.data_dir / "goal-shadow.db"
+
+    @property
     def reminders_db(self) -> Path:
         return self.data_dir / "reminders.db"
 
@@ -893,7 +917,10 @@ def _apply_env_overrides(raw: dict[str, Any]) -> None:
         ("NANOMUSE_SEARCH_BASE_URL", "base_url"),
     ):
         if val := os.environ.get(env):
-            raw.setdefault("connectors", {}).setdefault("search", {})[key] = val
+            search = raw.setdefault("connectors", {}).setdefault("search", {})
+            if key == "provider" and val != search.get("provider", "duckduckgo"):
+                search.pop("api_key", None)
+            search[key] = val
     server = raw.setdefault("server", {})
     if val := os.environ.get("NANOMUSE_SERVER_HOST"):
         server["host"] = val
@@ -981,6 +1008,8 @@ def save_app_settings(data_dir: Path, data: dict[str, Any]) -> None:
 
 def apply_app_settings(settings: Settings, data: dict[str, Any]) -> None:
     """Layer app-managed settings over ``settings`` in place."""
+    if (mode := data.get("sentinel_mode")) in SENTINEL_MODES:
+        settings.sentinel.mode = mode
     if isinstance(review := data.get("sentinel_review"), dict):
         # Empty slot fields deliberately restore the active execution model. Validate the
         # whole slot so malformed persisted limits cannot create an unbounded observer.
@@ -1036,8 +1065,12 @@ def apply_app_settings(settings: Settings, data: dict[str, Any]) -> None:
             "you",
             "parallel",
             "keenable",
+            "specstream",
+            "aimlapi",
             "searxng",
         ):
+            if web.provider != search["provider"]:
+                web.api_key = ""
             web.provider = search["provider"]
         for key in ("api_key", "base_url"):
             if key in search and search[key] is not None:

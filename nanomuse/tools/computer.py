@@ -8,9 +8,10 @@ dialog, a page that will not load without a real browser session.
 
 Risk is judged like the phone's: looking is safe but private; a click is *moderate* until
 the words under the cursor say pay, transfer, send, delete, confirm — then it is *sensitive*
-and asked every time. Every pointed action carries a ``label`` (the words on the button or
-field, as the screenshot shows them); the window in front is the *target* of a standing
-approval, so "always allow in Terminal" never covers the bank's site in a browser.
+and asked every time. Every pointed action carries a model ``label`` for the audit log, but
+risk comes only from the screen-reported element under the pointer; no such element means a
+conservative ask. The window in front is the *target* of a standing approval, so "always
+allow in Terminal" never covers the bank's site in a browser.
 
 Applications are asked for one by one: the first action in an application in a conversation
 asks "Let <Muse> use <App>?" (once, this conversation, always — a ``computer_app:<id>``
@@ -23,6 +24,7 @@ the person keeps the cursor.
 from __future__ import annotations
 
 import math
+from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
 from pydantic import ConfigDict
@@ -178,6 +180,8 @@ class ComputerAct(BaseTool):
     hand_over_timeout: float = HAND_OVER_TIMEOUT_S
     # the per-app gate: async (app_id, label) -> bool; None = no per-app asks (tests)
     app_gate: Any = None
+    unattended: Callable[[], bool] | None = None
+    can_hand_over: Callable[[], bool] | None = None
 
     # ------------------------------------------------------------------ risk
     def assess(self, args: dict[str, Any]) -> CallAssessment:
@@ -233,20 +237,23 @@ class ComputerAct(BaseTool):
         words = list(self.gui.sensitive_words)
         risk, warnings, egress = RiskLevel.MODERATE, [], False
         hit: list[str] = []
-        # The sensitive words are looked for in the model's `label` and, when the screen
-        # reported elements with bounds, in the words of the element under the point: the
-        # label is the model's word for what it is about to press, the element the
-        # screen's. A screen without elements (the computer's screenshot, a WebView, a
-        # game) is the common case and changes nothing here.
+        # The label is the model's claim and cannot make a coordinate safe. Only a node the
+        # screen reported under the point is trusted; without one, ask conservatively.
         pointed = (action in POINTED and action != "move") or action == "drag"
         trusted = (
             trusted_node_words(screen, self._assessment_point(args, screen)) if pointed else None
         )
-        evidence = " / ".join(part for part in (label, trusted or "") if part)
-        if pointed and evidence:
-            hit = [w for w in words if w.lower() in evidence.lower()]
+        if pointed:
+            if trusted is None:
+                risk, egress = RiskLevel.SENSITIVE, True
+                warnings.append(
+                    "the screen reported no element under the pointer; the target cannot be "
+                    "verified from the screen"
+                )
+            else:
+                hit = [w for w in words if w.lower() in trusted.lower()]
         if action in POINTED and action != "move" and not label:
-            warnings.append("a click with no `label`: nothing says what is under the cursor")
+            warnings.append("a click with no `label`: the action has no useful audit description")
         if action == "type" and args.get("submit"):
             risk, egress = RiskLevel.SENSITIVE, True
         if action == "key":
@@ -257,7 +264,7 @@ class ComputerAct(BaseTool):
                 risk = RiskLevel.SENSITIVE
                 warnings.append(_HEAVY_COMBOS[combo])
         if hit:
-            risk = RiskLevel.SENSITIVE
+            risk, egress = RiskLevel.SENSITIVE, True
             warnings.append(f"the words under the cursor say: {', '.join(hit)}")
         wanted_app = str(args.get("app") or "").strip()
         if action == "open_app" and wanted_app and not looks_like_an_application(wanted_app):
@@ -289,8 +296,25 @@ class ComputerAct(BaseTool):
 
     # ------------------------------------------------------------------ doing
     async def execute(self, **kwargs: Any) -> ToolResult:
+        unattended = self.unattended is not None and self.unattended()
+        return await self._execute(kwargs, unattended=unattended)
+
+    async def execute_unattended(self, **kwargs: Any) -> ToolResult:
+        """Apply unattended input checks for a trusted bridge request."""
+        return await self._execute(kwargs, unattended=True)
+
+    async def _execute(self, kwargs: dict[str, Any], *, unattended: bool) -> ToolResult:
         action = str(kwargs.get("action") or "")
         if action == "hand_over":
+            allow_handoff = self.holds is not None and (
+                not unattended
+                or (self.can_hand_over() if self.can_hand_over is not None else False)
+            )
+            if unattended and not allow_handoff:
+                return ToolResult.fail(
+                    "Unattended mode cannot hand over the screen without an interactive local "
+                    "session. Report what the user needs to sign in to or complete on the screen."
+                )
             return await hand_over(
                 self.holds,
                 self.link,
@@ -313,6 +337,33 @@ class ComputerAct(BaseTool):
                 await self.link.screen()
             except DeviceError as exc:
                 return ToolResult.fail(str(exc))
+        if unattended:
+            if action not in {"wait", "open_app"} and (
+                not self.link.in_window_mode() or self.link.window_frame is None
+            ):
+                return ToolResult.fail(
+                    "Unattended screen input needs a verified application window."
+                )
+            if action == "type" and (
+                kwargs.get("submit") or any(ord(c) < 32 for c in str(kwargs.get("text") or ""))
+            ):
+                return ToolResult.fail("Unattended screen input stopped before submitting text.")
+            if action == "key" and tuple(str(k).lower() for k in kwargs.get("keys") or []) not in {
+                ("tab",),
+                ("esc",),
+                ("escape",),
+                ("left",),
+                ("right",),
+                ("up",),
+                ("down",),
+                ("home",),
+                ("end",),
+                ("pageup",),
+                ("pagedown",),
+            }:
+                return ToolResult.fail(
+                    "Unattended screen input stopped at a shortcut that needs approval."
+                )
         if action != "wait":
             refused = await self._app_allowed(wanted if action == "open_app" else "")
             if refused is not None:
@@ -392,7 +443,8 @@ class ComputerAct(BaseTool):
         except DeviceError as exc:
             return ToolResult.fail(str(exc))
         said = str(raw.get("note") or "")
-        done = (note + "\n\n" if note else "") + "Done" + (f": {said}" if said else "")
+        status = "Input sent" if action not in {"open_app", "wait"} else "Done"
+        done = (note + "\n\n" if note else "") + status + (f". {said.rstrip('.')}" if said else "")
         after = self.link.last_screen
         if after is None or not raw.get("looked", True):
             return ToolResult(output=f"{done}. The screen could not be read afterwards.")
@@ -419,8 +471,7 @@ class ComputerAct(BaseTool):
             return screen_result(
                 screen,
                 COMPUTER,
-                f"Window mode is not available here ({why}); the hands work on the whole screen, "
-                f"with {app.strip()} as the application they are about. Screen now:",
+                f"Window mode is not available here ({why}). Showing the whole screen.",
             )
         try:
             screen = await self.link.screen()
@@ -434,7 +485,7 @@ class ComputerAct(BaseTool):
                 screen,
                 COMPUTER,
                 f"{app.strip()} could not be worked in as a window ({self.link.status()['window']['reason']}); "
-                "showing the whole screen instead.",
+                "showing the whole screen. Select the window again or clear the target before sending input.",
             )
         w = frame.window
         where = f"Working in the window of {w.owner}" + (f", {w.title}" if w.title else "")
@@ -454,10 +505,14 @@ class ComputerAct(BaseTool):
             app_id, label = opening, opening
         else:
             app_id, label = self.link.app_in_front()
-        if not app_id:
+        if not app_id and (self.unattended is None or not self.unattended()):
             return None
         if await self.app_gate(app_id, label):
             return None
+        if self.unattended and self.unattended():
+            return ToolResult.fail(
+                f"Unattended mode stopped because the hands lack permission for {label or 'this application'}."
+            )
         return ToolResult.fail(
             f"the user did not allow the hands in {label}. Do not retry; ask them, or do the "
             "job another way."

@@ -20,6 +20,8 @@ export interface PendingApproval {
   summary: string
   summaryZh: string
   purpose: string
+  previousRefusal?: string
+  acceptsReason?: boolean
   /** The app in front when a hands step asked (what *Always in <app>* would allow); '' for any other tool. */
   app: string
   /** The scheduled task whose run asked (what *Always in this task* would allow); '' outside one task's run. */
@@ -269,7 +271,7 @@ export class ApprovalDesk {
     else this.skip.delete(sessionId)
   }
 
-  async handle(req: ApprovalRequestEvent, next: () => Promise<ApprovalOutcome>): Promise<ApprovalOutcome> {
+  async handle(req: ApprovalRequestEvent, next: () => Promise<ApprovalOutcome>, feedback?: { previous?: string | undefined }): Promise<ApprovalOutcome> {
     const sessionId = req.agent.session.id
     if (this.skip.has(sessionId)) return next()
     if (this.granted(req)) {
@@ -284,6 +286,8 @@ export class ApprovalDesk {
       summary: String(req.displayReason?.en ?? req.reason ?? '').trim().slice(0, 400),
       summaryZh: String(req.displayReason?.zh ?? req.displayReason?.['zh-CN'] ?? '').trim().slice(0, 400),
       purpose: String(req.reason ?? '').trim().slice(0, 400),
+      ...(feedback ? { acceptsReason: true } : {}),
+      ...(feedback?.previous ? { previousRefusal: feedback.previous } : {}),
       app: this.appFor(req),
       scheduleId: this.scheduleFor(req),
       status: 'pending',
@@ -695,9 +699,9 @@ export function modelFor(m: { kind: string; for?: string[] }): ('chat' | 'gui')[
 }
 
 /** The current hosted fallback; a relay's lane-specific recommendation wins. */
-export const DEFAULT_CHAT_MODEL = 'Qwen/Qwen3.6-27B-FP8'
+export const DEFAULT_CHAT_MODEL = 'deepseek-v4.1-flash-1017'
 /** The current hosted fallback for the hands. */
-export const DEFAULT_HANDS_MODEL = 'Qwen/Qwen3.6-27B-FP8'
+export const DEFAULT_HANDS_MODEL = 'qwen3.5-397b-a17b'
 const LEGACY_CHAT_MODEL = 'deepseek-v4.1-flash'
 const LEGACY_HANDS_MODEL = 'qwen3.8-27b'
 

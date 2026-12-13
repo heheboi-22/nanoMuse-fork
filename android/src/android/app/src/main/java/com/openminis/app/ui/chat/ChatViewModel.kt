@@ -78,6 +78,7 @@ import com.openminis.app.offload.OffloadPermissionManager
 import com.openminis.app.service.SessionActivityTracker
 import com.openminis.app.service.SessionConcurrencyManager
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
@@ -453,8 +454,8 @@ class ChatViewModel(
         /// Max per-tool-call retained `accumulated` JSON snapshots from
         /// `ToolInputDelta`. Drained on preflight failure for diagnosis.
         private const val TOOL_INPUT_CHUNK_RING_MAX = 10
-        /** Auto-retry backoff schedule (seconds). Mirrors iOS retryDelays, scaled to task spec: 1s → 2s → 4s. */
-        private val AUTO_RETRY_DELAYS_SEC = intArrayOf(1, 2, 4)
+        /** Auto-retry backoff schedule (seconds): generous patience before surfacing a failure. */
+        val AUTO_RETRY_DELAYS_SEC = intArrayOf(2, 4, 8, 12, 16)
 
         /**
          * Factory for use with `viewModel(factory = ...)`. Binds the ChatViewModel
@@ -1245,7 +1246,9 @@ class ChatViewModel(
                 providerRepository, context,
             ),
             memoryEnabled = _memoryEnabled.value,
-        ))
+        ) + if (io.github.nanomuse.hands.Hands.enabled(context)) { // nanoMuse: use the in-app screen tool for chat tasks.
+            listOf(io.github.nanomuse.hands.HandsChatTool.definition())
+        } else emptyList())
 
     /**
      * Per-session loop detector. Reset alongside [agentHistory] whenever the
@@ -3316,6 +3319,8 @@ class ChatViewModel(
      * up. Mirrors iOS `pendingSendText` / `pendingSendAttachments`.
      */
     private var pendingSendText: String? = null
+    private var nmPendingFeedScope: String? = null // nanoMuse: parked alongside the composer text.
+    private var nmPendingLocalApproval = false // nanoMuse: preserve composer origin across compaction.
 
     private val _showCompactBeforeSendPrompt = MutableStateFlow(false)
     val showCompactBeforeSendPrompt: StateFlow<Boolean> = _showCompactBeforeSendPrompt.asStateFlow()
@@ -3332,7 +3337,8 @@ class ChatViewModel(
         pendingSendText = null
         // nanoMuse: the outgoing-request guard performs one bounded attempt after the new
         // message is saved. A pre-send failure must not start the same attempt again (#719).
-        sendMessage(text, skipContextCheck = true)
+        sendMessage(text, skipContextCheck = true, feedScope = nmPendingFeedScope.also { nmPendingFeedScope = null },
+            localApproval = nmPendingLocalApproval.also { nmPendingLocalApproval = false }) // nanoMuse
     }
 
     /** Dialog action: send without compacting. */
@@ -3340,7 +3346,8 @@ class ChatViewModel(
         _showCompactBeforeSendPrompt.value = false
         val text = pendingSendText ?: return
         pendingSendText = null
-        sendMessage(text, skipContextCheck = true)
+        sendMessage(text, skipContextCheck = true, feedScope = nmPendingFeedScope.also { nmPendingFeedScope = null },
+            localApproval = nmPendingLocalApproval.also { nmPendingLocalApproval = false }) // nanoMuse
     }
 
     /** Dialog dismissed — restore the text to the composer so it isn't lost. */
@@ -3348,6 +3355,7 @@ class ChatViewModel(
         _showCompactBeforeSendPrompt.value = false
         pendingSendText?.let { _inputText.value = it }
         pendingSendText = null
+        nmPendingLocalApproval = false // nanoMuse: a dismissed draft has no live approval scope.
     }
 
     // nanoMuse: local trims precede summaries, and an early failure can still leave room.
@@ -5890,7 +5898,7 @@ class ChatViewModel(
      * current agent loop finishes, drainQueuedPrompts() consumes the queue.
      * Mirrors iOS AIChatViewModel.enqueuePrompt().
      */
-    fun enqueuePrompt(text: String) {
+    fun enqueuePrompt(text: String, feedScope: String? = null, localApproval: Boolean = false) { // nanoMuse: background callers have no local receipt.
         val trimmed = text.trim()
         val pendingAttachments = _attachments.value
         if ((trimmed.isBlank() && pendingAttachments.isEmpty()) || !_isStreaming.value) return
@@ -5899,6 +5907,8 @@ class ChatViewModel(
             id = "queued_${System.currentTimeMillis()}_${(Math.random() * 1_000_000).toInt()}",
             text = trimmed,
             attachments = pendingAttachments,
+            feedScope = feedScope, // nanoMuse: preserve local composer origin while queued.
+            localApproval = localApproval, // nanoMuse: preserve the origin through the queue.
         )
         _promptQueue.value = _promptQueue.value + prompt
 
@@ -6051,6 +6061,11 @@ class ChatViewModel(
             bodyPartsJson = queuedPaste?.partsJson,
         )
         val userEntity = chatRepository.appendMessage(sid, "user", userPartsJson)
+        // nanoMuse: an injected non-composer turn cannot inherit the previous turn's local receipt.
+        if (queued.any { !it.localApproval }) {
+            kotlin.coroutines.coroutineContext[io.github.nanomuse.guard.LocalApprovalScope]?.enabled = false
+        }
+        io.github.nanomuse.feed.FeedChatEvidence.recorded(context, queued.map { it.feedScope }.distinct().singleOrNull(), userEntity, _memoryEnabled.value) // nanoMuse: only wholly composer-authored turns.
         io.github.nanomuse.sync.ConversationSync.sent(sid) // nanoMuse: pushed at send (C8), then "working" (C9)
         agentHistory.add(
             LLMMessage(
@@ -6197,7 +6212,8 @@ class ChatViewModel(
                 prepared.attachedFilesXml,
                 bodyPartsJson = drainPaste?.partsJson,
             )
-            chatRepository.appendMessage(sid, "user", userPartsJson)
+            val savedUser = chatRepository.appendMessage(sid, "user", userPartsJson)
+            io.github.nanomuse.feed.FeedChatEvidence.recorded(context, queued.map { it.feedScope }.distinct().singleOrNull(), savedUser, _memoryEnabled.value) // nanoMuse
             io.github.nanomuse.sync.ConversationSync.sent(sid) // nanoMuse: pushed at send (C8), then "working" (C9)
 
             agentHistory.add(LLMMessage(
@@ -6211,12 +6227,18 @@ class ChatViewModel(
             ))
 
             try {
-                runAgentLoop(
-                    provider = provider,
-                    systemPrompt = systemPrompt,
-                    fallbackProviders = fallbackProviders,
-                    fallbackStrategy = fallbackStrategy,
-                )
+                // nanoMuse: merge only wholly local prompts into a quiet turn.
+                withContext(io.github.nanomuse.guard.LocalApprovalScope(
+                    queued.all { it.localApproval },
+                    io.github.nanomuse.guard.SafetyLevels.userProvidedMatcher { _messages.value.asSequence().filter { it.role == "user" }.map { it.content }.toList() },
+                )) {
+                    runAgentLoop(
+                        provider = provider,
+                        systemPrompt = systemPrompt,
+                        fallbackProviders = fallbackProviders,
+                        fallbackStrategy = fallbackStrategy,
+                    )
+                }
                 nmAfterTurn() // nanoMuse: queued prompts complete turns too
             } catch (e: CancellationException) {
                 Log.d(TAG, "Agent loop (queued-drain) cancelled")
@@ -6271,7 +6293,12 @@ class ChatViewModel(
     internal fun nmCancelHeadless(turnId: String): Boolean =
         io.github.nanomuse.hub.HeadlessTurn.stop(nmHeadlessReceipt, turnId) { cancelStream() }
 
-    fun sendMessage(text: String) {
+    // nanoMuse: only a send from the local composer may nominate personal Feed material.
+    fun sendMessage(text: String) = nmRouteMessage(text, null)
+    fun nmSendComposer(text: String) = nmRouteMessage(text,
+        io.github.nanomuse.feed.FeedChatEvidence.scope(context, realSessionId.ifEmpty { sessionId }, _memoryEnabled.value),
+        localApproval = true)
+    private fun nmRouteMessage(text: String, feedScope: String?, localApproval: Boolean = false) {
         if (!sessionLoaded.value) return // nanoMuse: keep drafts/history intact until initial restore completes.
         // nanoMuse: explicit device work is routed before any local model or avatar action.
         val others = io.github.nanomuse.hub.Hub.others(context)
@@ -6285,9 +6312,9 @@ class ChatViewModel(
                 if (nmRemoteBridge.sendTo(server, text, carrying, _isCompacting.value)) return
             } else if (nmRemoteBridge.refuseNoServer(text)) return
         }
-        if (_isStreaming.value) { enqueuePrompt(text); return }
+        if (_isStreaming.value) { enqueuePrompt(text, feedScope, localApproval); return } // nanoMuse: carry the author through the queue.
         if (nmInterceptAvatar(text)) { nmCountableTurn = false; return }
-        sendMessage(text, skipContextCheck = false)
+        sendMessage(text, skipContextCheck = false, feedScope = feedScope, localApproval = localApproval) // nanoMuse: composer origin.
     }
 
     // nanoMuse: only the adapter touches upstream state; the lifecycle lives in RemoteChatBridge.
@@ -6349,7 +6376,7 @@ class ChatViewModel(
         val draft = _inputText.value
         val draftAttachments = _attachments.value
         _attachments.value = next.attachments
-        sendMessage(next.text)
+        nmRouteMessage(next.text, next.feedScope, next.localApproval) // nanoMuse: restore the origin of this queued message.
         if (_inputText.value.isEmpty() || _inputText.value == draft) {
             _inputText.value = draft
             _attachments.value = draftAttachments
@@ -6762,7 +6789,8 @@ class ChatViewModel(
      *   re-entry with `skipCompactCheck`.
      */
     // nanoMuse: the optional receipt identifies the exact headless invocation's user row.
-    private fun sendMessage(text: String, skipContextCheck: Boolean, headless: io.github.nanomuse.hub.HeadlessTurn.Receipt? = null) {
+    private fun sendMessage(text: String, skipContextCheck: Boolean, headless: io.github.nanomuse.hub.HeadlessTurn.Receipt? = null,
+                            feedScope: String? = null, localApproval: Boolean = false) { // nanoMuse: local composer consent.
         // [T-android-paste-mediaref] `[Pasted#N]` markers are NOT expanded here
         // any more.
         //
@@ -6783,7 +6811,7 @@ class ChatViewModel(
         val trimmed = text.trim()
         // While streaming, enqueue instead of silently dropping (iOS: send vs enqueuePrompt).
         if (_isStreaming.value) {
-            enqueuePrompt(text)
+            enqueuePrompt(text, feedScope, localApproval) // nanoMuse: preserve the origin if streaming started.
             return
         }
         // T180: allow attachments-only sends (no caption). Mirrors iOS, where
@@ -6805,6 +6833,8 @@ class ChatViewModel(
             when (checkContextBeforeSend()) {
                 PreSendContextAction.PROCEED -> {}
                 PreSendContextAction.COMPACT_THEN_SEND -> {
+                    nmPendingFeedScope = feedScope // nanoMuse: retain consent across pre-send compaction.
+                    nmPendingLocalApproval = localApproval // nanoMuse: retain composer origin.
                     pendingSendText = text
                     _inputText.value = ""
                     compactAndSendPending()
@@ -6813,6 +6843,8 @@ class ChatViewModel(
                 PreSendContextAction.ASK_USER -> {
                     // Park the text on the VM (not the composer) so the dialog
                     // owns it; cancelCompactBeforeSend puts it back.
+                    nmPendingFeedScope = feedScope // nanoMuse: retain consent across pre-send compaction.
+                    nmPendingLocalApproval = localApproval // nanoMuse: retain composer origin.
                     pendingSendText = text
                     _inputText.value = ""
                     _showCompactBeforeSendPrompt.value = true
@@ -6879,7 +6911,12 @@ class ChatViewModel(
         val headlessJob = viewModelScope.launch { // nanoMuse: retain the parent job that owns setup and streaming.
             streamJob = coroutineContext[Job] // nanoMuse: Stop during the setup (session, attachments, the user row) cancels it too, not only the agent loop launched below (#340)
             var streamLaunched = false
-            var userRowShown = false // nanoMuse: set once the person's line is on screen; a Stop before that gives the composer its text back (#340)
+            var userRowSaved = false // nanoMuse: the database commit is the retry boundary.
+            fun restoreUnsentDraft() {
+                if (userRowSaved || headless != null) return
+                if (_inputText.value.isEmpty()) _inputText.value = text
+                if (_attachments.value.isEmpty()) _attachments.value = currentAttachments
+            }
             try {
             // Ensure session exists in DB (creates on first message for draft sessions)
             val activeSessionId = ensureSession()
@@ -6894,12 +6931,6 @@ class ChatViewModel(
             // BEFORE persisting, so the stored message carries a mediaRef per
             // paste instead of one huge text part.
             val pasted = buildPastedParts(trimmed, activeSessionId)
-            if (pasted != null) {
-                // Safe to clear now: the content is on disk and the parts JSON
-                // below references it, so nothing depends on the buffer any more.
-                _pastedTexts.value = _pastedTexts.value.filterNot { it.id in pasted.consumedIds }
-            }
-
             // Save user message — text + persisted mediaRef parts so images survive
             // a session reload (T128). Non-image attachments still only contribute
             // their name (rendered as a file tile) and are not persisted.
@@ -6910,6 +6941,9 @@ class ChatViewModel(
                 bodyPartsJson = pasted?.partsJson,
             )
             val persistedUser = chatRepository.appendMessage(activeSessionId, "user", userPartsJson)
+            userRowSaved = true // nanoMuse: errors after this point must not re-stage the same message.
+            if (pasted != null) _pastedTexts.value = _pastedTexts.value.filterNot { it.id in pasted.consumedIds }
+            io.github.nanomuse.feed.FeedChatEvidence.recorded(context, feedScope, persistedUser, _memoryEnabled.value) // nanoMuse: keeps only the row reference.
             headless?.saved(persistedUser.id) // nanoMuse: publish identity only after persistence.
             io.github.nanomuse.sync.ConversationSync.sent(activeSessionId) // nanoMuse: the person's line reaches the other devices at send (C8), then "working" (C9)
             io.github.nanomuse.chat.RoutineWakes.claim(activeSessionId, persistedUser.id) // nanoMuse: a routine's prompt is marked as such on its row
@@ -6937,7 +6971,6 @@ class ChatViewModel(
                 attachmentUris = prepared.nonImageUris + (pasted?.uiUris ?: emptyList()),
             )
             _messages.value = _messages.value + userMsg
-            userRowShown = true // nanoMuse: (#340)
             val imageParts = prepared.imageParts
 
             // T132: build the user contentParts in iOS order — caption first
@@ -7013,7 +7046,10 @@ class ChatViewModel(
 
             // Start agent loop with fallback. _isStreaming was set synchronously at top.
             streamLaunched = true
-            streamJob = launch(Dispatchers.IO) {
+            streamJob = launch(Dispatchers.IO + io.github.nanomuse.guard.LocalApprovalScope(
+                localApproval,
+                io.github.nanomuse.guard.SafetyLevels.userProvidedMatcher { _messages.value.asSequence().filter { it.role == "user" }.map { it.content }.toList() },
+            )) { // nanoMuse: same native origin through the tool calls.
                 AppLogger.info(TAG_STREAM, "send streamJob ENTER sid=$activeSessionId")
                 try {
                     // [T-STALL-DIAG] Snapshot BEFORE the (possibly blocking)
@@ -7103,11 +7139,13 @@ class ChatViewModel(
                 headless?.requestStop() // nanoMuse: setup cancellation belongs to this receipt.
                 // nanoMuse: Stop before the user row is on screen means the message was not sent; the
                 // composer gets its text and attachments back instead of losing them (#340)
-                if (!streamLaunched && !userRowShown) {
-                    if (_inputText.value.isEmpty()) _inputText.value = text
-                    if (_attachments.value.isEmpty()) _attachments.value = currentAttachments
-                }
+                if (!streamLaunched) restoreUnsentDraft()
                 throw e
+            } catch (e: Exception) {
+                // nanoMuse: a missing chat or a failed draft write must not escape the UI coroutine.
+                AppLogger.error(TAG_STREAM, "send setup failed: ${e.javaClass.simpleName}")
+                restoreUnsentDraft()
+                _error.value = context.getString(R.string.nm_chat_setup_failed)
             } finally {
                 if (!streamLaunched) {
                     headless?.fail() // nanoMuse: setup ended without an executable turn.
@@ -8456,12 +8494,13 @@ class ChatViewModel(
                             )
                             // nanoMuse: the words under the face follow the pill — as soon as the
                             // model's tool_title is in, the status line says it (not only at dispatch).
-                            if (!partialTitle.isNullOrEmpty() && partialTitle != SessionActivityTracker.currentToolTitle.value) {
+                            if (!partialTitle.isNullOrEmpty() && partialTitle != SessionActivityTracker.sessionTools.value[activeSessionId]?.toolTitle) {
                                 SessionActivityTracker.updateToolStatus(
                                     status = "Running: ${prev.toolName}",
                                     toolName = prev.toolName,
                                     isRunning = true,
                                     toolTitle = partialTitle,
+                                    sessionId = activeSessionId,
                                 )
                             }
                             // T256 tier 2: gate UI push by tool kind. file_write/file_edit
@@ -8611,15 +8650,18 @@ class ChatViewModel(
                     if (e is CancellationException && e.cause == null) throw e  // real job cancellation
                     val actual = unwrapFlowException(e)
                     val isRateLimit = actual is com.openminis.app.data.model.LLMError.RateLimited
+                    val isPermanentQuota = (actual as? com.openminis.app.data.model.LLMError.RateLimited)?.isPermanentQuota == true
                     val is5xx = actual is com.openminis.app.data.model.LLMError.ProviderError &&
                         actual.detail.contains(Regex("[5][0-9]{2}"))
-                    // Auto-retry on transient network/5xx/transient errors on the SAME provider
-                    // before considering a fallback (mirrors iOS streamWithAutoRetry).
-                    // Rate limits are provider-level signals that should trigger fallback immediately,
-                    // not retry on the same provider.
+                    val isTransientProviderMsg = actual is com.openminis.app.data.model.LLMError.ProviderError &&
+                        io.github.nanomuse.cloud.RelayRefusal.isTransientErrorText(actual.detail)
+                    // Auto-retry transient network / 5xx / busy / non-quota 429 errors on the SAME provider
+                    // before considering a fallback or interrupting the user's session.
                     val isTransient = actual is com.openminis.app.data.model.LLMError.NetworkError ||
                         actual is com.openminis.app.data.model.LLMError.TransientError ||
-                        is5xx
+                        (isRateLimit && !isPermanentQuota) ||
+                        is5xx ||
+                        isTransientProviderMsg
                     // nanoMuse: one server-overflow retry is allowed only after local work
                     // measurably shrinks the same request. No blind resend of identical history.
                     var recoveredContext = false
@@ -8630,15 +8672,20 @@ class ChatViewModel(
                         recoveredContext = measureRawTokens() < before
                     }
                     if ((isTransient || recoveredContext) && retryAttempt < AUTO_RETRY_DELAYS_SEC.size) {
-                        val delaySec = if (recoveredContext) 0 else AUTO_RETRY_DELAYS_SEC[retryAttempt]
+                        val hintedRetryAfter = when (actual) {
+                            is com.openminis.app.data.model.LLMError.TransientError -> actual.retryAfterS
+                            is com.openminis.app.data.model.LLMError.RateLimited -> actual.retryAfterS
+                            else -> null
+                        }
+                        val baseDelaySec = if (recoveredContext) 0 else AUTO_RETRY_DELAYS_SEC[retryAttempt]
+                        val delaySec = if (recoveredContext) 0 else maxOf(baseDelaySec, (hintedRetryAfter ?: 0).coerceAtMost(30))
                         retryAttempt += 1
                         val errDesc = actual.message ?: actual.javaClass.simpleName
                         Log.w(TAG, "🔁 Transient error on ${currentProvider.model.displayName}, retry $retryAttempt/${AUTO_RETRY_DELAYS_SEC.size} in ${delaySec}s: $errDesc")
                         withContext(Dispatchers.Main) {
                             _autoRetryAttempt.value = retryAttempt
-                            // Show the error inline on the streaming assistant message during countdown.
-                            // Keeps isStreaming=true so the UI doesn't tear down the streaming state.
-                            setTransientInlineError("$errDesc — retrying ($retryAttempt/${AUTO_RETRY_DELAYS_SEC.size})…")
+                            // Keep streaming UI calm via NmWaitLine instead of flashing a red error banner.
+                            clearInlineError()
                         }
                         try {
                             for (remaining in delaySec downTo 1) {
@@ -8708,7 +8755,7 @@ class ChatViewModel(
                     // makes the intent explicit and avoids a one-frame
                     // flash of the stale banner.
                     withContext(Dispatchers.Main) { clearInlineError() }
-                    val shouldFallback = isRateLimit || is5xx ||
+                    val shouldFallback = isRateLimit || is5xx || isTransient ||
                         fallbackStrategy == com.openminis.app.data.model.FallbackStrategy.always
                     val nextCandidate = if (shouldFallback) remainingFallbacks.removeFirstOrNull() else null
                     val next = nextCandidate?.provider
@@ -9035,6 +9082,7 @@ class ChatViewModel(
                     toolName = name,
                     isRunning = true,
                     toolTitle = dispatchToolTitle,
+                    sessionId = activeSessionId,
                 )
                 // JSON repair (T-tool-json-repair b2c4f8a6): salvage truncated /
                 // type-mismatched / typo'd args BEFORE preflight rejects them.
@@ -9267,10 +9315,12 @@ class ChatViewModel(
                         ToolBlockStatus.FAILED -> com.openminis.app.service.ToolOutcome.Error
                         else -> com.openminis.app.service.ToolOutcome.Unknown
                     }
-                    SessionActivityTracker.clearToolRunning(toolOutcome)
+                    SessionActivityTracker.clearToolRunning(toolOutcome, sessionId = activeSessionId)
                     android.util.Log.d("ToolChain[VM]", "[turn=$turn] block[$blockIdx] status→$finalStatus title=${result.toolTitle} contentLen=${finalContent.length}")
                     allToolBlocks[blockIdx] = allToolBlocks[blockIdx].copy(
                         toolStatus = finalStatus,
+                        handsRunId = io.github.nanomuse.hands.HandsReplay.receiptId(name, argsStr, result.output), // nanoMuse
+                        handsProgress = null, // nanoMuse: live status is not part of the saved turn.
                         content = finalContent,
                         toolTitle = result.toolTitle.ifEmpty { allToolBlocks[blockIdx].toolTitle },
                         durationMs = elapsed,
@@ -9526,6 +9576,15 @@ class ChatViewModel(
             // bindMounts map and would surface another session's
             // /var/minis/{workspace,attachments,offloads,browser} files.
             ReadImageTool.NAME -> executeReadImageTool(argsJson)
+            io.github.nanomuse.hands.HandsChatTool.NAME -> { // nanoMuse: keep the native chat turn through screen approvals.
+                val session = activeSessionId
+                val progress = observeHandsProgress(session, toolId, toolBlocks, assistantId, currentText)
+                try {
+                    io.github.nanomuse.hands.HandsChatTool.execute(context, session, argsJson)
+                } finally {
+                    progress.cancel()
+                }
+            }
             "shell_execute" -> executeShellCommand(argsJson, toolId, toolBlocks, assistantId, currentText)
             "browser_use" -> executeBrowserUseTool(argsJson)
             "memory_write" -> executeMemoryWriteTool(argsJson)
@@ -9669,6 +9728,42 @@ class ChatViewModel(
             "bash /tmp/.minis-exec-\$\$.sh; rc=\$?; rm -f /tmp/.minis-exec-\$\$.sh; exit \$rc )"
     }
 
+    // nanoMuse: show background Hands progress for both native chat and existing shell calls.
+    private fun observeHandsProgress(
+        dispatchSessionId: String,
+        toolId: String,
+        toolBlocks: MutableList<AssistantBlock>,
+        assistantId: String,
+        currentText: String,
+    ): Job {
+        val preexistingOwner = io.github.nanomuse.hands.HandsRunProgress.state.value
+            ?.takeIf { it.active }
+            ?.owner
+        return viewModelScope.launch(start = CoroutineStart.UNDISPATCHED) {
+            var acceptedRunId: String? = null
+            io.github.nanomuse.hands.HandsRunProgress.state.collect { snapshot ->
+                if (snapshot == null || !snapshot.background ||
+                    snapshot.sessionId != dispatchSessionId ||
+                    snapshot.owner == preexistingOwner
+                ) {
+                    return@collect
+                }
+                if (acceptedRunId == null) {
+                    if (!snapshot.active) return@collect
+                    acceptedRunId = snapshot.runId
+                }
+                if (snapshot.runId != acceptedRunId) return@collect
+                val idx = toolBlocks.indexOfFirst { it.id == toolId }
+                if (idx >= 0) {
+                    toolBlocks[idx] = toolBlocks[idx].copy(
+                        handsProgress = io.github.nanomuse.hands.HandsRunProgress.describe(context, snapshot),
+                    )
+                    updateAssistantMessage(assistantId, currentText, true, toolBlocks)
+                }
+            }
+        }
+    }
+
     private suspend fun executeShellCommand(
         argsJson: String,
         toolId: String,
@@ -9676,6 +9771,7 @@ class ChatViewModel(
         assistantId: String,
         currentText: String,
     ): ToolExecutionResult {
+        var handsProgressJob: Job? = null
         return try {
             val args = JSONObject(argsJson)
             var command = args.optString("command", "")
@@ -9685,6 +9781,19 @@ class ChatViewModel(
 
             if (command.isBlank()) {
                 return ToolExecutionResult("Error: 'command' is required", false, toolTitle = toolTitle)
+            }
+
+            // nanoMuse: old chat history may still name the shell route. Guide it before any input runs.
+            val isHandsRun = io.github.nanomuse.hands.HandsReplay.isRunCommand("shell_execute", argsJson)
+            if (isHandsRun && io.github.nanomuse.guard.SafetyLevels.autoApprovesLocal &&
+                kotlin.coroutines.coroutineContext[io.github.nanomuse.guard.LocalApprovalScope]?.enabled == true &&
+                io.github.nanomuse.hands.Hands.enabled(context)
+            ) {
+                return ToolExecutionResult(
+                    "The screen task has not started. Call hands_run directly with the same task and app. " +
+                        "This keeps the current chat's Unattended approval scope. There is no separate Hands switch.",
+                    false, toolTitle = toolTitle,
+                )
             }
 
             // nanoMuse: delete / send / pay stop for the user's yes; installs run with a notice.
@@ -9739,7 +9848,6 @@ class ChatViewModel(
             val dispatchSessionId = activeSessionId
             android.util.Log.w("ShellExecDiag",
                 "executeShell dispatch=$dispatchSessionId rawSessionId=$sessionId realSessionId=$realSessionId isDraft=$isDraft cmd=${command.take(120).replace('\n', ' ')}")
-
             // [T-bash-on-demand] Detect busybox-ash-incompatible bash syntax and,
             // if found, transparently install + switch to bash. Install time is
             // NOT charged against the command timeout (OnDemandBash has its own
@@ -9771,6 +9879,10 @@ class ChatViewModel(
                     is OnDemandBash.Outcome.Unavailable ->
                         bashReminder = BashismReminder.build(bashism.hits, outcome.reason)
                 }
+            }
+
+            if (isHandsRun) {
+                handsProgressJob = observeHandsProgress(dispatchSessionId, toolId, toolBlocks, assistantId, currentText) // nanoMuse
             }
 
             var result = ExecutionCoordinator.execute(
@@ -9863,6 +9975,8 @@ class ChatViewModel(
             )
         } catch (e: Exception) {
             ToolExecutionResult("Error: ${e.message}", false)
+        } finally {
+            handsProgressJob?.cancel()
         }
     }
 
@@ -10505,7 +10619,7 @@ Available tools:
 - file_read: Read file contents (faster than cat).
 - file_write: Create new files or overwrite existing files (faster than echo/tee).
 - file_edit: Edit existing files with exact string replacement (old_string → new_string). Preferred over file_write for modifications — always file_read first.
-- browser_use: Web browsing (navigate, screenshot, click, type, get_text, scroll, scroll_and_collect, get_readable, get_backbone, fetch, etc.). Starts with a desktop Chrome user agent. Use screenshot to see the page.
+- browser_use: Web browsing (navigate, screenshot, click, type, hand_over, get_text, scroll, scroll_and_collect, get_readable, get_backbone, fetch, etc.). Starts with a desktop Chrome user agent. Use screenshot to see the page. Whenever a webpage needs login, QR scan, SMS/email code, CAPTCHA, or human confirmation (and credentials were not provided upfront in this chat), ALWAYS call browser_use(action="hand_over", reason="...") to pop up the live in-app browser for the user instead of asking them in prose to log in manually.
   当 browser_use 触达 Google 登录 / OAuth 页（accounts.google.com、signin.google.com、myaccount.google.com、oauth2.googleapis.com 等）或网页返回 "disallowed_useragent" / 403 包含 "browser is not secure" 字样时，**不要重试或尝试登录** — Google 永久禁止 in-app WebView 完成登录，重试只会浪费 turn。改为告诉用户："此页面需要在系统 Chrome 完成登录" 并给出可点击的 Markdown link [在 Chrome 中打开](https://accounts.google.com/...)。点该 link 时 app 会跳出 Custom Tab；用户在 Chrome 完成操作后，请他**把所需结果（邮件正文 / 文档摘要 / 表格数据）粘贴回 chat**，你再继续帮他处理。这是 Android 平台限制，不是 bug。${memoryToolListInStablePrefix}
 
 Sandbox directory /var/minis/ (writeability is stated per path):
@@ -11706,6 +11820,16 @@ Scheduled tasks: crontab / at / nohup loops will stop when the app is suspended,
 
 
     fun cancelStream() {
+        // nanoMuse: the background screen runs in a native worker, outside the shell process.
+        // Stop only the run owned by this chat, including either side of a draft-id rename.
+        linkedSetOf(activeSessionId, sessionId, realSessionId)
+            .filter { it.isNotEmpty() }
+            .forEach {
+                io.github.nanomuse.hands.Hands.stopCurrentForSession(
+                    it,
+                    "stopped from this chat",
+                )
+            }
         // nanoMuse: Stop belongs to the remote call; no local shell was started.
         if (nmRemoteBridge.cancel()) return
         nmHeadlessReceipt?.requestStop() // nanoMuse: request local Stop before publishing idle.
@@ -11731,7 +11855,7 @@ Scheduled tasks: crontab / at / nohup loops will stop when the app is suspended,
         // nanoMuse: cancellation must be recorded before the immediate tracker teardown.
         SessionActivityTracker.markReplyIncomplete(activeSessionId)
         publishOverlayReplyExcerpt(activeSessionId)
-        SessionActivityTracker.clearToolRunning(com.openminis.app.service.ToolOutcome.Cancelled)
+        SessionActivityTracker.clearToolRunning(com.openminis.app.service.ToolOutcome.Cancelled, sessionId = activeSessionId)
         SessionActivityTracker.setInactive(activeSessionId)
         if (isDraft && realSessionId.isNotEmpty() && activeSessionId != sessionId) {
             SessionActivityTracker.markReplyIncomplete(sessionId)
@@ -12423,6 +12547,7 @@ Scheduled tasks: crontab / at / nohup loops will stop when the app is suspended,
                                 toolName = value.optString("name", ""),
                                 toolTitle = value.optString("description", ""),
                                 toolArgs = toolInput,
+                                handsRunId = io.github.nanomuse.hands.HandsReplay.receiptId(value.optString("name"), toolInput, result?.output), // nanoMuse
                                 content = result?.output?.lines()?.takeLast(80)?.joinToString("\n") ?: "",
                                 toolStatus = when {
                                     result == null -> ToolBlockStatus.SUCCESS
@@ -12531,7 +12656,10 @@ Scheduled tasks: crontab / at / nohup loops will stop when the app is suspended,
         val merged = mutableListOf<ChatMessage>()
         for (msg in messages) {
             val prev = merged.lastOrNull()
-            if (msg.role == "assistant" && prev?.role == "assistant") {
+            // nanoMuse: a local check-in or a synced final answer is a distinct incoming message.
+            if (msg.role == "assistant" && prev?.role == "assistant" &&
+                !io.github.nanomuse.feed.ChatCheckIns.isMessage(msg.id) && !io.github.nanomuse.feed.ChatCheckIns.isMessage(prev.id) &&
+                msg.id !in io.github.nanomuse.sync.ConversationSync.remoteRows.value && prev.id !in io.github.nanomuse.sync.ConversationSync.remoteRows.value) {
                 // Merge: combine tool blocks, append text, keep the last id.
                 // Deduplicate by block.id — the agent loop may persist the same tool
                 // use in multiple consecutive turns (as it carries tool state across),

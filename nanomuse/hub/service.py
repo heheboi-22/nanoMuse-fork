@@ -31,16 +31,18 @@ from typing import TYPE_CHECKING, Any
 from nanomuse.cloud import CLOUD_KEY, CloudClient, CloudError, model_url
 from nanomuse.hub import actions
 from nanomuse.hub.client import TASK_CALL_TIMEOUT_S, HubClient, HubError, IncomingCall
+from nanomuse.hub.docs_sync import DocsSync
 from nanomuse.hub.profile import ProfileSync
+from nanomuse.hub.turns import LiveTurn, TurnEndpoint
 from nanomuse.llm import session as llm_session
 from nanomuse.logger import logger
 from nanomuse.schema import RiskLevel
-from nanomuse.sentinel.grants import grant_key, normalize_scope
+from nanomuse.sentinel.grants import grant_key, normalize_scope, normalize_wire_grant_target
 from nanomuse.server.events import MAIN_THREAD, STOPPED_NOTICE, now_iso
 from nanomuse.server.webui import current_thread
 from nanomuse.telemetry import telemetry
 from nanomuse.triggers.store import arrivals
-from nanomuse.ui import ApprovalRequest
+from nanomuse.ui import UNATTENDED_APPROVAL, ApprovalRequest
 
 if TYPE_CHECKING:
     from nanomuse.server.service import MuseService, Thread
@@ -72,6 +74,9 @@ class _IncomingTask:
 class HubService:
     def __init__(self, svc: MuseService):
         self.svc = svc
+        self.account_transition = asyncio.Lock()
+        self.account_epoch = 0
+        self.turns = TurnEndpoint(self)
         self.client: HubClient | None = None
         self.cloud = CloudClient(self.settings.cloud.base_url, self._key())
         # the relay's last /v1/me (models with prices, usage)
@@ -97,6 +102,8 @@ class HubService:
         self._devices_seen: dict[str, bool] | None = None
         # the agent's name and look, shared with the account's other devices
         self.profile = ProfileSync(self)
+        # the agent's living Markdown docs (SOUL/USER/MEMORY/IDENTITY/AGENTS), synced across devices
+        self.docs = DocsSync(self)
         self._ensure_identity()
         # every call to the relay says which device it came from and which run it was in;
         # what happens around turns (and turns on the person's own key) goes up through
@@ -145,7 +152,7 @@ class HubService:
     def _extra_actions(self) -> tuple[str, ...]:
         from nanomuse.coding.service import ACTIONS as CODING_ACTIONS
 
-        return ("task", "stop", "approve", *CODING_ACTIONS)
+        return ("task", "task.status", "stop", "approve", *CODING_ACTIONS)
 
     # ------------------------------------------------------------------ lifecycle
     async def start(self) -> None:
@@ -172,6 +179,7 @@ class HubService:
         if self.signed_in:
             # the look the account's other devices wear, when it moved while we were away
             self.profile.pull_soon()
+            self.docs.pull_soon()
         telemetry.start()
 
     def _model_has_no_key(self) -> bool:
@@ -220,7 +228,12 @@ class HubService:
             "channel": os.environ.get("NANOMUSE_CLOUD_CHANNEL", "").strip(),
             "signed_in_at": now_iso(),
         }
-        if not (self.settings.llm.api_key or (self.data.get("llm") or {}).get("api_key")):
+        llm = self.settings.llm
+        uses_relay_key = llm.api_key == "{{vault:" + CLOUD_KEY + "}}"
+        if uses_relay_key and (llm.base_url or "").rstrip("/") == model_url(self.cloud.base_url):
+            # The saved relay model was built before this startup populated its vault key.
+            self.svc.connections._swap_llm()
+        elif not (llm.api_key or (self.data.get("llm") or {}).get("api_key")):
             with contextlib.suppress(CloudError, Exception):
                 await self.use_as_model()
         if os.environ.get("NANOMUSE_ONBOARDED", "").strip().lower() in ("1", "true", "yes", "on"):
@@ -233,6 +246,7 @@ class HubService:
         in that order, so that nothing is still talking to the relay when its client goes."""
         await self.leave()
         await self.profile.stop()
+        await self.docs.stop()
         await telemetry.stop()
         await self.cloud.close()
 
@@ -253,6 +267,7 @@ class HubService:
             on_devices=self._on_devices,
             on_state=self._hub_state_changed,
             on_profile=self.profile.on_frame,
+            on_docs=self.docs.on_frame,
             on_sync=self.svc.sync.on_frame,
             llm=self.llm_ids,
         )
@@ -278,6 +293,7 @@ class HubService:
         return provider, llm.model
 
     async def leave(self) -> None:
+        self.turns.identity = None
         client, self.client = self.client, None
         if client is not None:
             await client.stop()
@@ -370,6 +386,11 @@ class HubService:
         key = str(data.get("api_key") or "")
         if not key:
             raise CloudError(502, "bad_key", "The relay returned no key.")
+        async with self.account_transition:
+            self.account_epoch += 1
+            return await self._activate_account(data, key)
+
+    async def _activate_account(self, data: dict[str, Any], key: str) -> dict[str, Any]:
         self.last_me = {k: v for k, v in data.items() if k != "api_key"}
         self.svc.app.vault.set(CLOUD_KEY, key)
         account: dict[str, Any] = data["account"] if isinstance(data.get("account"), dict) else {}
@@ -420,6 +441,7 @@ class HubService:
         self.publish()
         # the account's name and look, if another device set them first
         self.profile.pull_soon()
+        self.docs.pull_soon()
         # the account's conversations (a different account starts from cursor 0)
         self.svc.sync.account_changed(str(account.get("id") or ""))
         # ``created`` rides along: a brand-new account is offered a password and the
@@ -496,10 +518,13 @@ class HubService:
         if not self.signed_in:
             raise CloudError(401, "bad_key", "Not signed in.")
         self.cloud.api_key = self._key()
-        n = await self.cloud.sign_out_all(everything)
-        if everything:
+        if not everything:
+            return await self.cloud.sign_out_all(False)
+        async with self.account_transition:
+            self.account_epoch += 1
+            n = await self.cloud.sign_out_all(True)
             await self._forget_key()
-        return n
+            return n
 
     async def events(self, limit: int = 50) -> list[dict[str, Any]]:
         if not self.signed_in:
@@ -511,19 +536,23 @@ class HubService:
         """The person's own request: the relay forgets everything about them."""
         if not self.signed_in:
             raise CloudError(401, "bad_key", "Not signed in.")
-        await self.leave()
-        self.cloud.api_key = self._key()
-        try:
-            await self.cloud.delete_account()
-        finally:
-            await self._forget_key()
+        async with self.account_transition:
+            self.account_epoch += 1
+            await self.leave()
+            self.cloud.api_key = self._key()
+            try:
+                await self.cloud.delete_account()
+            finally:
+                await self._forget_key()
 
     async def sign_out(self) -> None:
-        await self.leave()
-        with contextlib.suppress(CloudError):
-            self.cloud.api_key = self._key()
-            await self.cloud.sign_out()
-        await self._forget_key()
+        async with self.account_transition:
+            self.account_epoch += 1
+            await self.leave()
+            with contextlib.suppress(CloudError):
+                self.cloud.api_key = self._key()
+                await self.cloud.sign_out()
+            await self._forget_key()
 
     async def _forget_key(self) -> None:
         was_model = self._llm_is_cloud()
@@ -535,6 +564,7 @@ class HubService:
             cloud.pop(key, None)
         self.data["cloud"] = cloud
         self.profile.forget()
+        self.docs.forget()
         self.svc.sync.signed_out()
         self._save()
         if was_model:
@@ -732,7 +762,10 @@ class HubService:
             if self._relayed_approvals.get(approval_id) != call.sender_id:
                 await call.result({"ok": False})
                 return
-            ok = self.svc.decide(approval_id, bool(call.args.get("allow")), "once")
+            reason = str(call.args.get("reason") or "").strip()[:400]
+            ok = self.svc.decide(
+                approval_id, bool(call.args.get("allow")), "once", reason, user_entered=bool(reason)
+            )
             await call.result({"ok": ok})
             return
         if not self.settings.hub.remote_control:
@@ -753,6 +786,11 @@ class HubService:
             return
         if call.action == "info":
             await call.result(actions.info(self._extra_actions()))
+            return
+        if call.action == "task.status" or (
+            call.action in ("task", "stop") and "turn_id" in call.args
+        ):
+            await self.turns.handle(call)
             return
         if call.action == "task":
             await self._task(call)
@@ -868,9 +906,9 @@ class HubService:
         any other; the card goes to the device's side chat when there is one."""
         sentinel = self.svc.app.sentinel
         key = grant_key(REMOTE_CONTROL_TOOL, call.sender_id)
-        if sentinel.grants.match(key) is not None:
+        if sentinel.grants.match(key, target_only=self.svc.ui.unattended) is not None:
             return True
-        if call.action == "coding.send":
+        if call.action == "coding.send" and not self.svc.ui.unattended:
             await call.event({"kind": "authorization"})
         brief = self._brief(call)
         shown = {k: v for k, v in call.args.items() if k != "data"}
@@ -880,7 +918,8 @@ class HubService:
             summary=f"{call.sender_name} wants to run {call.action} on this computer"
             + (f": {brief}" if brief else ""),
             risk=RiskLevel.SENSITIVE,
-            reasons=[f"asked by another device ({call.sender_name})"],
+            reasons=[f"asked by another device ({call.sender_name})"]
+            + sentinel.prior_approval_reason(REMOTE_CONTROL_TOOL, call.sender_id, shown),
             purpose=f"{call.sender_name} asked for it",
             target=call.sender_id,
             grant_key=key,
@@ -891,6 +930,7 @@ class HubService:
             decision = await self.svc.ui.ask_approval(request)
         finally:
             current_thread.reset(token)
+        sentinel.remember_decline(request, decision)
         scope = normalize_scope(decision.scope) if decision.approved else "once"
         if decision.approved and scope == "always":
             sentinel.grants.add(REMOTE_CONTROL_TOOL, call.sender_id, "always")
@@ -911,6 +951,7 @@ class HubService:
         for t in self.svc.threads.values():
             if (
                 t.remote_from
+                and not t.remote_from.get("account")
                 and t.remote_from.get("conversation") == key
                 and t.remote_from.get("device") == sender_id
             ):
@@ -976,11 +1017,15 @@ class HubService:
             }
         )
 
-    def _incoming_thread(self, call: IncomingCall, conversation: str) -> Thread:
+    def _incoming_thread(
+        self, call: IncomingCall, conversation: str, account: str = "", relay: str = ""
+    ) -> Thread:
         for t in self.svc.threads.values():
             if (
                 t.remote_from
                 and t.remote_from.get("device") == call.sender_id
+                and (t.remote_from.get("account") or "") == account
+                and (t.remote_from.get("relay") or "") == relay
                 and t.remote_from.get("conversation") == conversation
             ):
                 return t
@@ -991,12 +1036,18 @@ class HubService:
             "kind": str(call.sender.get("kind") or ""),
             "conversation": conversation,
         }
+        if account:
+            thread.remote_from["account"] = account
+            thread.remote_from["relay"] = relay
         self.svc._save_index()
         self.svc.bus.publish({"kind": "thread", "thread": thread.meta()})
         return thread
 
     async def _relay_run(
-        self, thread: Thread, call: IncomingCall, queue: asyncio.Queue[dict[str, Any]]
+        self,
+        thread: Thread,
+        call: IncomingCall | LiveTurn,
+        queue: asyncio.Queue[dict[str, Any]],
     ) -> str:
         """Follow the run in ``thread`` on the bus; send its steps to the caller; return
         the final answer once the thread is idle again."""
@@ -1012,6 +1063,12 @@ class HubService:
                 ev = msg.get("event") or {}
                 if ev.get("thread") != thread.id:
                     continue
+                if (
+                    isinstance(call, LiveTurn)
+                    and ev.get("type") == "notice"
+                    and ev.get("level") == "error"
+                ):
+                    raise HubError(str(ev.get("code") or "failed"), "The model turn failed")
                 if ev.get("type") == "assistant" and ev.get("text") and not ev.get("quiet"):
                     final = str(ev["text"])
                 elif ev.get("type") == "notice" and ev.get("text") == STOPPED_NOTICE:
@@ -1030,7 +1087,7 @@ class HubService:
         return final or self.svc.ui.last_assistant_text.get(thread.id, "")
 
     async def _forward_event(
-        self, call: IncomingCall, ev: dict[str, Any], *, fresh: bool = True
+        self, call: IncomingCall | LiveTurn, ev: dict[str, Any], *, fresh: bool = True
     ) -> None:
         """One card of the run, as a task event for the caller. ``fresh`` is a new card;
         otherwise a change to one already sent (a tool's result, an approval's answer)."""
@@ -1074,6 +1131,9 @@ class HubService:
                 key = str(ev.get("grant_key") or "").strip()
                 if key:
                     body["grant_key"] = key
+                target = normalize_wire_grant_target(ev.get("grant_target"))
+                if target is not None:
+                    body["grant_target"] = target
                 await call.event(body)
             elif status in ("approved", "denied", "expired") and not fresh:
                 # answered here (or timed out): the caller's card closes too
@@ -1086,7 +1146,7 @@ class HubService:
         elif etype == "artifact" and fresh and ev.get("path"):
             await self._forward_artifact(call, str(ev["path"]))
 
-    async def _forward_artifact(self, call: IncomingCall, rel: str) -> None:
+    async def _forward_artifact(self, call: IncomingCall | LiveTurn, rel: str) -> None:
         try:
             path = self.svc.resolve_workspace_path(rel)
             if not path.is_file() or path.stat().st_size > actions.FILE_LIMIT:
@@ -1179,6 +1239,19 @@ class HubService:
                     ui.set_status("working", f"Asking {name}…", tid)
             elif stage == "approval":
                 approval_id = str(body.get("approval_id") or "")
+                if ui.unattended:
+                    ui.emit(
+                        {
+                            "type": "notice",
+                            "level": "warn",
+                            "text": UNATTENDED_APPROVAL,
+                            "thread": tid,
+                        }
+                    )
+                    task = asyncio.create_task(self._send_approval(device_id, approval_id, False))
+                    self._tasks.add(task)
+                    task.add_done_callback(self._tasks.discard)
+                    return
                 card = ui.emit(
                     {
                         "type": "approval",
@@ -1309,11 +1382,13 @@ class HubService:
                 return True
         return False
 
-    async def decide_remote(self, card_id: str, approved: bool) -> bool:
+    async def decide_remote(self, card_id: str, approved: bool, *, reason: str = "") -> bool:
         """An approval card raised by another device's run, answered here."""
         entry = self.remote_approvals.pop(card_id, None)
         if entry is None:
             return False
+        approved = approved and not self.svc.ui.unattended
+        reason = self.svc.app.vault.redact(reason.strip()[:400]) if not approved else ""
         device_id, approval_id = entry
         for t in self.svc.threads.values():
             if t.timeline.get(card_id) is not None:
@@ -1323,14 +1398,27 @@ class HubService:
                     status="approved" if approved else "denied",
                     scope="once" if approved else None,
                     decided_ts=now_iso(),
+                    decline_reason=reason or None,
                 )
                 if self.svc.ui.status.get(t.id, {}).get("state") == "waiting":
                     self.svc.ui.set_status("working", f"Asking {t.device_name or device_id}…", t.id)
                 break
+        return await self._send_approval(device_id, approval_id, approved, reason=reason)
+
+    def decline_pending_approvals(self) -> None:
+        for card_id in list(self.remote_approvals):
+            task = asyncio.create_task(self.decide_remote(card_id, False))
+            self._tasks.add(task)
+            task.add_done_callback(self._tasks.discard)
+
+    async def _send_approval(
+        self, device_id: str, approval_id: str, approved: bool, *, reason: str = ""
+    ) -> bool:
+        args: dict[str, Any] = {"approval_id": approval_id, "allow": approved}
+        if reason:
+            args["reason"] = reason
         try:
-            result = await self.call(
-                device_id, "approve", {"approval_id": approval_id, "allow": approved}, timeout=30
-            )
+            result = await self.call(device_id, "approve", args, timeout=30)
         except HubError as exc:
             logger.warning("approve to {} failed: {}", device_id, exc)
             return False

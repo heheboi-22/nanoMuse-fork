@@ -221,9 +221,15 @@ export interface HubStats {
   /** Sockets closed before their hello: an address opening too many, an account with too many open (relay 0.30). */
   refused_connections?: number;
 }
+export interface UpstreamGate {
+  active: number;
+  waiting: number;
+  limit: number;
+}
 export interface Live {
   time: number;
-  gate: { active: number; waiting: number; limit: number };
+  gate: UpstreamGate;
+  model_gates?: Record<string, UpstreamGate>;
   in_flight: { requests: number; accounts: number; limit: number };
   running: RunningCall[];
   hub: HubStats | null;
@@ -850,7 +856,7 @@ export interface Sync {
   conversations: number;
   messages: number;
   bytes: number;
-  limits: { messages: number; text_bytes: number; conversations: number };
+  limits: { messages: number | null; text_bytes: number; conversations: number | null };
 }
 
 export interface Health {
@@ -858,7 +864,8 @@ export interface Health {
   version: string;
   time: number;
   in_flight: { requests: number; accounts: number; limit: number };
-  chat_upstream: { active: number; waiting: number; limit: number; retries: number };
+  chat_upstream: UpstreamGate & { retries: number };
+  model_gates?: Record<string, UpstreamGate>;
   hub: HubStats | null;
   last_hour: { requests: number; upstream_errors: number; content_rejected: number; budget_refused: number; sign_ins: number; sign_in_failures: number };
   db: { size_bytes: number; writable: boolean };
@@ -977,4 +984,75 @@ export interface Nudges {
   defaults: NudgesPolicy;
   stored: boolean;
   updated_at: number | null;
+}
+
+export type AdminPerm =
+  | "analytics.read"
+  | "users.read"
+  | "users.write"
+  | "data.read"
+  | "announcements.write"
+  | "system.read"
+  | "system.write"
+  | "admins.manage";
+
+export type AdminRole = "super_admin" | "operator" | "support" | "analyst" | "custom";
+
+export interface AdminPrincipalView {
+  id: string;
+  username: string;
+  display_name: string;
+  role: AdminRole | string;
+  permissions: AdminPerm[];
+  must_change_password: boolean;
+  via: "session" | "master_token";
+}
+
+export interface AdminAuthStatus {
+  has_admins: boolean;
+  master_token_enabled: boolean;
+  min_password_length: number;
+}
+
+export interface AdminMeResponse {
+  admin: AdminPrincipalView;
+  permissions: AdminPerm[];
+  roles: Record<string, AdminPerm[]>;
+  all_permissions: AdminPerm[];
+}
+
+export interface AdminUserRow {
+  id: string;
+  username: string;
+  display_name: string;
+  role: AdminRole | string;
+  permissions: AdminPerm[];
+  disabled: boolean;
+  must_change_password: boolean;
+  failed_logins: number;
+  locked_until: number | null;
+  created_at: number;
+  updated_at: number;
+  last_login_at: number | null;
+  last_login_ip: string;
+  created_by: string;
+  active_sessions: number;
+}
+
+export interface AdminsListResponse {
+  admins: AdminUserRow[];
+  roles: Record<string, AdminPerm[]>;
+  all_permissions: AdminPerm[];
+}
+
+export interface AdminAuditRow {
+  id: number;
+  ts: number;
+  actor_id: string;
+  actor_username: string;
+  actor_role: string;
+  ip: string;
+  action: string;
+  target: string;
+  detail: string;
 }

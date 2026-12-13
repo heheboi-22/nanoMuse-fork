@@ -4,8 +4,199 @@ All notable changes to nanoMuse. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+### Cloud
+
+### Runtime
+
+### Web
+
+### Desktop
+
+### Android
+
+### iOS
+
+### Project
+
+## [1.0.11] - 2026-12-10 · Lantern
+
+Lantern: multi-device sync now covers living Markdown documents (`SOUL.md`, `USER.md`, `MEMORY.md`, `IDENTITY.md`, `AGENTS.md`), encrypted own-key and custom API providers, unlimited conversation history and chat media. Local safety levels (Cautious, Balanced, Unattended) ship across every client with iOS browser hand-over, resilient transient LLM retries, frameless Android background Hands PiP defaulting to Chat only, native Linux ARM64 `.deb` packaging, secret-free Gemini OAuth, mobile wide-table fullscreen and expanded composer, and multi-admin RBAC plus automated anti-abuse defense on Cloud. The relay is 0.33.0; 1.0.10 clients remain compatible.
+
+- Added native Linux ARM64 `.deb` desktop packaging (`nanoMuse-Desktop-<version>-linux-arm64.deb`) on `ubuntu-24.04-arm`, wired into desktop release artifacts and the release mirror sync script.
+- Changed the 10-second first-token wait line on Android, iOS and desktop to say "Waiting for the model" instead of "The model is busy" when no relay queue status is reported, avoiding misleading busy messages on slow reasoning or own-key models.
+- Added local safety levels (Cautious, Balanced, Unattended) and optional approval decline reasons across Android, iOS, desktop, web and runtime.
+- Fixed Unattended mode to run first-use actions for locally requested tasks without routine approval cards while keeping protected steps under their own permission rules, allowing essential local hand-overs (such as browser or screen sign-in, 2FA, and CAPTCHA) and missing-info prompts, and letting the agent proceed directly when the user already provided non-payment login credentials in chat. Also added browser `hand_over` support on iOS.
+- Set Unattended as the initial safety level on fresh Android installs and kept existing choices on upgrade.
+- Fixed Android chat tasks losing their Unattended approval scope when Hands sends a message. Stopped runs now identify the step that needs permission and report confirmed progress.
+
+- Added official announcements on Android, iOS and desktop, with dismissible cards and a settings list, published from the Cloud console without changing chat history.
+
+- Added LogBrew to the connector catalogue for desktop and phones, with OAuth sign-in, so the agent can read errors with their logs, traces and releases.
+
+### Cloud
+
+- Added multi-admin RBAC (`super_admin`, `ops_admin`, `viewer`) to the Cloud admin console, disabling legacy master-token login automatically once administrator accounts are initialized.
+- Added SMS send rollback on provider delivery failure, Unicode normalization for auth identifiers, and automated anti-abuse defense (IP/device rate windows, disposable-domain checks, and abuse audit logging).
+- Added non-contribute free-usage quota separation and updated privacy policy copy across Cloud and clients.
+- Added multi-device media sync support (`/v1/me/media`) with default-on opt-in controls so chat screenshots and uploaded media follow synced conversations across devices, and allowed legacy Desktop bare `node` User-Agent requests on media endpoints.
+- Added multi-device sync for own-key and custom API providers across Cloud (`/v1/me/providers` with AES-256-GCM encryption at rest and Hub `providers` broadcasts), Desktop, Android, and iOS, with an independent Data controls switch and one-tap cloud deletion; local loopback URLs, OAuth sign-ins, and nanoMuse Cloud itself stay local.
+- Removed the default per-account conversation (2,000) and message (20,000) caps from conversation sync (`limits.conversations` and `limits.messages` now default to `null`) and updated the admin console's Data & Sync view to display Unlimited when no cap is set.
+- Added `/v1/me/docs` and Hub `docs` broadcasts to sync living Markdown documents (`SOUL.md`, `USER.md`, `MEMORY.md`/`GLOBAL.md`, `IDENTITY.md`, and `AGENTS.md`) across desktop, runtime, Android, and iOS with optimistic `base_rev` conflict resolution, secret rejection, and deterministic `MEMORY.md` bullet-union merging.
+- Required the caller's account to already hold a reference before attaching `blob:sha256:` hashes named in recorded chat turns, preventing another account from claiming read access to or blocking deletion of private media blobs.
+- Kept the free-service pause switch effective when the personal usage allowance was unlimited.
+
+- Reserved password-check attempts before hashing so concurrent guesses could not bypass a network's failed-login limit.
+
+- Kept non-Gmail tagged email addresses separate during sign-in and password recovery while preserving existing sessions and Gmail aliases.
+
+- Counted admitted model requests toward the account rate limit even when the provider failed or the client cancelled, preserved the rolling count across restarts and returned a retry delay.
+- Released streaming request slots and account reservations when accounting or sample storage failed, so subsequent requests could continue after storage recovered.
+
+- Limited chat output budgets to the model actually serving the request, so screen operation no longer inherited a larger chat model allowance and failed after its first screenshot.
+
+- Attached reconnecting Hub sockets before closing the replaced connection so single-device and concurrent reconnects stay tracked online for presence, call replies and sign-out disconnects, and committed account deletion or disabling before dropping active Hub sockets.
+- Cleaned up interrupted Hub reconnects and ignored late calls and results from stopped or replaced sockets without disrupting the current connection.
+- Added separate concurrency limits for hosted chat and screen operation so a full chat queue can leave screen-operation slots available.
+- Corrected Cloud chat billing for empty and failed provider responses, including streams.
+- Switched hosted chat, screen operation and picture generation to Baidu Qianfan, retained existing Cloud accounts and saved model choices, and added a Cloud page for short character videos with a portrait and reference audio.
+
+### Runtime
+
+- Added secret-free Google Gemini OAuth (`nanomuse gemini login|status|logout|proxy`, `[llm] provider = "gemini_oauth"`, and gated Android/iOS `GeminiSignIn` / `NanoMuseGeminiSignIn` credential resolvers with zero embedded secrets), supporting Google Cloud / Gemini Code Assist Enterprise and user-supplied Google Cloud Desktop OAuth clients while documenting Google's June 18, 2026 consumer Gemini CLI OAuth shutdown.
+- Added `SOUL.md`, `USER.md`, `MEMORY.md`, `IDENTITY.md`, and `AGENTS.md` living-document support under `<data_dir>/docs/`, injecting non-empty docs into the system prompt with single-home routing guidance and adding the `profile_doc` tool (with `.bak` backups and secret rejection).
+- Fixed ChatGPT sign-in streaming tool calls dropping function arguments when Responses SSE events identify calls by `item_id` or `output_index` instead of `call_id`, or deliver complete arguments only in `.done` events.
+- Kept goal file evidence unknown when its path changed during collection or the artifact had multiple hardlinks.
+- Added host-confirmed evaluation contracts in goals storage (managed with `nanomuse goals contract show`, `set` and `clear` without giving the agent tool write access) and default read-only workspace artifact collectors for the shadow goal observer. For #979.
+- Added `nanomuse goals shadow` to report shadow ledger runs, verdicts, false completions, evidence kinds, conflicts and recent discrepancies from `goal-shadow.db` with read-only SQLite access that creates no file when the database is absent. For #979.
+- Treated unboxed `python_execute` calls and sandboxes without network isolation as network egress for Sentinel taint tracking, and caught comma-separated imports, `from` imports, `Path` deletions and `..` workspace path traversals in `code_reach`.
+- Passed Hub `notify` text and title out of band to `osascript`, PowerShell and `notify-send` instead of interpolating them into command scripts, preventing AppleScript, PowerShell and option injection.
+- Enabled changed-plan reviews, local context for selected-source reviews and follow-up notifications by default while preserving saved off choices. Public-source updates could sync by default when account conversation sync was already enabled, without copying older updates or private-source messages.
+- Added a stable per-conversation prompt cache key for OpenAI's Chat Completions and Responses APIs, while preserving explicit overrides and leaving compatible gateways unchanged.
+
+- Fixed a 401 on the first chat after a hosted runtime restarted with a new account key and a saved Cloud model.
+
+- Added AI/ML API to the own-key catalogue: a pay-as-you-go OpenAI-compatible gateway at `https://api.aimlapi.com/v1`, a key from [aimlapi.com/app/keys](https://aimlapi.com/app/keys); one key reaches models from several labs. Model ids carry the vendor's name as its public `/v1/models` list names them; the default model is `deepseek/deepseek-v4-flash`, and any chat id from that list can be set instead. Chat only here, on the OpenAI shape; picture input, image generation and video are not claimed.
+- Added WorldRouter to the own-key catalogue: a prepaid OpenAI-compatible gateway at `https://inference-api.worldrouter.ai/v1`, a key from [worldrouter.ai/dashboard/api-keys](https://www.worldrouter.ai/dashboard/api-keys); one key reaches GPT, Claude, Gemini, DeepSeek, GLM and other models. Model ids are listed at [worldrouter.ai/models](https://www.worldrouter.ai/models); the default model is `deepseek-v4-flash`, and any id from that list can be set instead. Chat only here, on the OpenAI shape; picture input, image generation and video are not claimed.
+- Added LLMTR to the own-key catalogue: a prepaid OpenAI-compatible gateway at `https://llmtr.com/v1`, a key from [llmtr.com/dashboard/keys](https://llmtr.com/dashboard/keys); one key reaches models from several labs. Model ids carry the vendor's name as its public `/v1/models` list names them; the default model is `qwen/qwen3.8-flash`, and any id from that list can be set instead. Chat only here, on the OpenAI shape; picture input, image generation and video are not claimed.
+- Granted Windows private-file ACLs by the current process user's SID (falling back to domain-qualified username) so private writes to the vault, config and tokens no longer lock the owner out when the computer or domain name matches `USERNAME`.
+- Added a default-off goal shadow observer (`agent.goal_shadow_eval`, storing `goal-shadow.db` under `data_dir`) across the service worker, `nanomuse goals run` and `nanomuse daemon` to record completed, failed and interrupted attempts, including recovery of dead service and CLI runs, without changing goal status or the queued-delivery policy. Windows process-query failures preserve existing run records. Also supplied the missing goal prompt parameter and recovered agent state when cancelling during recall or a tool call. For #979.
+- Added AI/ML API as an optional web search provider: the `web/search` tool of its Toolbox at `tools.aimlapi.com`, with the same key as its models, billed per search to that account and capped at $0.05 a search. The key goes to that host only, and DuckDuckGo remains the default and the fallback.
+- Rejected incomplete or malformed AI/ML API search replies in searches and connection tests, preserved valid empty results, and identified the service's explicit insufficient-balance error.
+- Added SpecStream as an optional web search provider with a user-supplied key. Switching providers clears the previous credential, and DuckDuckGo remains the default.
+- Added criterion tiers (tier 1 and default tier 2) to the goal evaluator so a failing tier-1 outcome criterion with valid evidence marks the run contradicted instead of partial while keeping legacy contract hashes compatible. For #947.
+- Retried failed idempotent workspace writes up to two times through the Sentinel, stopped when target identities changed, and showed the retry note once in the reply. Links and uncertain new files were excluded. For #511.
+- Restored titles, previews and messages for older plain-text DeepSeek Harness sessions on desktop and in the runtime.
+- Added persistent device conversations to the Python runtime. A phone can reconnect to an accepted turn and retrieve its result without starting it again. Relay and account isolation, request conflict checks and saved-history checkpoints prevent recovery into another context; deleting or stopping a pending chat cancels its turn. For #987.
+
+### Web
+
+### Desktop
+
+- Added resilient automatic retries with streaming status updates for transient LLM provider timeouts and network errors, re-probed ProviderSync on credential updates, rewrote synced media links cleanly in rendered Markdown, constrained the desktop browser viewport, and enabled context auto-compact by default.
+- Added `USER.md` alongside `IDENTITY.md`, `SOUL.md`, and `MEMORY.md`, exposed `profile_doc_update` and `forget` tools with single-home routing guidance so living documents evolve proactively, and showed a non-blocking length hint on long `SOUL.md` files.
+- Excluded credential stores (`nanomuse/hands.json`, `nanomuse/connectors.json`), backup copies and non-allowlisted files under `nanomuse/` from the exported agent data archive so Cloud tokens, LLM API keys and MCP OAuth secrets are never written into the zip.
+- Kept Linux screen-operation queues moving when the screen glow resized or closed during input preparation, and explained provider output-limit failures in the chat error card.
+
+- Enabled daily reading and public-update sharing by default while preserving saved off choices. Sharing still required account conversation sync and applied only to new updates based on public sources.
+- Recovered Windows sandbox commands when the inherited temporary directory rejected Low integrity labels, using a checked app-specific directory without changing Windows settings or sandbox restrictions. For #981.
+- Parsed CRLF-delimited and multi-line SSE responses in MCP connectors so servers sending `\r\n\r\n` event frames list and filter their tools reliably.
+- Parsed and normalized `file:` URLs in the Electron navigation guard so encoded dot-segments, backslashes or remote `file://` hosts cannot escape the shell's resources directory.
+- Paused Mac input when its selected window was unavailable, its input permission was missing or the foreground app changed before typing. Desktop Hands also reported when the next screenshot was identical after input.
+- Restored automatic desktop host recovery after ten minutes of stable operation. Repeated early exits still offered manual recovery. Sync, account and model refresh timeouts identified the operation that timed out.
+- Fixed recovery from interrupted Mac clicks and drags, including failed mouse releases and shutdown during a gesture. For #960.
+- Added AI/ML API's hosted MCP server (`https://mcp.aimlapi.com/mcp`) to the connector catalogue for desktop and phones under Search, with OAuth sign-in. Tool and model runs are billed to the person's AI/ML API account; finding tools and models and checking the balance are free.
+
+### Android
+
+- Hid the built-in online voice input button by default on Android so users can rely on keyboard dictation directly, with an opt-in **Built-in voice input button** toggle under Settings → Appearance.
+- Canceled in-flight screen-model calls and hid the floating capsule immediately on Stop in foreground Android Hands runs too, and ran model calls on `Dispatchers.IO` with a bounded wall-clock wait so a stalled call fails cleanly instead of hanging the run thread. For #1032.
+- Changed the `SOUL.md` length indicator to a soft warning that no longer blocks saving or silently drops the personality body from the system prompt; enabled proactive evolution of `SOUL.md`, `USER.md`, and `GLOBAL.md` via `memory_write` (`target: daily|global|user`), always injecting a `USER.md` routing hint and writing first-conversation user address to `USER.md`.
+- Added a full-screen viewer with a portrait/landscape rotation toggle for wide Markdown tables and a full-screen expand editor button for multi-line or long chat prompts.
+- Added a **Read replies** toggle to the chat overflow menu (working in text mode as well as voice mode) and enabled **Read final reply only** by default under Settings → Appearance so TTS skips tool announcements and intermediate notes unless turned off.
+- Added three background-screen overlay modes under Settings → Hands → Background window: Chat only (default on fresh installs, hides the overlay while working and pops up only for approval or handover), Compact pill (starts collapsed with Expand and Stop), and Live preview (frameless Picture-in-Picture overlay).
+- Added resilient transient LLM retries, multi-device chat media sync (default on under Data controls), default-on context auto-compact, side-chat isolation, online device picker polish, snackbar z-order layering, 429 error parity across 16 locales, and SMS resend countdown feedback.
+- Unified Android side-chat headers with the main chat's avatar disc and name pill, and increased the expanded header height when "Show model in header" is enabled so the second model row and thinking pill are no longer clipped.
+- Kept ChatGPT OAuth chat models such as `gpt-6.2-sol` selectable under Settings → Models → Chat when external model metadata omits text output. For #1029.
+- Checked Android background input acceptance for the selected display and app, and stopped for manual takeover when input was rejected instead of reporting a successful click. For #1012.
+
+- Enabled Feed preparation from new chat messages and goal deadline notifications by default while preserving saved off choices, memory exclusions and system notification permissions. Older check-in-only chat references stayed out of model preparation.
+- Blocked repeated Android Hands input and short navigation cycles before dispatch, and fed screenshot progress back to the screen model. Persistent repeats stopped instead of consuming the full task time limit. For #991.
+- Created the avatar directory before importing a personal clip, so a first import no longer required a generated avatar. For #990.
+
+- Added 16 KiB ELF alignment to locally built native libraries and blocked APK builds that retain incompatible 64-bit libraries, including stale cached PRoot and rclone artifacts.
+### iOS
+
+- Added automatic built-in browser `hand_over` presentation with a reason banner and Done resume button, aligned multi-device chat media sync (`NanoMuseRelayMedia`) and resilient transient LLM retries, enabled context auto-compact by default, refined header pill width, and polished SMS resend countdown feedback.
+- Hid the built-in online voice input button by default on iPhone so users can rely on keyboard dictation directly, with an opt-in **Built-in voice input button** toggle under Settings → Appearance.
+- Added a **Details** sheet to inline chat error banners on iPhone (matching Android) so truncated provider error messages can be viewed in full and copied with one tap.
+- Removed blank grey chat bubbles between tool steps on iPhone by ignoring whitespace-only text separators in snapshots, rendering, height estimation, streaming flushes and feedback detection.
+- Expanded the bottom tool status bar on iPhone into a full-height button across its icon, title, spacer and step counter, dismissing any open keyboard so the live tool sheet opens on the first tap.
+- Changed the `SOUL.md` length indicator to a soft warning that no longer blocks saving or silently drops the personality body from the system prompt; enabled proactive evolution of `SOUL.md`, `USER.md`, and `GLOBAL.md` via `memory_write` (`target: daily|global|user`), always injecting a `USER.md` routing hint and writing first-conversation user address to `USER.md`.
+- Added a full-screen viewer with a portrait/landscape rotation toggle for wide Markdown tables and a full-screen expand editor button for multi-line or long chat prompts.
+- Added a **Read replies** toggle to the main chat overflow menu and enabled **Read final reply only** by default under Settings → Appearance so TTS skips tool announcements and intermediate notes unless turned off.
+- Kept ChatGPT OAuth chat models such as `gpt-6.2-sol` selectable under Settings → Models → Chat when external model metadata omits text output, and included `gpt-6.2-sol` and `gpt-6.2-astra` in the built-in Codex OAuth list.
+- Enlarged the touch target and z-order of the top corner round buttons (including the `...` menu) on iPhone so taps on the left half or edge open the menu reliably instead of falling through to scroll-to-top.
+- Applied approved iPhone interface-language changes from minis-config immediately, normalized supported regional language codes, and rejected unsupported choices without resetting the current language.
+- Enabled Feed preparation from new chat messages and goal deadline notifications by default while preserving saved off choices, memory exclusions and system notification permissions. Older check-in-only chat references stayed out of model preparation.
+
+### Project
+
+- Kept mirrored installers readable by the web server after an atomic replacement, including when the mirror runs with a restrictive file-creation mask.
+
+- Refreshed same-version download assets by verified identity and exchanged complete mirror directories atomically, keeping Windows update metadata consistent with its installer.
+
+- Added social accounts and community joining instructions for WeChat, Xiaohongshu, Feishu and Discord, linked from the READMEs and documentation.
+
+- Added research pages, related citations and research news, linked from the documentation homepages and all ten READMEs.
+
+- Documented the limits of third-party desktop conversation access, exported histories and strict session resumption.
+- Updated the iOS installation guide to use the public TestFlight link and distinguish available builds from historical rollout notes.
+- Renamed UberLLM to MartLLM in the own-key catalogue and kept saved keys on their original API host.
+
+## [1.0.10] - 2026-11-25 · Bridge
+
+Bridge: Android background screen work now has guided local pairing, a secure floating preview
+and progress in the originating chat. The phones, desktop and runtime can follow through on due
+commitments and changed sources. The release also tightens browser, account, local-state and
+cross-device approval boundaries. The relay is 0.32.0; 1.0.9 clients remain compatible.
+
+- Fixed Android builds that could produce an arm64 APK without the PRoot executable needed for shell commands and screen tasks. Existing sandboxes also recovered missing files for the bundled Alpine shell without resetting the workspace.
+
+- Refreshed the Android package as build 54 on 2026-11-28 without changing the displayed 1.0.10 version. It removed empty bubbles between tool steps, kept drafts after send setup failures, made chat errors copyable, restored manual Read aloud when automatic narration was off, and updated hosted, Codex and image model choices.
+
+- Replaced the manual Android wireless debugging pairing form with a six-step guided background screen setup that watches system switches live, reads the six-digit pairing code automatically through the accessibility service when enabled, falls back to heads-up inline-reply notifications, and connects automatically across cached, property, mDNS and loopback-scanned ports.
+
+- Changed Android background screen runs to open a draggable secure screen window automatically instead of a top capsule, kept Stop, pause and phone handover in that window, and showed safe live progress in the originating chat. Chat Stop now targets only that conversation's screen run.
+
+- Kept the previous safe frame visible while the Android background screen loads its next screenshot, without showing an intermediate waiting message.
+
+- Android users could pair nanoMuse directly with their phone through wireless debugging to use the background screen without installing Shizuku.
+
+- Android users could take over a background app on the same open page and open its screen replay directly from the chat. The operator also learned to align shadowed dialogs when their position could be verified.
+
+- Added a live preview, pause and resume to the Android background screen, adapted its viewport to the phone and added local playback of recorded screen steps.
+
+- Added independent public-source follow-ups on Android and iPhone. Each phone could discover a source in its main chat, check for changes while the computer was off, and send a relevant update with its original link.
+
+- Added ongoing public-source follow-ups to desktop and the web runtime. nanoMuse could discover a project, researcher, topic or public feed in context and start a main-chat conversation about a new issue, paper, citation or announcement.
+
+- Enabled main-chat check-ins by default and kept earlier choices to turn them off. The web app offered background review when connecting an inbox, calendar or a new MCP server with one readable resource.
+
+- Added opt-in chat messages about changes in connected sources. The web runtime checked new email, nearby calendar events and selected MCP resources. Desktop checked a selected MCP resource. Android and iPhone compared busy times in selected calendars and offered to help with new overlaps or rescheduled events. These checks could start a conversation about something the person had never mentioned.
+
+- Fixed an Android crash when returning to the home screen immediately after opening a chat notification.
+
+- Added check-ins in the conversation itself. Android, iPhone and desktop could ask about a due commitment, and the web runtime could ask whether an expected reply arrived. People could answer directly in the chat.
+
+- Added opt-in Feed preparation from new chat commitments on Android and iPhone. Desktop kept track of separate commitments across topic changes. Dated commitments mentioned the previous week could still surface near their due date. The web Feed followed expected replies, updated their dates, and prepared an editable inquiry when one came due.
+
+- Added Feed preparation with source excerpts on Android, iPhone, desktop and web. Related records can become a draft, brief, checklist or focused question. The web Feed also learned to set aside handled matters and optionally revisit changed plans.
+
+- Added deadline follow-ups to the Feed on Android, iPhone, desktop and web. The web Feed also surfaced blocked steps, pending plan changes and calendar overlaps. Android, iPhone and the web offered optional notifications with private details kept in the Feed.
+
 - Kept completed sensitive actions and file writes in view after message or token limits removed their tool exchanges, helping long tasks avoid repeats. For #938.
 - Asked before repeating an identical sensitive action in the same conversation, including concurrent calls and retries after cancellation left an unknown outcome. For #938.
+- Scoped remembered cross-device approvals to the exact device, conversation, risk class and complete action. Older or malformed approval events could still be allowed once but could not create or reuse a remembered grant, and deleting a chat or leaving an account cleared its conversation grants.
 - Added the Levea video editor to the connector catalogue for desktop and phones, with OAuth sign-in.
 
 - Kept the person's request in view during long turns with the default settings, so a task with many tool calls no longer forgets what it was asked, and the wrap-up at the step limit sees the turn's work.
@@ -29,6 +220,10 @@ All notable changes to nanoMuse. The format follows [Keep a Changelog](https://k
 - Rewrote all Simplified Chinese documentation in plain language, added inline term explanations and a bilingual glossary, and clarified navigation labels, privacy and backup wording, and desktop update guidance.
 
 ### Cloud
+
+- Prevented an older unbound account key from taking over another live device identity. Short-lived Web session keys reserved a computer identity and could claim only their container's first unused computer ID, while existing Web runtimes remained callable.
+
+- Distinguished admin-token rejection from temporary service failures, preserved entered tokens during outages, and kept late rejections from locking newer sign-ins.
 
 - Stopped scheduled relay backups before copying when free disk space was insufficient, and prevented overlapping backup runs. For #858.
 
@@ -55,6 +250,10 @@ All notable changes to nanoMuse. The format follows [Keep a Changelog](https://k
 - Kept the self-hosting help text complete when new options were added.
 
 ### Runtime
+
+- Pinned browser connections to the public addresses that passed validation, blocking DNS rebinding to local services. Agent-written HTML and SVG files no longer ran scripts or opened network connections, and screen actions without a device-reported element required approval instead of trusting the model's label.
+
+- Kept routine and goal recovery idempotent when a restart happened between source and delivery commits, and stopped retrying current Responses API prompt, policy and image input errors as transient provider failures.
 
 - Fixed browser-enabled Docker builds failing because the Playwright driver could not load `libatomic.so.1`, and added a Chromium startup check alongside the standard image build in CI.
 
@@ -146,6 +345,16 @@ All notable changes to nanoMuse. The format follows [Keep a Changelog](https://k
 
 ### Desktop
 
+- Protected Host restarts with the same active-work handoff used by app exits, kept relay proxy exclusions under the shell's trusted configuration, bounded remote file payloads before decoding, and removed proxy credentials from damaged settings exports.
+
+- Flushed desktop account snapshots before replacement, kept a private previous snapshot and recovered a missing or damaged primary file without discarding account, sync or approval state. State writes remained ordered, and a failed write no longer blocked the next save.
+
+- Updated Electron to a patch release that corrected its certificate validation advisory. The remaining production dependency finding is a moderate malformed-ASF loop in the image stack used by computer control, for which its upstream dependency has no compatible fix.
+
+- Rendered Markdown in assistant replies synced from other devices and in completed replies in device-bound chats.
+- Clarified the latest published version on the desktop About page when testing a newer local build.
+- Fixed the desktop setup returning signed-out users to the first task when they chose to skip model configuration.
+
 - Let the agent list accessible scheduled tasks across chats and request approval to delete one, with guidance to check existing tasks before creating another. For #905.
 
 - Documented launching the Linux AppImage with a separate self-hosted relay profile. For #895.
@@ -211,6 +420,10 @@ All notable changes to nanoMuse. The format follows [Keep a Changelog](https://k
 - Prevented the Host from exiting when a sync notification or hub reconnection arrived during a conversation pull that then timed out or lost its connection. Failed follow-up pulls remained handled, and later pulls continued from the saved cursor.
 
 ### Android
+
+- Added an optional background screen on compatible Android 14 and newer phones so Hands can operate one app while your keyboard and the Stop control stay on the main screen.
+
+- Grouped the app lock and protected chat settings on one page and clarified when each lock timer starts.
 
 - Replaced Android chat history on reload instead of appending duplicates, converted persisted messages in bounded raw pages, and read only message IDs when verifying a compaction anchor. Saved messages and unsummarized model context were preserved. For #921.
 

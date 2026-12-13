@@ -240,9 +240,18 @@ html[data-nm-platform='darwin']:not([data-nm-fullscreen]) .nm-col-top { height: 
 .nm-remote { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; }
 .nm-remote-user { align-items: flex-end; }
 .nm-remote-assistant { align-items: flex-start; }
-.nm-remote-bubble { max-width: 100%; padding: 10px 16px; border-radius: var(--dsw-radius-xl, 16px); font-size: var(--dsh-content-font-size, 14px); line-height: calc(22px + var(--dsh-content-font-delta, 0px)); white-space: pre-wrap; word-break: break-word; color: var(--dsw-alias-label-primary); }
-.nm-remote-user .nm-remote-bubble { background: var(--dsw-specific-bubble, var(--nm-hover)); }
-.nm-remote-assistant .nm-remote-bubble { padding-left: 0; padding-right: 0; }
+.nm-remote-bubble { max-width: 100%; padding: 10px 16px; border-radius: var(--dsw-radius-xl, 16px); font-size: var(--dsh-content-font-size, 14px); line-height: calc(22px + var(--dsh-content-font-delta, 0px)); word-break: break-word; color: var(--dsw-alias-label-primary); }
+.nm-remote-user .nm-remote-bubble { white-space: pre-wrap; background: var(--dsw-specific-bubble, var(--nm-hover)); }
+.nm-remote-assistant .nm-remote-bubble { padding-left: 0; padding-right: 0; overflow-x: auto; }
+.nm-remote-bubble > .nm-md { font-size: inherit; line-height: inherit; }
+.nm-remote-bubble > .nm-md > :first-child { margin-top: 0; }
+.nm-remote-bubble > .nm-md > :last-child { margin-bottom: 0; }
+.nm-remote-media { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.nm-remote-media:first-child { margin-top: 0; }
+.nm-remote-img { max-width: 280px; max-height: 240px; border-radius: 10px; object-fit: cover; display: block; border: 1px solid var(--dsw-alias-border-subtle, rgba(0,0,0,0.08)); }
+.nm-remote-video { max-width: 320px; max-height: 240px; border-radius: 10px; display: block; }
+.nm-remote-audio { max-width: 280px; display: block; }
+.nm-remote-file { font-size: 12px; padding: 3px 8px; border-radius: 8px; background: var(--nm-hover, rgba(0,0,0,0.05)); color: var(--dsw-alias-label-secondary); }
 .nm-remote-from { font-size: 11px; color: var(--dsw-alias-label-tertiary); padding: 0 4px; }
 /* the other device is working on its last prompt (C9): a quiet line with a slow dot */
 .nm-remote-working { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--dsw-alias-label-tertiary); padding: 0 4px; }
@@ -258,6 +267,9 @@ html[data-nm-platform='darwin']:not([data-nm-fullscreen]) .nm-col-top { height: 
    an auto margin takes the free space while there is some and is nothing once the thread is taller
    than the body, so the body scrolls from its first line. */
 /* The standing answers above the chat's approval card for a hands step (ApprovalScopes.ts). */
+.nm-ap-decline { flex-basis: 100%; }
+.nm-ap-decline summary { cursor: pointer; }
+.nm-ap-decline textarea { height: auto; min-height: 56px; resize: vertical; margin: 6px 0; padding: 8px 12px; }
 .nm-ap-scope { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; box-sizing: border-box; width: min(var(--dsh-composer-card-max-width, 712px), 100%); margin: 0 auto 6px; padding: 0 var(--dsh-composer-side-clearance, 16px); }
 .nm-ap-scope-label { font-size: 13px; color: var(--dsw-alias-label-tertiary); margin-right: 2px; }
 [data-conversation-content][data-content-phase="hero"] > [data-conversation-scroll]:has(.nm-remote, .nm-traj) { justify-content: flex-start; }
@@ -480,6 +492,7 @@ html[data-nm-platform='darwin']:not([data-nm-fullscreen]) .nm-doc-bar { padding-
 .nm-doc-state { margin-left: auto; font-size: 12px; color: var(--dsw-alias-label-tertiary); white-space: nowrap; }
 .nm-doc-state.nm-dirty { color: var(--dsw-alias-state-warn-primary, #d98c1f); }
 .nm-doc-error { font-size: 12.5px; color: var(--dsw-alias-state-error-primary, #d2453d); padding: 10px 24px 0; }
+.nm-doc-warn { font-size: 12.5px; color: var(--dsw-alias-state-warning-primary, #b26a00); padding: 10px 24px 0; }
 .nm-doc-loading { flex: 1; display: flex; align-items: center; justify-content: center; }
 .nm-doc-scroll { flex: 1; min-height: 0; overflow-y: auto; }
 .nm-doc-body { max-width: 760px; width: 100%; margin: 0 auto; padding: 36px 48px 120px; box-sizing: border-box; outline: none; font-size: 15px; line-height: 1.7; }
@@ -729,6 +742,8 @@ html[data-nm-platform='darwin']:not([data-nm-fullscreen]) .nm-pf-top { padding-t
 .nm-headsup-text { flex: 1; min-width: 0; }
 .nm-headsup-text .nm-ob-link.nm-inline { color: var(--nm-blue); font-weight: 600; font-size: 12.5px; }
 .nm-headsup-close { width: 22px; height: 22px; flex: none; }
+.nm-announcement-open { display: flex; flex: 1; flex-direction: column; gap: 3px; min-width: 0; padding: 0; background: transparent; color: inherit; border: 0; text-align: start; font: inherit; cursor: pointer; overflow-wrap: anywhere; }
+.nm-announcement-body { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
 .nm-waitline { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; padding: 0 12px; font-size: 12px; line-height: 1.4; color: var(--dsw-alias-label-tertiary); }
 .nm-waitline .nm-ob-link.nm-inline { color: var(--nm-blue); font-weight: 600; font-size: 12px; }
 /* The thumbs beside a reply (0.31) sit with the quote button in the tail's seat; the reason chips open to their right. */

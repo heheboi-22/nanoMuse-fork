@@ -24,7 +24,7 @@ import { noteStopped, StopAskCard, Thumbs, useStopAsk } from "../components/Feed
 import { useShowSteps } from "../steps";
 import { DEFAULT_VISIBLE_PER_GROUP, cleanThreadTitle, groupSideThreads, pinThreadAsMain, unpinMainThread } from "../components/sidebar-groups";
 
-export function ChatScreen() {
+export function ChatScreen({ drafts }: { drafts: Map<string, string> }) {
   const { state, send, sendViaCloud, decide, loadEvents, openFile, toast, setDrawer, setTab } = useStore();
   const t = useT();
   const { profile, status, activeThread, threads } = state;
@@ -300,8 +300,8 @@ export function ChatScreen() {
               event={ev}
               prev={shown[i - 1]}
               name={name}
-              onDecide={(approved, scope) =>
-                decide(ev.id, approved, scope).catch((e: Error) => toast(e.message || t("Could not send decision")))
+              onDecide={(approved, scope, reason) =>
+                decide(ev.id, approved, scope, reason).catch((e: Error) => toast(e.message || t("Could not send decision")))
               }
               onOpenFile={openFile}
               onOpenBrowser={setBrowserView}
@@ -350,6 +350,9 @@ export function ChatScreen() {
 
       <AllowanceHeadsUp />
       <Composer
+        key={activeThread}
+        thread={activeThread}
+        drafts={drafts}
         name={name}
         busy={
           (!!thread?.busy ||
@@ -390,7 +393,7 @@ function EventView({
   event: TimelineEvent;
   prev?: TimelineEvent;
   name: string;
-  onDecide: (approved: boolean, scope: string) => void | Promise<void>;
+  onDecide: (approved: boolean, scope: string, reason?: string) => void | Promise<void>;
   onOpenFile: (path: string) => void;
   onOpenBrowser: (id: string) => void;
   files: readonly string[];
@@ -767,7 +770,11 @@ export function Composer({
   waiting,
   onSend,
   onStop,
+  drafts,
+  thread,
 }: {
+  drafts?: Map<string, string>;
+  thread?: string;
   name: string;
   busy: boolean;
   waiting: boolean;
@@ -775,7 +782,12 @@ export function Composer({
   onStop?: () => Promise<void>;
 }) {
   const { state, draft, draftFiles, toast } = useStore();
-  const [text, setText] = useState("");
+  const [text, setText] = useState(() => thread ? drafts?.get(thread) ?? "" : "");
+  useEffect(() => {
+    if (!thread || !drafts) return;
+    if (text) drafts.set(thread, text);
+    else drafts.delete(thread);
+  }, [drafts, text, thread]);
   const [sending, setSending] = useState(false);
   const [stopping, setStopping] = useState(false);
   // voice input: the words recognised so far replace what dictation put in the box, after
@@ -869,7 +881,8 @@ export function Composer({
   // text handed over from another screen (a skill's "Use" button)
   useEffect(() => {
     if (state.draft === null) return;
-    setText(state.draft);
+    const incoming = state.draft;
+    setText((existing) => existing.trim() && existing !== incoming ? `${existing}\n\n${incoming}` : incoming);
     draft(null);
     const el = ref.current;
     if (el) {

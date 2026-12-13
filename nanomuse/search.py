@@ -2,7 +2,7 @@
 
 DuckDuckGo needs no key and is the default, but it is scraped, not served: it rate-limits
 and breaks now and then. When that matters, pick a provider with an API — Brave, Tavily or
-Serply with a key, You.com with or without one (keyless, 100 searches a day), Keenable
+Serply, SpecStream or AI/ML API with a key, You.com with or without one (keyless, 100 searches a day), Keenable
 with or without one (keyless, 1,000 searches an hour), Parallel's
 Search MCP with or without one, or a SearXNG instance you run yourself — in ``[connectors.search]`` or from *Connections →
 Web search*. Whatever is picked, a failed search falls back to DuckDuckGo once, with a
@@ -72,6 +72,22 @@ PROVIDERS: dict[str, dict[str, Any]] = {
         "host": "api.keenable.ai",
         "keys_url": "https://keenable.ai/console",
     },
+    # SpecStream: the fast tier with page passages, so a result's snippet is the part of its page
+    # that answers the query. A key from specstream.ai/workspace, sent as a Bearer token.
+    "specstream": {
+        "label": "SpecStream",
+        "needs_key": True,
+        "host": "api.specstream.ai",
+        "keys_url": "https://specstream.ai/workspace",
+    },
+    # AI/ML API: the `web/search` tool of its Toolbox, run with the same key as its models (a
+    # Bearer token), billed per search to that account.
+    "aimlapi": {
+        "label": "AI/ML API",
+        "needs_key": True,
+        "host": "tools.aimlapi.com",
+        "keys_url": "https://aimlapi.com/app/keys",
+    },
     "searxng": {"label": "SearXNG", "needs_key": False, "host": ""},
 }
 TIMEOUT = 20.0
@@ -81,6 +97,9 @@ PARALLEL_MCP_URL = "https://search.parallel.ai/mcp"
 # Keenable's keyless endpoint wants the calling app's name; it goes on every Keenable request.
 KEENABLE_TITLE = "nanoMuse"
 MCP_PROTOCOL_VERSION = "2025-06-18"
+AIMLAPI_RUN_URL = "https://tools.aimlapi.com/v1/tools/run"
+# The most one search may cost; `web/search` quotes less than this for up to 20 results.
+AIMLAPI_MAX_COST_USD = 0.05
 
 
 def _client() -> httpx.AsyncClient:
@@ -239,6 +258,10 @@ class WebSearchProvider:
             return await self._parallel(query, max_results)
         if self.name == "keenable":
             return await self._keenable(query, max_results)
+        if self.name == "specstream":
+            return await self._specstream(query, max_results, region)
+        if self.name == "aimlapi":
+            return await self._aimlapi(query, max_results)
         if self.name == "searxng":
             return await self._searxng(query, max_results, region)
         return await self._ddg(query, max_results, region)
@@ -456,6 +479,122 @@ class WebSearchProvider:
             )
             for r in rows[:max_results]
         ]
+
+    async def _specstream(self, query: str, max_results: int, region: str) -> list[SearchResult]:
+        """SpecStream: ``GET /v1/web-search`` at ``api.specstream.ai`` with a Bearer key, on the
+        fast tier with ``passages=true``. A source's ``highlights`` are the passages of its page
+        closest to the query; they make the snippet, and the page summary stands in without them."""
+        country, lang = _region(region)
+        params: dict[str, Any] = {
+            "q": query,
+            "num": min(max_results, 20),
+            "speed": "fast",
+            "passages": "true",
+        }
+        if country:
+            params["country"] = country
+        if lang:
+            params["language"] = lang
+        api_key = self.api_key()
+        async with _client() as client:
+            resp = await client.get(
+                "https://api.specstream.ai/v1/web-search",
+                params=params,
+                headers={
+                    "Accept": "application/json",
+                    "Authorization": f"Bearer {api_key}",
+                    "User-Agent": "nanoMuse",
+                },
+            )
+        if resp.status_code == 402:
+            raise SearchError("credit or spending limit reached (HTTP 402)")
+        if resp.status_code == 503:
+            raise SearchError("SpecStream is busy or rate limited (HTTP 503)")
+        _raise_for(resp)
+        data = resp.json().get("data") or {}
+        passages: dict[str, list[str]] = {}
+        for passage in data.get("passages") or []:
+            if isinstance(passage, dict) and isinstance(passage.get("text"), str):
+                passages.setdefault(passage.get("url", ""), []).append(passage["text"])
+        results = []
+        for r in data.get("sources") or []:
+            if not isinstance(r, dict):
+                continue
+            excerpts = r.get("highlights") or passages.get(r.get("url", ""), [])
+            text = " ".join(h for h in excerpts if isinstance(h, str))
+            results.append(
+                SearchResult(
+                    title=r.get("title") or "",
+                    url=r.get("url") or "",
+                    snippet=" ".join((text or r.get("snippet") or "").split())[:400],
+                )
+            )
+            if len(results) >= max_results:
+                break
+        return results
+
+    async def _aimlapi(self, query: str, max_results: int) -> list[SearchResult]:
+        """AI/ML API: ``POST /v1/tools/run`` at ``tools.aimlapi.com`` with a Bearer key, running
+        the ``web/search`` tool and waiting for it. A run that is still queued when the wait ends,
+        or that failed, is an error, so DuckDuckGo answers instead. Redirects are not followed:
+        the key goes to this one host only."""
+        async with _client() as client:
+            resp = await client.post(
+                AIMLAPI_RUN_URL,
+                json={
+                    "tool": "web/search",
+                    "input": {"query": query, "max_results": max(1, min(max_results, 20))},
+                    "max_cost_usd": AIMLAPI_MAX_COST_USD,
+                    "wait_ms": int((TIMEOUT - 5) * 1000),
+                },
+                headers={
+                    "Accept": "application/json",
+                    "Authorization": f"Bearer {self.api_key()}",
+                    "Content-Type": "application/json",
+                },
+                follow_redirects=False,
+            )
+        if resp.status_code == 402:
+            raise SearchError("not enough balance (HTTP 402)")
+        if resp.status_code == 403:
+            try:
+                detail = resp.json()
+            except ValueError:
+                detail = None
+            if isinstance(detail, dict):
+                error = detail.get("error", detail)
+                if isinstance(error, dict) and error.get("code") == "insufficient_funds":
+                    raise SearchError("not enough balance (HTTP 403)")
+        if 300 <= resp.status_code < 400:
+            raise SearchError(f"unexpected redirect (HTTP {resp.status_code})")
+        _raise_for(resp)
+        run = resp.json()
+        if not isinstance(run, dict):
+            raise SearchError("the reply was not a tool run")
+        if run.get("is_error") or run.get("status") != "completed":
+            error = run.get("error")
+            if not isinstance(error, dict):
+                error = {}
+            raise SearchError(
+                str(error.get("message") or f"the search run is {run.get('status') or 'failed'}")
+            )
+        output = run.get("output")
+        if not isinstance(output, dict) or not isinstance(output.get("results"), list):
+            raise SearchError("the completed search had no result list")
+        results = []
+        for r in output["results"]:
+            if not isinstance(r, dict):
+                continue
+            results.append(
+                SearchResult(
+                    title=r.get("title") or "",
+                    url=r.get("url") or "",
+                    snippet=" ".join((r.get("snippet") or "").split())[:400],
+                )
+            )
+            if len(results) >= max_results:
+                break
+        return results
 
     async def _searxng(self, query: str, max_results: int, region: str) -> list[SearchResult]:
         country, lang = _region(region)

@@ -126,6 +126,7 @@ struct NanoMuseRoot: View {
                 NanoMuseHomeView()
             } else {
                 ContentView()
+                    .safeAreaInset(edge: .top, spacing: 0) { NanoMuseAnnouncementBanner() }
                     .nanoMuseStudioPresenter(enabled: true)
                     .nanoMuseAgentPagePresenter(enabled: true, onOpenSession: { id in
                         NotificationCenter.default.post(name: .openSessionFromIntent, object: nil, userInfo: ["sessionId": id])
@@ -136,19 +137,29 @@ struct NanoMuseRoot: View {
         }
         // The card for a step another device's Muse asks about, over the shell and the upstream layout alike.
         .nanoMuseRemoteApprovalPresenter()
+        .nanoMuseTableViewerPresenter()
         .onAppear {
+            NanoMuseDeadlineNotifications.shared.start()
             NanoMuseProfileSync.shared.start()
+            NanoMuseDocsSync.shared.start()
+            NanoMuseProviderSync.shared.start()
             NanoMuseAccountData.shared.start() // C12: whose chat is whose; the reinstall sweep
             NanoMuseSync.shared.start() // C7: conversations between the account's devices
             NanoMuseClientEvents.start() // what happened around a turn, as codes, to the account's record (relay 0.31)
             NanoMuseStarWatch.shared.start()
             NanoMuseStar.shared.dayOpened()
+            NanoMuseAnnouncements.shared.start()
         }
+        .nmOnChange(of: shellEnabled) { _ in NanoMuseDeadlineNotifications.shared.refresh() }
         .nmOnChange(of: scenePhase) { phase in
+            NanoMuseDeadlineNotifications.shared.refresh()
             // C1: one more day with the app, counted when it comes to the front; C2: the release check, when stale.
             guard phase == .active else { return }
             NanoMuseStar.shared.dayOpened()
             NanoMuseUpdateCheck.shared.checkIfStale()
+            NanoMuseAnnouncements.shared.refreshIfStale()
+            NanoMuseDocsSync.shared.pull()
+            NanoMuseProviderSync.shared.pull()
         }
         .task {
             hasSessions = !NanoMuseSync.shared.visible(await ChatStore.shared.listSessions()).isEmpty // C12: another account's chats do not count
@@ -345,6 +356,10 @@ final class NanoMuseKeyboardWatcher: ObservableObject {
 // MARK: - Home
 
 struct NanoMuseHomeView: View {
+    @ObservedObject private var outreach = NanoMuseChatOutreach.shared
+    @ObservedObject private var voiceOutput = VoiceOutputState.shared
+    @ObservedObject private var deadlineAlerts = NanoMuseDeadlineNotifications.shared
+    @ObservedObject private var deadlineLocks = SessionLockStore.shared
     @StateObject private var main = NanoMuseMainChat()
     @ObservedObject private var deviceChats = NanoMuseDeviceConversations.shared
     @ObservedObject private var hub = NanoMuseHub.shared
@@ -354,6 +369,8 @@ struct NanoMuseHomeView: View {
     @StateObject private var keyboard = NanoMuseKeyboardWatcher()
     @ObservedObject private var star = NanoMuseStar.shared
     @ObservedObject private var allowance = NanoMuseAllowance.shared
+    @ObservedObject private var browserHandOver = NanoMuseBrowserHandOver.shared
+    @AppStorage("autoCompactOnThreshold") private var autoCompactEnabled = true
     /// The composer's voice panel stands in for the keyboard: the bottom bar leaves the same way.
     @ObservedObject private var voiceMode = VoiceModePreference.shared
     /// "Rename chat" from the main chat's ••• menu.
@@ -390,6 +407,13 @@ struct NanoMuseHomeView: View {
     /// under the bar with no way back to typing.
     private var bottomBarHidden: Bool {
         keyboard.visible || (tab == .chat && voiceMode.isVoiceActive)
+    }
+
+    private var visibleMainChat: String? {
+        guard tab == .chat, chatPath.isEmpty, !drawerOpen, !showClassic, !showNanoMuseSettings,
+              !showCoding, !showRoutines, editingRoutine == nil, !showDevices, !chooseChatDestination,
+              !showSystemFiles, !showSharedFolders, !showChatFiles, !main.isDraft else { return nil }
+        return main.chatId
     }
 
     private var roomsAndDrawer: some View {
@@ -532,7 +556,17 @@ struct NanoMuseHomeView: View {
             if main.chatId == nil { main.resolve() }
             // A notification tap that launched the app cold: the conversation it named.
             if let id = NotificationNavigationStore.shared.takePending() { openSideChat(id) }
+            openDeadlineFeedIfNeeded()
         }
+        .onAppear { outreach.showingMain(visibleMainChat) }
+        .onDisappear { outreach.showingMain(nil) }
+        .nmOnChange(of: visibleMainChat) { outreach.showingMain($0) }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
+            outreach.showingMain(visibleMainChat)
+        }
+        .nmOnChange(of: outreach.tapRevision) { _ in openDeadlineFeedIfNeeded() }
+        .nmOnChange(of: deadlineAlerts.tapVersion) { _ in openDeadlineFeedIfNeeded() }
+        .nmOnChange(of: deadlineLocks.appIsLocked) { _ in openDeadlineFeedIfNeeded() }
         .onReceive(NotificationCenter.default.publisher(for: .nanoMuseAccountSwitched)) { _ in
             deviceChats.load()
             if let id = chatPath.last, id.hasPrefix(deviceChatPrefix),
@@ -541,6 +575,16 @@ struct NanoMuseHomeView: View {
             }
         }
         .nmOnChange(of: hub.connected) { _ in deviceChats.load() }
+        .nmOnChange(of: browserHandOver.pending) { pending in
+            guard pending != nil else { return }
+            drawerOpen = false
+            showNanoMuseSettings = false
+            showDevices = false
+            showCoding = false
+            showRoutines = false
+            showSystemFiles = false
+            tab = .chat
+        }
         .onReceive(NotificationCenter.default.publisher(for: .soulMdChanged)) { _ in
             agentName = Self.currentAgentName()
         }
@@ -637,7 +681,7 @@ struct NanoMuseHomeView: View {
         if deviceChats.storageError {
             deviceChatError = AppLocalized("Could not open the saved device chats.")
         }
-        if deviceChats.available, !hub.others.isEmpty {
+        if deviceChats.available, !hub.others.filter(\.online).isEmpty {
             chooseChatDestination = true
         } else {
             startLocalChat()
@@ -659,6 +703,27 @@ struct NanoMuseHomeView: View {
             deviceChatError = NanoMuseHubErrors.describe(failure)
         } catch {
             deviceChatError = AppLocalized("Could not save the device chat.")
+        }
+    }
+
+    private func openDeadlineFeedIfNeeded() {
+        if outreach.takeTap() {
+            showClassic = false
+            showNanoMuseSettings = false
+            showCoding = false
+            showRoutines = false
+            editingRoutine = nil
+            showDevices = false
+            chooseChatDestination = false
+            showSystemFiles = false
+            showSharedFolders = false
+            showChatFiles = false
+            chatPath.removeAll()
+            drawerOpen = false
+            tab = .chat
+        } else if deadlineAlerts.takeTap() {
+            drawerOpen = false
+            tab = .feed
         }
     }
 
@@ -704,6 +769,7 @@ struct NanoMuseHomeView: View {
                         leading: { drawerDisc },
                         trailing: { chatMenu }
                     )
+                    NanoMuseAnnouncementBanner()
                     // C1: the ask for a star, when NanoMuseStar's gate raises one; under the header, over the chat.
                     if let ask = star.pending {
                         NanoMuseStarCard(text: ask.text) {
@@ -788,6 +854,38 @@ struct NanoMuseHomeView: View {
                 Button { chatAction(.model) } label: { Label(AppLocalized("Model"), systemImage: "cpu") }
             }
             Button { chatAction(.thinking) } label: { Label(AppLocalized("Thinking Intensity"), systemImage: "lightbulb") }
+            Toggle(
+                isOn: Binding(
+                    get: { voiceOutput.isEnabled && !voiceOutput.isMuted },
+                    set: { on in
+                        VoiceOutputState.shared.isEnabled = on
+                        VoiceOutputPreferences.isEnabled = on
+                        if on {
+                            VoiceOutputState.shared.isMuted = false
+                        } else {
+                            VoiceOutputPlayer.shared.stopAll()
+                        }
+                    }
+                )
+            ) {
+                Label(
+                    AppLocalized("Read replies"),
+                    systemImage: (voiceOutput.isEnabled && !voiceOutput.isMuted) ? "speaker.wave.2" : "speaker.slash"
+                )
+            }
+            Toggle(
+                isOn: Binding(
+                    get: { autoCompactEnabled },
+                    set: { on in
+                        autoCompactEnabled = on
+                        if let id = main.liveId ?? main.chatId, let vm = ViewModelCache.shared.get(for: id) {
+                            vm.autoCompactEnabled = on
+                        }
+                    }
+                )
+            ) {
+                Label(AppLocalized("Auto-compact context"), systemImage: "arrow.triangle.2.circlepath")
+            }
             Button(role: .destructive) { chatAction(.clearChat) } label: { Label(AppLocalized("Clear Chat"), systemImage: "trash") }
             Divider()
             Button { chatAction(.terminal) } label: { Label(AppLocalized("Open Terminal"), systemImage: "terminal") }
@@ -803,6 +901,7 @@ struct NanoMuseHomeView: View {
         } label: {
             NanoMuseRoundDisc(symbol: "ellipsis")
         }
+        .contentShape(Rectangle())
         .accessibilityLabel(Text(AppLocalized("More")))
     }
 
@@ -1143,6 +1242,7 @@ struct NanoMuseRoomMenu<Items: View>: View {
         } label: {
             NanoMuseRoundDisc(symbol: "ellipsis")
         }
+        .contentShape(Rectangle())
         .accessibilityLabel(Text(AppLocalized("More")))
     }
 }
@@ -1341,18 +1441,6 @@ struct NanoMuseDrawer: View {
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(.secondary)
                 Spacer()
-                Button {
-                    close()
-                    onAllChats()
-                } label: {
-                    Image(systemName: "archivebox")
-                        .font(.system(size: 16, weight: .medium))
-                        .foregroundStyle(.secondary)
-                        .frame(width: 32, height: 32)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(Text(AppLocalized("All chats")))
             }
             .padding(.leading, 20)
             .padding(.trailing, 10)

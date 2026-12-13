@@ -563,8 +563,15 @@ final class AIChatViewModel: ObservableObject, SpeechControlling {
     /// Updated on every isProcessing flip and on send entry.
     nonisolated(unsafe) var _deinitSnapshot: String = "isProcessing=false session=nil draft=nil"
 
+    // nanoMuse: authorize unattended steps only during an active, directly composed turn.
+    private(set) var directLocalAgentTurn: UUID?
+
     @Published var isProcessing = false {
         didSet {
+            if !isProcessing { // nanoMuse: revoke on Stop as well as completion
+                directLocalAgentTurn = nil
+                NanoMuseBrowserHandOver.shared.cancel(sessionKey: nmSessionKey)
+            }
             _deinitSnapshot = "isProcessing=\(isProcessing) session=\(sessionId ?? "nil") draft=\(draftId ?? "nil")"
             if isProcessing && !oldValue {
                 // Agent loop starting — defer iCloud sync sends until completion
@@ -901,7 +908,7 @@ final class AIChatViewModel: ObservableObject, SpeechControlling {
     /// from the confirm dialog's "Compact & Enable Auto-Compact" button or
     /// the "..." menu's Auto Compact toggle; persisted in UserDefaults so
     /// future conversations inherit it.
-    @Published var autoCompactEnabled: Bool = UserDefaults.standard.bool(forKey: "autoCompactOnThreshold") {
+    @Published var autoCompactEnabled: Bool = (UserDefaults.standard.object(forKey: "autoCompactOnThreshold") as? Bool) ?? true {
         didSet {
             guard autoCompactEnabled != oldValue else { return }
             UserDefaults.standard.set(autoCompactEnabled, forKey: "autoCompactOnThreshold")
@@ -1862,8 +1869,8 @@ final class AIChatViewModel: ObservableObject, SpeechControlling {
             + "- file_read: Read file contents (faster than cat).\n"
             + "- file_write: Create new files or overwrite existing files (faster than echo/tee).\n"
             + "- file_edit: Edit existing files with exact string replacement (old_string → new_string). Preferred over file_write for modifications — always file_read first.\n"
-            + "- browser_use: Web browsing (navigate, screenshot, click, type, get_text, scroll, scroll_and_collect, get_readable, get_backbone, fetch, etc.). "
-            + "Starts with a desktop Safari user agent. Use screenshot to see the page.\n"
+            + "- browser_use: Web browsing (navigate, screenshot, click, type, get_text, scroll, scroll_and_collect, get_readable, get_backbone, fetch, hand_over, etc.). "
+            + "Starts with a desktop Safari user agent. Use screenshot to see the page. Whenever a webpage requires login, QR scan, SMS/email code, CAPTCHA, or human confirmation (and credentials were not given upfront in this chat), ALWAYS call browser_use(action=\"hand_over\", reason=\"...\") to open the live browser sheet for the user instead of replying in prose asking them to log in.\n"
             + "- memory_write: Save a memory entry to today's daily log (YYYY-MM-DD.md). Use proactively to note user preferences, project patterns, and important context.\n"
             + "- memory_get: Recall memories with keyword search. Check memory at the start of new topics to leverage past knowledge.\n\n"
             + "Shared directory /var/minis/ (bidirectional read/write between shell and app):\n"
@@ -2214,7 +2221,9 @@ final class AIChatViewModel: ObservableObject, SpeechControlling {
 
     // MARK: - Send Message
 
-    func send() {
+    func send() { send(fromFeedComposer: false) } // nanoMuse: programmatic messages never enter the personal Feed index
+
+    func send(fromFeedComposer: Bool) {
         // Read-only mode — cannot send messages
         guard remoteDeviceId == nil else { return }
 
@@ -2231,6 +2240,12 @@ final class AIChatViewModel: ObservableObject, SpeechControlling {
 
         let text = inputText.trimmingCharacters(in: .whitespacesAndNewlines)
         let pendingAttachments = attachments
+        // nanoMuse: only accept a send explicitly made from the local chat composer.
+        let feedTicket = fromFeedComposer && pendingAttachments.isEmpty && sessionSource == nil && NanoMuseFeedChatContext.textLength.contains(text.count)
+            ? NanoMuseFeedChatIndex.ticket(session: sessionId, memory: memoryEnabled) : nil
+        // nanoMuse: source discovery uses only direct composer text in the current local main chat.
+        let watchTicket = fromFeedComposer && pendingAttachments.isEmpty && sessionSource == nil && (2...6000).contains(text.count)
+            ? NanoMusePublicWatches.shared.captureTicket(session: sessionId, memory: memoryEnabled) : nil
         #if DEBUG
         logger.info("🔑DRAFT [vm=\(self.vmInstanceId)] send() text=\(text.count)ch attachments=\(pendingAttachments.count) isProcessing=\(self.isProcessing) sessionId=\(self.sessionId ?? "nil") draftId=\(self.draftId ?? "nil") inputText='\(String(self.inputText.prefix(30)))'")
         #else
@@ -2652,6 +2667,13 @@ final class AIChatViewModel: ObservableObject, SpeechControlling {
             // compact can later resolve boundaries by id.
             if let persistedId = await self.persistAgentMessage(userMessage), userIdx < self.agentHistory.count {
                 self.agentHistory[userIdx].dbMessageId = persistedId
+                // nanoMuse: retain only an opaque pointer, recheck the original row when preparing a card.
+                if let feedTicket, let sid = self.sessionId, userMsg.nmRoutine == nil {
+                    NanoMuseFeedChatIndex.record(feedTicket, session: sid, message: persistedId)
+                }
+                if let watchTicket, let sid = self.sessionId, userMsg.nmRoutine == nil { // nanoMuse: observe only after the user's turn is safely stored.
+                    NanoMusePublicWatches.shared.observe(watchTicket, session: sid, id: persistedId, text: text, memory: self.memoryEnabled)
+                }
             }
             if let sid = self.sessionId { NanoMuseSync.shared.userMessageSent(session: sid) } // nanoMuse: C8 — the person's line goes up now, the reply when the turn ends
             if let wake = userMsg.nmRoutine, userIdx < self.agentHistory.count, let mid = self.agentHistory[userIdx].dbMessageId { NanoMuseRoutineWakes.shared.record(mid: mid, label: wake.label, at: wake.at) } // nanoMuse: a routine's row keeps its mark across reloads
@@ -2683,6 +2705,15 @@ final class AIChatViewModel: ObservableObject, SpeechControlling {
             defer { concurrency.releaseSlot(sessionId: sid) }
 
             do {
+                // nanoMuse: allow interactive local turns (main chat, side chat, ideas/goals) to hand over
+                // the browser even in Unattended mode; only background/routine/shortcut/hub runs stay unattended.
+                try Task.checkCancellation()
+                let isInteractiveLocal = fromFeedComposer || (userMsg.nmRoutine == nil && sessionSource != "shortcut" && sessionSource != "hub" && sessionSource != "cron")
+                let localTurn = isInteractiveLocal ? UUID() : nil
+                self.directLocalAgentTurn = localTurn
+                defer {
+                    if self.directLocalAgentTurn == localTurn { self.directLocalAgentTurn = nil }
+                }
                 try await self.runAgentLoop()
             } catch is CancellationError {
                 logger.info("Agent loop cancelled")
@@ -3550,6 +3581,11 @@ final class AIChatViewModel: ObservableObject, SpeechControlling {
             defer { concurrency.releaseSlot(sessionId: retryFromSid) }
 
             do {
+                let localTurn = (sessionSource != "shortcut" && sessionSource != "hub" && sessionSource != "cron") ? UUID() : nil
+                self.directLocalAgentTurn = localTurn
+                defer {
+                    if self.directLocalAgentTurn == localTurn { self.directLocalAgentTurn = nil }
+                }
                 try await self.runAgentLoop(resumingAt: effectiveResumeAt, committedBlocks: effectiveResumeBlocks)
             } catch is CancellationError {
                 logger.info("Agent loop cancelled (\(label))")
@@ -5479,27 +5515,86 @@ final class AIChatViewModel: ObservableObject, SpeechControlling {
                     }
                     msgIdx = resynced
                     do {
-                        let retryStream = try await streamWithAutoRetry(
-                            provider: provider,
-                            messages: applyRequestImageBudget(effectiveAgentHistory()),
-                            systemPrompt: userSystemPrompt,
-                            tools: tools,
-                            maxTokens: dynamicMaxTokens(provider: provider, model: activeModel, lastContextTokens: turnUsage.latestContextTokens),
-                            chatMessage: messages[msgIdx]
-                        )
-                        let retryResult = try await processStreamEvents(
-                            stream: retryStream,
-                            msgIdx: msgIdx,
-                            provider: provider
-                        )
-                        // If the retried stream is also empty, the provider is persistently
-                        // failing (e.g. Anthropic overloaded).  Trigger group fallback.
-                        if isEmptyResponse(retryResult) {
-                            logger.error("🔁STREAM autoRetry also returned empty — triggering group fallback")
-                            throw LLMError.providerError(message: "Server is overloaded")
+                        // Retry BOTH stream open AND SSE event processing (covers HTTP 200 inline
+                        // SSE `upstream_busy` / `provider_busy` frames and mid-stream drops).
+                        var recoveredResult: StreamResult?
+                        var retryProvider = provider
+                        var lastRetryError: Error = streamError
+                        for retryIndex in 0..<Self.retryDelays.count {
+                            let baseDelay = Self.retryDelays[retryIndex]
+                            let hinted = NanoMuseRelaySignal.shared.peek()?.retryAfterS ?? 0
+                            let delaySec = max(baseDelay, min(hinted, 30))
+                            await MainActor.run {
+                                self.autoRetryAttempt = retryIndex + 1
+                                if msgIdx < messages.count {
+                                    messages[msgIdx].error = nil
+                                }
+                            }
+                            for remaining in stride(from: delaySec, through: 1, by: -1) {
+                                await MainActor.run { self.autoRetryCountdown = remaining }
+                                try await Task.sleep(nanoseconds: 1_000_000_000)
+                                try Task.checkCancellation()
+                            }
+                            await MainActor.run { self.autoRetryCountdown = 0 }
+                            guard let resyncedLoop = messages.firstIndex(where: { $0.id == runMsgId }) else {
+                                throw lastRetryError
+                            }
+                            msgIdx = resyncedLoop
+                            if let entry = resolveCurrentEntry() {
+                                let freshProvider = await makeAgentProvider(for: entry)
+                                if freshProvider.model.id != retryProvider.model.id {
+                                    retryProvider = freshProvider
+                                }
+                            }
+                            var thinkLvl = sessionId.flatMap { ProviderConfigStore.shared.inferenceConfig(for: $0)?.thinkingLevel } ?? .off
+                            if let entry = resolveCurrentEntry() {
+                                thinkLvl = min(thinkLvl, entry.effectiveMaxThinkingLevel)
+                            }
+                            do {
+                                let retryStream = try await retryProvider.streamAgentMessage(
+                                    messages: applyRequestImageBudget(effectiveAgentHistory()),
+                                    systemPrompt: userSystemPrompt,
+                                    tools: tools,
+                                    maxTokens: dynamicMaxTokens(provider: retryProvider, model: activeModel, lastContextTokens: turnUsage.latestContextTokens),
+                                    thinkingLevel: thinkLvl
+                                )
+                                let retryResult = try await processStreamEvents(
+                                    stream: retryStream,
+                                    msgIdx: msgIdx,
+                                    provider: retryProvider
+                                )
+                                if isEmptyResponse(retryResult) {
+                                    throw LLMError.transientError(message: "Server returned an empty response (overloaded or upstream error)")
+                                }
+                                recoveredResult = retryResult
+                                break
+                            } catch let attemptError as LLMError where attemptError.isRetryable {
+                                lastRetryError = attemptError
+                                logger.error("🔁STREAM mid-stream retry \(retryIndex + 1)/\(Self.retryDelays.count) failed: \(attemptError.localizedDescription)")
+                                if let resyncedErr = messages.firstIndex(where: { $0.id == runMsgId }) {
+                                    msgIdx = resyncedErr
+                                    await MainActor.run {
+                                        guard msgIdx < messages.count else { return }
+                                        Self.clearUncommittedStreamTail(messages[msgIdx], committedBlockCount: committedBlockCount)
+                                        messages[msgIdx].streamInterruptCount += 1
+                                    }
+                                }
+                                continue
+                            }
                         }
-                        streamResult = retryResult
+                        await MainActor.run {
+                            self.autoRetryAttempt = 0
+                            self.autoRetryCountdown = 0
+                        }
+                        guard let finalRetryResult = recoveredResult else {
+                            throw lastRetryError
+                        }
+                        streamResult = finalRetryResult
                     } catch let retryError as LLMError where retryError.isFallbackable || retryError.isRetryable {
+                        await MainActor.run {
+                            self.autoRetryAttempt = 0
+                            self.autoRetryCountdown = 0
+                        }
                         // Auto-retry exhausted or still empty — attempt group fallback.
                         logger.error("🔀STREAM retries exhausted, attempting group fallback: \(retryError.localizedDescription)")
                         if let eid = activeEntryId, let entry = ProviderConfigStore.shared.entry(for: eid) {
@@ -5768,14 +5863,18 @@ final class AIChatViewModel: ObservableObject, SpeechControlling {
                 }
 
                 // Flush any remaining unspoken text (streaming TTS already spoke most sentences)
-                let remainingSpeak: String
-                if streamResult.spokenTextOffset < streamResult.assistantText.count {
-                    let startIdx = streamResult.assistantText.index(streamResult.assistantText.startIndex, offsetBy: streamResult.spokenTextOffset)
-                    remainingSpeak = String(streamResult.assistantText[startIdx...]).trimmingCharacters(in: .whitespacesAndNewlines)
+                if NanoMuseVoicePrefs.finalReplyOnly { // nanoMuse: speak only the final reply once the tool loop finishes
+                    nmSpeakFinalReply(streamResult.assistantText)
                 } else {
-                    remainingSpeak = ""
+                    let remainingSpeak: String
+                    if streamResult.spokenTextOffset < streamResult.assistantText.count {
+                        let startIdx = streamResult.assistantText.index(streamResult.assistantText.startIndex, offsetBy: streamResult.spokenTextOffset)
+                        remainingSpeak = String(streamResult.assistantText[startIdx...]).trimmingCharacters(in: .whitespacesAndNewlines)
+                    } else {
+                        remainingSpeak = ""
+                    }
+                    if !remainingSpeak.isEmpty { speakQueued(remainingSpeak) }
                 }
-                if !remainingSpeak.isEmpty { speakQueued(remainingSpeak) }
                 let interruptCount = await MainActor.run { messages[msgIdx].streamInterruptCount }
                 let uiBlockCount = await MainActor.run { msgIdx < messages.count ? messages[msgIdx].blocks.count : -1 }
                 logger.info("[BlocksLost] PERSIST final (no-tool) sid=\(sessionId?.prefix(8) ?? "nil") agentParts=\(assistantMessage.parts.count) uiBlocks=\(uiBlockCount)")
@@ -5840,7 +5939,7 @@ final class AIChatViewModel: ObservableObject, SpeechControlling {
                 agentHistory[assistantAgentIdx].dbMessageId = raw.id
             }
             // Flush any remaining unspoken text (streaming TTS already spoke most sentences)
-            do {
+            if !NanoMuseVoicePrefs.finalReplyOnly { // nanoMuse: skip intermediate tool-turn text under finalReplyOnly
                 let remainingSpeak: String
                 if streamResult.spokenTextOffset < streamResult.assistantText.count {
                     let startIdx = streamResult.assistantText.index(streamResult.assistantText.startIndex, offsetBy: streamResult.spokenTextOffset)
@@ -6313,22 +6412,25 @@ final class AIChatViewModel: ObservableObject, SpeechControlling {
         parsedMarkdown: MarkdownContent?,
         cacheAttributedString shouldCacheAttributedString: Bool
     ) {
-        let wasEmpty = block.content.isEmpty
+        let wasBlank = !NanoMuseSteps.hasVisibleText(block.content) // nanoMuse: wait for visible text before caching or reconfiguring
+        let hasVisible = NanoMuseSteps.hasVisibleText(text) // nanoMuse:
         block.content = text
-        if let parsedMarkdown {
-            block.cachedMarkdown = parsedMarkdown
-        } else if block.cachedMarkdown == nil {
-            block.cachedMarkdown = MarkdownContent(prepareMarkdownForRender(text))
+        if hasVisible { // nanoMuse: avoid caching markdown or attributed text for whitespace-only tool separators
+            if let parsedMarkdown {
+                block.cachedMarkdown = parsedMarkdown
+            } else if block.cachedMarkdown == nil {
+                block.cachedMarkdown = MarkdownContent(prepareMarkdownForRender(text))
+            }
+            if shouldCacheAttributedString {
+                cacheAttributedString(for: block)
+            }
         }
-        if shouldCacheAttributedString {
-            cacheAttributedString(for: block)
-        }
-        // When content transitions from empty to non-empty, signal the collection
+        // When content transitions from blank to visible, signal the collection
         // view to reconfigure the cell. UIHostingConfiguration doesn't always
         // trigger preferredLayoutAttributesFitting when the SwiftUI body changes
         // from emitting nothing (EmptyView) to emitting content — the cell can
         // stay at ~0 height indefinitely without this explicit nudge.
-        if wasEmpty && !text.isEmpty,
+        if wasBlank && hasVisible,
            let message = messages.first(where: { $0.blocks.contains(where: { $0.id == block.id }) }) {
             let prefix = String(text.prefix(30))
             let blockIdx = message.blocks.firstIndex(where: { $0.id == block.id }) ?? -1

@@ -1,5 +1,7 @@
 # nanoMuse Cloud
 
+管理控制台会区分口令错误与服务故障。只有 401 会拒绝口令；网络或服务器故障会保留输入，方便重试。旧请求稍后返回的口令拒绝，也不会让已经重新登录的会话退出。
+
 每日统计图的标签和提示按站点配置的时区偏移显示，包括 UTC，不采用运营者浏览器的时区。管理控制台会对每日展示访问去重，同时出现在当前访问和最近访问列表中的一次访问只计一次，日期也按站点时区划分。带 `AsyncOpenAI/Python` 用户代理的旧版 Python 会话会归为运行时，与中继分类一致。
 
 管理控制台定期获取设置时，如果服务器值没变，会保留你尚未保存的额度、邀请奖励和提醒策略；服务器值改变时，则更新相应编辑框。已保存的数字偏好如果为空或不是有限数值，会使用该设置的默认值。
@@ -19,7 +21,13 @@
 验证码验证成功后，App 会获得以下配置：
 
 - 设置 → 服务商中新增 **nanoMuse Cloud**。它是普通的 OpenAI 兼容服务商，访问 key 使用中继签发的令牌。
-- 如果尚未选择模型，设置 → 模型的「对话」和「操作屏幕」会使用账号的 `Qwen/Qwen3.6-27B-FP8`，网页控制台对应入口在「连接」。该模型支持图像输入，因此聊天看图和读取屏幕截图都可使用。账号不提供图片或视频生成，这两项必须在本机配置自定义服务商和自己的 API key。没有手动设置的模型项依次选择：对话模型所用的自备 key 服务商，只要它具备该能力；否则使用已登录的 nanoMuse Cloud；再否则使用第一个具备该能力的自备 key。每项的「自动」会显示当前解析结果。之后添加 key 时，App 会先询问「用它来做什么」，再修改模型分配，见 [own-key.md](own-key.md#which-model-does-what)。
+- 在设置 → 模型（网页为「连接」）中，托管对话使用 `deepseek-v4.1-flash-1017`，屏幕操作使用 `qwen3.5-397b-a17b`。中继通过百度智能云千帆处理这些请求。原有会话和账号余额继续使用。没有手动设置的模型项依次选择：对话模型所用的自备 key 服务商，只要它具备该能力；否则使用已登录的 nanoMuse Cloud；再否则使用第一个具备该能力的自备 key。每项的「自动」会显示当前解析结果。之后添加 key 时，App 会先询问「用它来做什么」，再修改模型分配，见 [own-key.md](own-key.md#which-model-does-what)。
+
+Android、iPhone 和桌面 1.0.10 的原生选择器会隐藏项目托管的媒体模型。使用这些版本时，用浏览器打开[云端生图](https://cloud.nanomuse.cn/app/?image=generate)或[云端视频](https://cloud.nanomuse.cn/app/?video=wizshot)，用现有账号登录即可，无需重装或填写服务商密钥。
+
+托管文生图使用 `musesteamer-air-image`，每次返回一张图。编辑参考图（包括用同一张形象图生成其他姿势）需要配置支持编辑的图像服务商。
+
+生成人物短片时，用同一账号登录[云端视频页面](https://cloud.nanomuse.cn/app/?video=wizshot)。填写动作描述、可访问的人物照片 HTTPS 地址和 10 至 60 秒参考人声 WAV 的 HTTPS 地址。可选分镜图的短边至少 720 像素，省略时使用人物照片。网页通过 `ernie-wizshot-me` 请求 4 秒静默动作；在同一浏览器重新打开页面可以继续查询原任务。请在链接有效期内下载成片。只能提交文字或首帧的旧客户端可使用这个页面，也可沿用自己的视频服务商。
 
 设置 → nanoMuse Cloud 的「账号」页显示当前登录身份和登录时间，身份采用脱敏提示，不直接显示号码。你可以设置、修改或移除密码。密码最低长度由中继决定，默认八个字符，中继只保存 scrypt 哈希。连续输错会暂时锁定密码登录，用新验证码登录可解除锁定。
 
@@ -43,13 +51,16 @@
 - 中继 0.28 起，为下文「帮助改进」保留的每次调用生成 `sample_stats` 结构统计，包括消息数、字符数、工具调用、图片数、提示词是否过短，以及用户消息的哈希，用来统计重复。质量页面读取统计，不读取对话；删除样本时也删除统计。
 - 中继 0.28 起，设备可以在 hub 的 hello 中声明 `llm {provider, model}`，仅提供两个 ID，不含 key、地址或设置，供运营者了解用户自配的服务商。1.0.6 及更早客户端不声明；1.0.7 起，使用账号模型时声明 `cloud`，使用自备 key 时声明目录中的服务商 ID，例如 `openrouter`、`bailian`，以及模型 ID。
 - 账号事件时间线，包括登录、登录失败、设置或修改密码、退出、预算拒绝和上游错误。详情只记录设备名、模型或错误码，不含消息内容。
-- 旧版视频任务的价格和服务商最后状态，仅供账务清理，三天后删除。托管媒体服务已停用，任务轮询与其他托管媒体接口一样返回 `410 hosted_media_retired`，不会调用服务商。
+- 中继保留账号的视频任务、预占额度和服务商返回的最新状态，以便查询和结算。
 - 智能体名称和形象，接口为 `/v1/me/profile`，让账号下所有设备显示相同形象。形象可以是龙、带底色的 emoji，或形象工作室绘制的面孔及其小幅 WebP 静态图。中继 0.25 起支持部分更新：改名只发送名称，换形象才发送形象和图片；未提供的字段保留原值，空名称也不会覆盖原名。因此，尚未下载账号形象的手机只改名时，不会意外把其他设备的形象改回龙。`avatar` 改为非 `face` 时清除原图，避免其他设备因 `has_face` 误认仍在使用绘制形象。1.0.3 客户端仍按每次提交完整形象的旧方式处理。0.1.34 起还记录连接器，即哪个设备连接了哪个服务、显示名称、OAuth / key / 开放访问方式及时间。OAuth 是用户在服务商页面确认授权的方式。凭据仍留在原设备，条目出现疑似凭据字段时中继会拒绝，不保存 key 或设置。
+- 账号的长期文档，接口为 `/v1/me/docs`，包括 `SOUL.md`（手机端仅同步正文，保留本地头信息中的图标）、`USER.md`、`MEMORY.md`（手机端对应 `GLOBAL.md`）、`IDENTITY.md` 与 `AGENTS.md`。每份文档带 `base_rev` 乐观并发检查，大小上限为 16 KB（`memory` 与 `agents` 为 32 KB），检测到疑似密钥或私钥时会拒绝写入（`400 no_secrets_in_docs`）。任意设备保存后，Hub 会广播 `{"type": "docs", "rev", "names", "device"}` 通知其他在线设备拉取；`memory` 发生并发冲突时按条目并集自动合并。删除账号时会一并清除这些文档。
 - 中继 0.19 起，保存开启「在我的设备之间同步对话」后的对话文本，该开关默认开启。包括对话标题、类型、创建设备，以及每条消息的角色、文字、时间、设备和附件名称、大小，不保存附件文件本身。关闭开关或删除账号会清空这些数据，格式见[对话同步](#conversation-sync)。
 - 中继 0.29 起，保存**完整调用记录**：中继发给模型的请求，包括所有消息、含记忆、SOUL 和指令的系统提示词、用户文字、工具结果、工具定义和采样参数，以及模型返回的内容、推理、工具调用、结束原因和用量。图片、音频和视频提取为以 SHA-256 命名的文件，每份内容只存一次，原位置用 `blob:sha256:` 引用替代。同一截图在屏幕操作的多次调用中重复发送，也只保存一个文件。记录还包含模型、平台、1.0.7 起通过 `X-NanoMuse-Device` 和 `X-NanoMuse-Conversation` 声明的设备及对话、token 用量，0.31 起包括输入缓存用量，以及请求网络地址和客户端软件。0.31 起也保存 App 声明的发起方式，如用户、定时任务、动态例程、目标检查或其他设备；对话轮次和模型步骤；所属屏幕操作任务及步骤；用户文字种类标识，如 `zh`、`latin`、`ja`，该标识不含原文。请求头见[调用来源](#provenance)。这份记录属于账号数据，可供账号设备读回，也供运营者排查完整问题，不由下文两个开关控制。读取与删除方式见[完整调用记录](#the-record)。
 - 中继 0.31 起，保存 App 上报的调用周边事件，只含短代号和数值，不含消息正文。例如哨兵（Sentinel）的工具风险判定、审批结果、用户停止原因、赞踩反馈和屏幕操作步骤结果。App 知道调用 ID 时会将事件关联到该调用，类型见[客户端事件](#client-events)。删除保留调用或账号时也删除这些事件。
 
-消息正文只按下文「完整调用记录」「数据控制」「对话同步」的规则保存，其他环节只转发请求和流式回复。中继同时最多向共享模型部署发送 `CHAT_CONCURRENCY` 个聊天请求，其余排队；仅在输出开始前重试 429 或 5xx，避免重复已开始的回复。每个响应带 `X-Nanomuse-Request` ID，便于将问题报告关联到账本行，无需在账本中记录正文。
+消息正文只按下文「完整调用记录」「数据控制」「对话同步」的规则保存，其他环节只转发请求和流式回复。使用千帆时，运营者可通过 `CHAT_MODEL_CONCURRENCY` 为对话和屏幕操作分别设置并发上限。两个模型各配 60 个名额时，即使已有 60 个对话请求正在执行，屏幕模型仍能同时处理最多 60 个请求。旧客户端保存的模型 ID 会先解析到实际调用的模型，再进入相应队列。未设置此项的中继，以及使用其他服务商的自建中继，继续共用 `CHAT_CONCURRENCY` 的名额，默认 12 个。
+
+并发上限统计单个中继进程正在处理的模型调用。每个账号还受单独的每分钟请求次数限制。超过并发上限的请求排队等待。中继仅在输出开始前重试上游的 429 或 5xx。每个响应带 `X-Nanomuse-Request` ID，便于将问题报告关联到账本行，无需在账本中记录正文。
 
 带账号 key 调用 `POST /v1/auth/delete` 会删除账号、key、设备、配置档案、账本、事件、保留对话、视频任务、同步对话和游标，关闭 hub 连接，并清除实时工作状态。中继测试会逐表检查数据已删除，并确认相同地址再次注册时得到新的空账号，见 [privacy.md](privacy.md)。
 
@@ -78,7 +89,7 @@ App 不发送位置，所以中继收不到设备定位。但中继 0.10 起会�
 
 记录在回复发出后异步写入，不阻塞聊天请求，也不会导致聊天失败。它独立于「帮助改进」训练开关和「同步对话」开关。自建中继设置 `RECORD_TURNS=0` 可关闭完整记录。时间戳取回复完成时间，同一账号按该顺序保存，包括带媒体的回复；不同账号可独立写入。某条写入失败不会阻止该账号后续记录。
 
-**读取权限**。账号设备可用 `GET /v1/turns` 按最新在前读取，通过 `before`、`before_id` 分页，以 `conversation=` 筛选聊天；`GET /v1/turns/{id}` 获取单次调用，`GET /v1/blobs/{sha256}` 获取文件。只有账号持有文件引用时才能访问，例如调用记录、形象动画或自己的上传。仅知道哈希不能下载文件，用户视图也不显示网络地址。
+**读取权限**。账号设备可用 `GET /v1/turns` 按最新在前读取，通过 `before`、`before_id` 分页，以 `conversation=` 筛选聊天；`GET /v1/turns/{id}` 获取单次调用，`GET /v1/blobs/{sha256}` 获取文件。只有账号持有文件引用时才能访问，例如调用记录、形象动画或自己的上传。仅知道哈希不能下载文件，聊天消息中直接写出 `blob:sha256:` 哈希时也只会关联本账号已持有的文件，不会让他人的哈希获得读取权限或阻止原账号删除文件；用户视图也不显示网络地址。
 
 运营者可调用 `GET /v1/admin/turns`，并用 `/v1/admin/turns/export` 导出含账号 ID 的 JSON lines，因为这是账号数据。训练集仍从不含账号 ID 的 `/v1/admin/samples/export` 导出。单个文件通过 `/v1/admin/blobs/{sha256}` 访问；`GET /v1/admin/record` 返回总量、每日调用和文件数，以及存储使用量与上限。
 
@@ -163,7 +174,7 @@ App 知道一次模型调用在整段对话中的位置、发起原因等信息�
 
 全新登录时，首次请求只拉取尾部最新 300 条消息及所属对话，避免长历史必须从头分页。跳过的旧消息仍在中继，不再自动下载。某台设备回答时，其他设备在末条消息下显示「kwai 正在处理…」。这条 `working` 提示经 hub 和中继内存传递，不写数据库；设备未报告结束时，十分钟后自动消失。
 
-每账号同步上限为 20 000 条消息，超出时优先删除最早对话中的消息，保留标题。未删除旁聊上限为 2 000 个，中继 0.23 起，新增超额旁聊返回 `conversation_limit` 并留在设备上，删除一个即可释放名额。单条文字最多 16 384 字节，超出截断并标 `truncated`。
+对话同步默认不限制每账号的对话数和消息数（`limits.conversations` 和 `limits.messages` 为 `null`），仅保留单条文字最多 16 384 字节的限制（超出截断并标 `truncated`）。若运营者显式配置正数上限，则超出消息上限时优先删除最早对话中的消息（保留标题），超出旁聊上限时返回 `conversation_limit`。
 
 任意设备关闭同步开关，都会通知中继删除全部同步存储，并以 `sync_off` 拒绝其他设备的同步请求，直到重新开启；其他设备的开关也会更新。同页的「删除已同步的对话」只清空存储，不改变开关。同步存储仅账号设备可读取，运营者管理页 `GET /v1/admin/sync` 只显示开启和关闭的账号数量、对话数、消息数和大小，不显示正文，也不列出具体账号。
 
@@ -204,14 +215,16 @@ nanoMuse 是不收费的社区项目。公共中继 `cloud.nanomuse.cn` 的开�
 | | `cloud.nanomuse.cn` |
 |---|---|
 | 注册 | 支持中国大陆手机号或邮箱，任何人都可注册 |
-| 免费额度 | 本文所述为**每账号 ¥10**，用于托管 Qwen 的聊天、图像理解和 GUI 操作，不重置。具体金额由中继设置，可不更新 App 而调整。App 读取 `/v1/config`，账号页显示当前额度 |
+| 免费额度 | 本文所述为**每账号 ¥10**，用于托管对话、屏幕操作、生成图片和视频，不重置。具体金额由中继设置，可不更新 App 而调整。App 读取 `/v1/config`，账号页显示当前额度 |
 | 邀请 | 每位新用户使用你的邀请码注册后，你和对方各增加 **¥5**，具体以中继设置为准。双方在受邀者首次请求后获得奖励，不在注册时到账 |
 | 用完后 | 使用自己的 key 或你已经在付费的套餐。中国大陆优先[阿里云百炼](own-key.md)，同一 key 可提供聊天、手、图片和视频；其他地区优先 [OpenRouter](https://openrouter.ai/keys) 或 OpenAI，因为百炼只接受中国大陆注册。ChatGPT、Claude、Kimi 套餐可在支持其登录流程的客户端中使用；其他 OpenAI 兼容接口也可接入。登录和设备互联不受影响 |
-| 成员 | 开发者及其指定用户不受额度限制，也可指定托管服务商的其他聊天模型，但同样不能使用托管图片或视频生成 |
-| 请求频率 | 每分钟 30 次 |
+| 成员 | 开发者及其指定用户不受额度限制，使用相同的托管模型 |
+| 请求频率 | 每账号每分钟 30 次模型请求 |
 | token | 不设数量上限，仍计量并显示用量 |
 
-`Qwen/Qwen3.6-27B-FP8` 的额度扣费按每百万 token 输入 ¥3、输出 ¥12 计算，缓存输入按输入价格的 20%，以响应 `usage` 为准。推理 token 计为输出。图像输入属于聊天请求，并不等同于生成图片。托管图片和视频生成已不可用，因此不收这两类费用；如需生成，请在本机配置自己的服务商和 API key。
+模型请求在通过准入检查时计入频率限制，后续服务商报错或用户在输出前取消也不会退回次数。聊天、生图和视频提交共用账号的限制，重启中继不会清空当前分钟的计数；中继内部重试服务商时不重复计数。超额返回 `429 rate_limited`，响应头 `Retry-After` 和正文 `error.retry_after` 给出应等待的秒数。
+
+聊天和屏幕操作按服务商返回的 token 用量结算，文生图按张计费，视频按服务商报告的实际时长与分辨率计费。实际时长可能与申请秒数不同。`/v1/models` 提供中继的费率，`/v1/estimate` 可估算媒体请求的费用。切换服务商后账号原有余额继续使用。
 
 设置 → nanoMuse Cloud 显示已用、剩余额度及增加额度的方法，同时显示 ¥ 和 $。用到 80 % 时提示一次；耗尽后，中继返回 `allowance_exhausted`，App 显示自备 key、已有付费套餐和邀请选项。邀请默认双方各加 ¥5，实际按中继当天配置。
 
@@ -223,7 +236,11 @@ nanoMuse 是不收费的社区项目。公共中继 `cloud.nanomuse.cn` 的开�
 
 自建中继可通过 `ALLOWANCE_CNY`、`INVITE_BONUS_CNY`、`SIGNUP_OPEN`、`ALLOWED_IDENTIFIERS` 设置不同规则。中继 0.15 起，相关三个金额可在线调整，见 [`cloud/README.md`](../../cloud/README.md)。管理页「邀请」按邀请码带来的账号数排名，同时显示实际发过请求的人数、尚未首次请求而待发奖励的人数，以及与邀请人使用相同网络地址的人数。账号页也显示邀请人和受邀者列表，接口为 `GET /v1/admin/invites`。
 
-邀请奖励需要受邀者从不同于邀请人的网络地址，累计产生至少 `INVITE_SETTLE_MIN_SPENT_UY` 的真实成功模型消费，默认 200 微元。邮箱 `+tag` 子地址、Gmail 点号和 `googlemail.com` 别名都归入同一账号。`DEFAULT_SIGNUP_DOMAIN_BLOCK` 与 `SIGNUP_DOMAIN_BLOCK` 中的一次性邮箱域名不能注册；非知名邮箱服务商域名每天最多新增 `SIGNUP_PER_DOMAIN_DAY` 个账号，默认 5，超出返回 `domain_limited`。健康检查会提示两类可疑邀请：一天带来超过十个账号，或累计至少二十个受邀者而几乎无人发过请求。
+邀请奖励需要受邀者从不同于邀请人的网络地址，累计产生至少 `INVITE_SETTLE_MIN_SPENT_UY` 的真实成功模型消费，默认 200 微元。
+
+密码登录在校验密码前预留网络尝试名额，并发猜测共用 `LOGIN_FAIL_PER_IP_HOUR` 限制。校验成功后释放名额，错误密码保留一小时计数。此网络限制作用于单个中继进程，验证码登录仍可使用。
+
+只有 Gmail 会把 `+tag`、点号和 `googlemail.com` 别名归入同一账号，其他邮箱服务商的 `+tag` 地址保持独立。中继 0.26 曾保存到无标签地址下的账号，需要使用该无标签地址登录；标签邮箱的验证码不能证明其归属。已有会话与账号数据不变。`DEFAULT_SIGNUP_DOMAIN_BLOCK` 与 `SIGNUP_DOMAIN_BLOCK` 中的一次性邮箱域名不能注册；非知名邮箱服务商域名每天最多新增 `SIGNUP_PER_DOMAIN_DAY` 个账号，默认 5，超出返回 `domain_limited`。健康检查会提示两类可疑邀请：一天带来超过十个账号，或累计至少二十个受邀者而几乎无人发过请求。
 
 展开「邀请」视图中的邀请人，或查看账号页「邀请的人」卡片，可以收回未花掉的邀请奖励，并可同时停用账号、删除其邀请但从未发请求的账号，接口为 `POST /v1/admin/invites/abuse`。已消费部分不收回。
 
@@ -251,11 +268,16 @@ nanoMuse 是不收费的社区项目。公共中继 `cloud.nanomuse.cn` 的开�
 
 第六项「只服务 nanoMuse 客户端」从中继 0.28 起默认开启。开启时，模型仅服务 nanoMuse 手机 App、桌面版、Python 运行时和浏览器网页控制台。其他程序使用 nanoMuse key 调用 `/v1/chat/completions`，例如池工作进程、SDK、脚本或未改名的上游 App，会收到 **403 `client_not_supported`**，`client` 字段标明识别出的客户端，并提示在该程序使用自己的 key。
 
+客户端识别信息由请求方自行声明，可以被模仿。这个筛选不能证明请求一定来自官方 App，账号认证、额度检查和请求频率限制仍然必要。
+
 识别依据为 `User-Agent`，只能约束如实声明身份的程序，不能阻止伪装。成员可从任意客户端调用；登录、账号页、同步和 hub 不受影响。拒绝不计费，在账号时间线记录 `client.refused`。nanoMuse App 都声明自身身份，不会遇到此错误。1.0.6 及更早运行时使用 OpenAI SDK 自带标识，中继也能识别；1.0.7 起运行时声明自己的名称。关闭此开关后，恢复 0.28 前行为，任何持有效 key 的客户端都可使用。
 
 **阈值规则**。可以设置「账号数达到 N 时」关闭注册、暂停额度、暂停同步或仅通知。每次创建账号和每分钟定时检查。规则只触发一次，保存并显示触发时的数量和时间；「重新启用」或修改阈值后可再触发。每次都会写入审计日志和活动时间线。「通知」还通过 SMTP 向 `ADMIN_EMAIL` 发送仅含数量和中继地址的邮件，不包含个人信息。管理面板首行显示开关状态和下一阈值。
 
 ## 部署自己的中继 {#running-your-own}
+
+托管运行时启动时，如果保险库为空，可以从 `NANOMUSE_CLOUD_KEY` 读取账号密钥。已保存的同一中继 Cloud 聊天模型从首次请求起就使用新密钥。
+保险库已有账号密钥时，环境变量不会覆盖它。自有 key 模型和指向其他中继的已保存模型保持不变。
 
 API 请求和错误计数由中继工作线程池写入。响应会等待写入结束，但写入等待数据库锁时，不会占用事件循环。
 
@@ -288,7 +310,7 @@ POST /v1/auth/code          {identifier}                      → 204（被停�
 POST /v1/auth/verify        {identifier, code, device, invite?, device_id?, device_kind?} → {api_key, base_url, account, tokens, models, created, region}; 可选的身份把 key 绑到那台 Hub 设备（hub.md）；400 code_wrong | code_expired | bad_device, 403 account_disabled
 POST /v1/auth/login         {identifier, password, device, device_id?, device_kind?} → the same; 401 bad_credentials, 429 locked, 400 bad_device
 POST /v1/auth/password      Bearer  {password, current?}      → 204; "" with current removes it; 400 password_short | password_long | password_weak | password_wrong | password_required
-POST /v1/auth/session-key   Bearer  {device?, ttl_s?}         → {api_key, expires_at}; a key that lapses on its own (90 days at most); 403 session_from_session
+POST /v1/auth/session-key   Bearer  {device?, ttl_s?}         → {api_key, expires_at}; 最长 90 天，签发时绑定到中继生成的 computer Hub 预留身份，运行时可将它替换一次，但只能使用空闲 ID；403 session_from_session
 GET  /v1/me                 Bearer                            → {region: cn | intl | unknown, account{…, has_password, sessions, signed_in_via}, usage{today, total by kind / model}, tokens, spend{…, ways, guidance}, invite, contribute, models, defaults, base_url, clips, recent, nudges, paused[]}
 GET  /v1/me/invite          Bearer                            → {code, url, invites, bonus_cny, invitee_bonus_cny, bonus_when: "first_use", settled, pending, earned_cny, friends[]}
 GET  /v1/estimate           Bearer  ?images=5&clips=4&image_model=&video_model=&size=  → {cny, usd, parts[{kind, model, count, seconds?, cny}], left_cny, grant_cny, unlimited, affordable}; nothing charged
@@ -298,6 +320,15 @@ GET  /v1/nudges                                               → {version, star
 GET  /v1/me/profile         Bearer  ?face=false               → {rev, device, name, avatar, …, face?, connectors: [{id, label, url, auth, device, device_id, enabled, at}]}
 PUT  /v1/me/profile         Bearer  {device, name?, avatar?, …, face?, connectors?}  → {rev, device}; a field that is absent keeps what is stored (relay 0.25); a device's connectors replace only its own; 400 no_secrets_in_profile, too_many_connectors
 DELETE /v1/me/profile       Bearer                            → 204
+GET  /v1/me/docs            Bearer  ?since_rev=0&meta=false   → {rev, docs: [{name, rev, content?, sha256, updated_at, device}]}
+PUT  /v1/me/docs/{name}     Bearer  {content, base_rev?, device?} → {name, rev, sha256, updated_at, device, changed}; 400 bad_doc_name, no_secrets_in_docs; 409 doc_conflict (with current); 413 too_large
+DELETE /v1/me/docs          Bearer                            → {deleted}; deletes all synced documents
+DELETE /v1/me/docs/{name}   Bearer                            → {deleted}
+GET  /v1/me/providers       Bearer  ?since_rev=0              → {enabled, rev, count, providers: [{id, rev, updated_at, device, deleted, provider?, label?, protocol?, base_url?, append_v1?, api_key?, models?, custom_models?, capabilities?, custom_user_agent?, azure_mode?, enabled?}]}
+PUT  /v1/me/providers/state Bearer  {enabled, device?}        → {enabled, rev, count}；关闭后立即删除云端全部已加密服务商条目
+PUT  /v1/me/providers/{id}  Bearer  {provider, label, protocol, base_url, api_key, ...} → {id, rev, updated_at, device, deleted, changed}；落盘 AES-256-GCM 加密；400 local_url, url_userinfo, bad_api_key；409 providers_sync_off, provider_limit
+DELETE /v1/me/providers     Bearer                            → {deleted, enabled, rev, count}；清空云端全部已同步服务商并保留开关状态
+DELETE /v1/me/providers/{id} Bearer                           → {id, rev, updated_at, device, deleted, changed}；写入墓碑以同步删除其他设备上的对应服务商
 GET  /v1/me/sessions        Bearer                            → {sessions: [{prefix, device, via, created_at, last_used_at, expires_at, current}]}
 DELETE /v1/me/sessions/{prefix}  Bearer                       → 204; 404 no_session
 GET  /v1/me/events          Bearer  ?limit=50                 → {events: [{ts, kind, detail}]}
@@ -312,18 +343,46 @@ DELETE /v1/devices/{id}     Bearer                            → 204; 409 devic
 
 **模型容量**。每个模型可提供 `context_length`，即输入与输出合计的上下文容量，以及 `max_output_tokens` 输出上限。两者单位为 token，均为不超过 2147483647 的正整数。运营者可在 `CLOUD_MODELS` 模型条目配置。未知容量不返回，不按模型名猜测，也不复制计价参考模型的值。登录响应、`/v1/me`、模型列表和单模型查询使用相同的配置表示。成员可用的其他模型，如果上游明确提供容量，也会保留这两个字段。
 
+中继在完成路由和模型默认参数处理后，将请求中的 `max_tokens` 或 `max_completion_tokens` 限制在实际模型已知的输出上限内。屏幕操作从聊天模型切到屏幕模型时也按实际模型处理。较小的额度保持不变；未提供额度或模型容量未知时，不添加新的默认值。
+
 Android 和打包桌面版在容量字段未手填时采用中继值；手动覆盖优先，模型组上下文限制仍有效。刷新会更新继承值并保留手动设置，无需重新登录。旧中继不提供容量时继续使用客户端原有默认值。上下文容量不同于累计用量，缓存输入仍占上下文。如果上游流没有 `usage`，中继会为账本估算消费，但不会把估算值伪装成实测用量写入响应流，因此会话统计可能与账号账本不同。
 
-其他模型接口兼容 OpenAI API。`GET /v1/models` 包含 `architecture` 输入输出模态，用于识别图像模型，以及每模型的 `nanomuse` 信息块：`kind`、价格、`for`，表示聊天模型适用 `chat`、`gui` 或两者，以及 `recommended_for`。成员可通过 `GET /v1/models/{id}?kind=chat` 检查手动填写模型，返回 `listed`、`priced_as`。聊天使用支持流式响应的 `POST /v1/chat/completions`；图片接口为 `POST /v1/images/generations`、`/v1/images/edits`；视频沿用服务商路径 `POST /api/v1/services/aigc/video-generation/video-synthesis`、仅查询自己任务的 `GET /api/v1/tasks/{id}`，以及 `GET /api/v1/uploads`。
+其他模型接口兼容 OpenAI API。`GET /v1/models` 包含 `architecture` 输入输出模态，用于识别图像模型，以及每模型的 `nanomuse` 信息块：`kind`、价格、`for`，表示聊天模型适用 `chat`、`gui` 或两者，以及 `recommended_for`。成员可通过 `GET /v1/models/{id}?kind=chat` 检查手动填写模型，返回 `listed`、`priced_as`。对话使用支持流式响应的 `POST /v1/chat/completions`。文生图使用 `POST /v1/images/generations`，读取单张图片 `data[0].b64_json`；托管图像模型收到 `POST /v1/images/edits` 时返回 `400 image_edit_unsupported`。
 
-错误格式为 `{"error": {"message", "type": "nanomuse_cloud", "code"}}`，`code` 保持稳定，由 App 转为可读说明。托管服务对新图片或视频请求、上传、手动媒体模型查询、媒体估算和视频任务轮询，都在请求上游前返回 `410 hosted_media_retired`，并附 `action: configure_own_provider`。
+服务商报错且没有生成内容，或返回空回复时，账号不会扣费。如果回复中途出错，只对已经收到的文本、推理或工具调用计费。
+
+错误格式为 `{"error": {"message", "type": "nanomuse_cloud", "code"}}`，`code` 保持稳定，由 App 转为可读说明。
+
+`POST /v1/videos/generations` 接收 `model`、`prompt`、人物照片 `avatar_url`、参考 WAV `reference_audio_url` 和可选的 `shot_image`，素材均使用 HTTPS 地址。无台词时，`duration` 可请求 4 至 16 秒的静默动作。提交后保存 `output.task_id`，用同一账号调用 `GET /api/v1/tasks/{id}` 查询。待 `output.task_status` 为 `SUCCEEDED` 后下载 `output.video_url`。查询超时可用原编号继续。旧客户端通过 DashScope 风格提交或上传但缺少素材时收到 `400 wizshot_materials_required` 和表单地址 `error.open`。自建中继仍可使用原 DashScope 媒体接口。
 
 中继 0.22 为运营者[控制开关](#controls)增加 `403 signup_closed`、`503 service_paused`、`503 sync_paused`、`503 hub_paused`，以及 hub 关闭码 `4003 hub_paused`。免费额度只是暂停而非耗尽时，`allowance_exhausted` 附 `paused: true`。`/healthz`、`/v1/config`、`/v1/me` 都在 `paused` 中列出暂停项。
 
-**模型开始回答前的状态，中继 0.31 起**。流式聊天可先发送没有 `choices` 的数据块：`{"object": "chat.completion.chunk", "model", "created", "choices": [], "nanomuse": {"phase", "waited_ms", "ahead"?}}`。等待 `CHAT_CONCURRENCY` 名额时，每五秒发送 `phase: "queued"`，用 `ahead` 表示前面请求数；获得名额后发送 `phase: "working"`。没有排队的请求不发送这些块。服务商尚未返回首字节时，每十秒发送注释行 `: keepalive`。
+**模型开始回答前的状态，中继 0.31 起**。流式聊天可先发送没有 `choices` 的数据块：`{"object": "chat.completion.chunk", "model", "created", "choices": [], "nanomuse": {"phase", "waited_ms", "ahead"?}}`。等待当前队列的名额时，每五秒发送 `phase: "queued"`，用 `ahead` 表示前面请求数；获得名额后发送 `phase: "working"`。没有排队的请求不发送这些块。服务商尚未返回首字节时，每十秒发送注释行 `: keepalive`。
 
 SSE（服务器事件推送）解析器会按协议跳过注释，空 `choices` 块也与客户端原本支持的仅用量块结构一致。因此旧客户端仍能正常显示回复；支持 `nanomuse` 字段的 App 可显示排队人数和等待时长。这些状态不出现在非流式响应中，不计费，也不写入账本。
 
 未知 key 返回 `401 bad_key`。从 0.1.40 起，账号已删除的 key 在所有需要验证的接口中返回 `401 account_deleted`，包括 `/v1/me`、`/v1/models`、`/v1/chat/completions`、同步和 hub。删除后保留 key 哈希 90 天，用于区分这个错误，不保留账号其他内容。旧客户端仍按普通 `401` 处理；了解新码的手机端在 `account_deleted` 时删除本地账号数据，其他情况暂存保留，见 [sync.md](sync.md)。完整错误表见 [`cloud/README.md`](../../cloud/README.md)。
 
 设备接口：`GET /v1/devices` 列出在线或曾在线的账号设备，`DELETE /v1/devices/{id}` 移除离线设备，`WS /v1/hub` 提供互联，帧格式见 [hub.md](hub.md)。对话接口为 `/v1/sync/state`、`/v1/sync/changes`、`/v1/sync/conversations/{cid}`，见上文[对话同步](#conversation-sync)。
+
+
+## 官方公告
+
+支持公告的 Android、iOS 和桌面客户端会从所配置的 relay 读取官方公告，不发送账号密钥。
+公告显示在聊天记录之外，可以关闭，也可以从「设置 → 公告」重新查看。
+客户端进入前台时检查更新，每 15 分钟最多一次；读取失败不会中断对话。
+用户需要先安装包含此功能的客户端，之后更新公告内容无需再更新 App。
+
+管理员在 Cloud 控制台的「公告」页填写中英文内容，预览后发布，也可以设置开始和结束时间。
+将公告保存为未发布即可撤回。修改会生成新修订；用户的关闭记录按 relay、账号、公告标识和修订号隔离。
+公告仅显示纯文本，按钮仅允许不含凭据的 HTTPS 链接，由用户点击后打开。
+
+公开接口为 `GET /v1/announcements`，管理接口为 `GET /v1/admin/announcements` 和
+`PUT /v1/admin/announcements/{id}`。管理接口需要管理员认证，保存时须提交
+`expected_revision`，新建时为 0；旧修订会返回 409，防止覆盖其他人的修改。
+最多保存 100 条公告，同时启用 20 条；标题最多 160 字符、正文 4,000 字符、按钮文字 80 字符。
+完整字段和时间约定见[英文协议说明](../cloud.md#official-announcements)。旧客户端仍可正常使用。
+
+在控制台把 `allowance_cny` 设为 0 可取消个人金额额度；`signup_tokens=0` 和
+`daily_cap_tokens=0` 分别取消累计和每日 token 上限。请求频率、并发限制、账号限制和服务开关仍然生效。
+即使取消个人额度，「免费额度」暂停开关仍可暂停非会员账号的模型服务。

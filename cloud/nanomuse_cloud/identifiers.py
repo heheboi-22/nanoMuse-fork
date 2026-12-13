@@ -9,12 +9,26 @@ from __future__ import annotations
 import hashlib
 import hmac
 import re
+import unicodedata
 from dataclasses import dataclass
 
 _EMAIL = re.compile(r"^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$")
 _CN_MOBILE = re.compile(r"^1[3-9]\d{9}$")
 _E164 = re.compile(r"^\+[1-9]\d{7,14}$")
+_PHONE_SEPARATORS = re.compile(r"[\s\-.()\u2010-\u2015\u2212\uFF0D\u3000]")
 _GMAIL_DOMAINS = frozenset({"gmail.com", "googlemail.com"})
+
+
+def _clean_text(raw: str) -> str:
+    """Strip invisible Unicode format characters (bidi markers, zero-width spaces,
+    BOM) and fold full-width digits/punctuation copied from mobile contacts or SMS."""
+    cleaned = "".join(ch for ch in (raw or "") if unicodedata.category(ch) != "Cf")
+    return unicodedata.normalize("NFKC", cleaned).strip()
+
+
+def normalize_code(raw: str) -> str:
+    """Normalize a 6-digit verification code pasted with spaces, dashes, or full-width digits."""
+    return re.sub(r"[\s\-\u2010-\u2015]", "", _clean_text(raw))
 
 
 class BadIdentifier(ValueError):
@@ -78,22 +92,9 @@ class Identifier:
         legacy = self.legacy_hash(key)
         return (primary, legacy) if legacy and legacy != primary else (primary,)
 
-    def merged_hash(self, key: bytes) -> str | None:
-        """Relay 0.26 stripped ``+tag`` from every address, so ``dev+1@example.com`` signed
-        in to ``dev@example.com``'s account. 0.27 keeps such addresses apart, but an
-        account that already exists under the stripped form is still reached by the
-        tagged address (never adopted by it), so nobody loses an account to the change."""
-        if self.channel != "email":
-            return None
-        local, _, domain = self.value.partition("@")
-        if "+" not in local or domain == "gmail.com":
-            return None
-        stripped = f"{local.split('+', 1)[0]}@{domain}"
-        return hmac.new(key, f"{self.channel}:{stripped}".encode(), hashlib.sha256).hexdigest()
-
 
 def parse(raw: str) -> Identifier:
-    s = (raw or "").strip()
+    s = _clean_text(raw)
     if not s:
         raise BadIdentifier("empty")
     if "@" in s:
@@ -102,7 +103,7 @@ def parse(raw: str) -> Identifier:
             raise BadIdentifier("email")
         canonical = _canonical_email(s)
         return Identifier("email", canonical, raw_value=s if canonical != s else "")
-    digits = re.sub(r"[\s\-()]", "", s)
+    digits = _PHONE_SEPARATORS.sub("", s)
     if digits.startswith("0086"):
         digits = "+" + digits[2:]
     elif digits.startswith("86") and len(digits) == 13:

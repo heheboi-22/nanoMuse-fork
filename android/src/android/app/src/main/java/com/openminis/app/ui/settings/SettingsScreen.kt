@@ -100,6 +100,7 @@ fun SettingsScreen(
     onSystemFilesClick: () -> Unit = {}, // nanoMuse
     onAvatarClick: () -> Unit = {}, // nanoMuse
     onModelsClick: () -> Unit = {}, // nanoMuse: Settings → Models (the four slots: chat, the screen, pictures, clips)
+    onAnnouncementsClick: () -> Unit = {}, // nanoMuse: reopen official service notices.
     onCloudClick: () -> Unit = {}, // nanoMuse: Settings → nanoMuse Cloud (the starter allowance)
     onHandsClick: () -> Unit = {}, // nanoMuse: Settings → Hands (the screen as a hand)
     onDataControlsClick: () -> Unit = {}, // nanoMuse: Settings → Data controls (what nanoMuse Cloud keeps)
@@ -126,6 +127,7 @@ fun SettingsScreen(
     // About row below still has a TODO onClick in HEAD; future settings-bucket
     // work will wire this through.
     onAboutClick: () -> Unit = {},
+    onLockSettingsClick: () -> Unit, // nanoMuse: device-local app and chat locks
 ) {
     val context = LocalContext.current
     var showFeedbackSheet by remember { mutableStateOf(false) }
@@ -165,9 +167,6 @@ fun SettingsScreen(
                 .verticalScroll(rememberScrollState()),
         ) {
             Spacer(Modifier.height(8.dp))
-            // nanoMuse: device authentication settings are shared by both layouts.
-            io.github.nanomuse.ui.guard.AppAccessSettings()
-            io.github.nanomuse.ui.guard.SessionAccessSettings()
 
             // -- The model (Muse: the plan card) --
             io.github.nanomuse.ui.muse.MuseCard {
@@ -308,6 +307,9 @@ fun SettingsScreen(
                 // nanoMuse: data controls — the one switch over what nanoMuse Cloud keeps of the chats.
                 io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.nm_data_title), icon = Icons.Outlined.Storage, onClick = onDataControlsClick)
                 io.github.nanomuse.ui.muse.MuseRowDivider()
+                // nanoMuse: the app lock and per-chat protection share one settings page.
+                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.nm_access_settings_title), icon = Icons.Outlined.Shield, onClick = onLockSettingsClick)
+                io.github.nanomuse.ui.muse.MuseRowDivider()
                 // nanoMuse: network — the HTTP proxy for own providers and the ChatGPT plan.
                 io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.nm_network_title), icon = Icons.Outlined.Language, onClick = onNetworkClick)
                 io.github.nanomuse.ui.muse.MuseRowDivider()
@@ -320,6 +322,9 @@ fun SettingsScreen(
 
             // -- About --
             io.github.nanomuse.ui.muse.MuseCard {
+                // nanoMuse: dismissed notices remain available in Settings.
+                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.nm_announcements_title), icon = Icons.Outlined.Info, onClick = onAnnouncementsClick)
+                io.github.nanomuse.ui.muse.MuseRowDivider()
                 io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.settings_about_minis), icon = Icons.Outlined.Info, onClick = onAboutClick)
                 io.github.nanomuse.ui.muse.MuseRowDivider()
                 io.github.nanomuse.ui.muse.MuseRow(

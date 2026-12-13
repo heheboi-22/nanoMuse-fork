@@ -82,9 +82,11 @@ class ModelSpec:
     # 2k tier for anything wider than 1k. Video: per output second.
     price_in: float = 0.0
     price_out: float = 0.0
-    # A model priced by the hour (DeepSeek on Model Studio): what a token costs in the
-    # idle hours, `idle_hours` (start, end) in Beijing time, the provider's clock — 0 means
-    # the day price all day. A request is priced at the hour it is charged (the reply in).
+    # Some models change both rates when the input crosses a token threshold.
+    long_prompt_threshold: int = 0
+    long_prompt_price_in: float = 0.0
+    long_prompt_price_out: float = 0.0
+    # For models priced by the hour, the interval uses the provider's Beijing clock.
     price_in_idle: float = 0.0
     price_out_idle: float = 0.0
     idle_hours: tuple[int, int] = (22, 8)
@@ -178,6 +180,15 @@ class ModelSpec:
                 "price_cny": {
                     "per_m_input": self.price_in,
                     "per_m_output": self.price_out,
+                    **(
+                        {
+                            "long_prompt_threshold": self.long_prompt_threshold,
+                            "per_m_long_input": self.long_prompt_price_in,
+                            "per_m_long_output": self.long_prompt_price_out,
+                        }
+                        if self.long_prompt_threshold
+                        else {}
+                    ),
                     "per_m_input_idle": self.price_in_idle,
                     "per_m_output_idle": self.price_out_idle,
                     "idle_hours": list(self.idle_hours),
@@ -219,6 +230,8 @@ class ModelSpec:
         prompt = max(0, prompt_tokens)
         cached = min(prompt, max(0, cached_tokens))
         price_in, price_out = self.chat_prices(at)
+        if self.long_prompt_threshold and prompt > self.long_prompt_threshold:
+            price_in, price_out = self.long_prompt_price_in, self.long_prompt_price_out
         fresh = (prompt - cached) * price_in + cached * price_in * self.cached_in_rate
         return round(fresh + max(0, completion_tokens) * price_out)
 
@@ -249,9 +262,7 @@ def _max_side(size: str) -> int:
     return max(parts) if parts else 0
 
 
-# The hosted menu is deliberately chat-only. The one Qwen model reads image input and
-# serves both the conversation and GUI lanes; image/video generation belongs to providers
-# and API keys configured by the person on their device.
+# Legacy self-hosted default. The Qianfan endpoint has its own menu below.
 DEFAULT_MODELS: tuple[ModelSpec, ...] = (
     ModelSpec(
         id="Qwen/Qwen3.6-27B-FP8",
@@ -266,6 +277,79 @@ DEFAULT_MODELS: tuple[ModelSpec, ...] = (
         cached_in_rate=0.2,
     ),
 )
+
+
+QIANFAN_BASE = "https://qianfan.baidubce.com/v2"
+QIANFAN_CHAT = "deepseek-v4.1-flash-1017"
+QIANFAN_GUI = "qwen3.5-397b-a17b"
+QIANFAN_IMAGE = "musesteamer-air-image"
+QIANFAN_VIDEO = "ernie-wizshot-me"
+PREVIOUS_CLOUD_MODEL = "Qwen/Qwen3.6-27B-FP8"
+
+# Public inference prices: https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya
+# Use the provider's prompt_tokens limit as the client context budget: /models
+# also includes output-only capacity in context_length, which cannot be used for input.
+QIANFAN_MODELS = (
+    ModelSpec(
+        id=QIANFAN_CHAT,
+        name="DeepSeek V4.1 Flash",
+        upstream=QIANFAN_CHAT,
+        input_modalities=("text", "image"),
+        for_=("chat",),
+        recommended=True,
+        context_length=1_048_576,
+        max_output_tokens=393_216,
+        price_in=2,
+        price_out=8,
+        price_in_idle=1,
+        price_out_idle=4,
+        cached_in_rate=0.02,
+    ),
+    ModelSpec(
+        id=QIANFAN_GUI,
+        name="Qwen 3.5 397B A17B",
+        upstream=QIANFAN_GUI,
+        input_modalities=("text", "image"),
+        for_=("gui",),
+        recommended=True,
+        context_length=260_096,
+        max_output_tokens=65_536,
+        price_in=1.2,
+        price_out=7.2,
+        long_prompt_threshold=128 * 1024,
+        long_prompt_price_in=3,
+        long_prompt_price_out=18,
+    ),
+    ModelSpec(
+        id=QIANFAN_IMAGE,
+        name="MuseSteamer Air Image",
+        upstream=QIANFAN_IMAGE,
+        kind="image",
+        output_modalities=("image",),
+        recommended=True,
+        price_image=0.05,
+    ),
+    ModelSpec(
+        id=QIANFAN_VIDEO,
+        name="ERNIE Wizshot ME",
+        upstream=QIANFAN_VIDEO,
+        kind="video",
+        input_modalities=("text", "image", "audio"),
+        output_modalities=("video",),
+        recommended=True,
+        price_second=0.7,
+    ),
+)
+QIANFAN_ALIASES = {
+    PREVIOUS_CLOUD_MODEL: QIANFAN_CHAT,
+    "deepseek-v4.1-flash": QIANFAN_CHAT,
+    "qwen3.8-27b": QIANFAN_CHAT,
+    "qwen3.8-flash": QIANFAN_CHAT,
+    "qwen-image-3.0-pro": QIANFAN_IMAGE,
+    "qwen-image-3.0": QIANFAN_IMAGE,
+    "wan2.2-i2v-flash": QIANFAN_VIDEO,
+    "wan2.2-t2v-plus": QIANFAN_VIDEO,
+}
 
 
 # Ids older app builds still send, and what answers them now. Video is not
@@ -349,35 +433,101 @@ WELL_KNOWN_MAIL_DOMAINS: frozenset[str] = frozenset(
 # Disposable and throwaway mail domains blocked from opening new accounts by default;
 # SIGNUP_DOMAIN_BLOCK adds more, and SIGNUP_DOMAIN_ALLOW can override an entry here.
 DEFAULT_SIGNUP_DOMAIN_BLOCK: tuple[str, ...] = (
+    "aigts.top",
+    "awamail.store",
+    "bananaspace.shop",
+    "barconic.org",
+    "bdlbdfibdfffx.shop",
+    "bwmyga.com",
+    "canvaspace.shop",
+    "claude.pk",
     "duckmail.sbs",
+    "echoharbor.in",
     "fexbox.org",
     "fexpost.com",
+    "fextemp.com",
+    "glasswhitehub.com",
     "gmeenramy.com",
+    "googlve.com",
+    "grr.la",
     "guerrillamail.biz",
     "guerrillamail.com",
     "guerrillamail.de",
+    "guerrillamail.info",
     "guerrillamail.net",
     "guerrillamail.org",
     "guerrillamailblock.com",
+    "haloforge.info",
+    "haloforge.online",
+    "happyhorsespace.shop",
+    "harakirimail.com",
+    "haygien.com",
+    "holodog.tech",
+    "hubaiclass.org",
+    "inboxkitten.com",
+    "kanhei.com",
+    "kashre.com",
+    "kenari.online",
+    "klingaii.com",
+    "kosave.com",
+    "kruat.com",
+    "kuromee.com",
+    "kuromee.store",
+    "lakeground.shop",
     "lnovic.com",
+    "lucktaro.com",
+    "lumenbay.info",
+    "maildrop.cc",
+    "mailgt.org",
     "mailinator.com",
+    "mailings.live",
+    "mailnesia.com",
     "mailto.plus",
+    "makesomestone.shop",
     "markaihub.shop",
+    "markstonehub.org",
     "maxxspace.com",
+    "merepost.com",
+    "mikesomelike.shop",
+    "moonstarsun.shop",
     "mydefipet.live",
+    "nexushint.com",
+    "niceground.shop",
+    "nimail.cn",
+    "nimbusreach.info",
     "olipii.com",
     "ooynib.com",
+    "paxeluni.com",
+    "pendulum.cyou",
+    "pointnexus.org",
     "pokemail.net",
+    "postsnap.info",
+    "postzap.info",
     "psnator.com",
+    "pulexpro.com",
+    "qq2028.eu.cc",
+    "quhaowang.cn",
+    "ripelane.com",
     "ruutukf.com",
+    "seedancespace.shop",
     "sharklasers.com",
+    "shomman.com",
     "smartnator.com",
+    "somestoneair.shop",
     "spam4.me",
+    "sqlcompiler.info",
+    "stoneground.shop",
+    "sunmoonlight.shop",
+    "sunstarmoon.shop",
     "tanpony.com",
     "temp-mail.lol",
+    "tempmail.cn",
     "tempmail.com",
+    "tempmail.edu.pl",
     "tmpmailtor.com",
     "trashmail.com",
+    "vercelspace.shop",
+    "xzcoot.com",
     "yopmail.com",
     "yzcalo.com",
 )
@@ -390,6 +540,12 @@ def _env(name: str, default: str = "") -> str:
 
 def _int(name: str, default: int) -> int:
     return int(_env(name, str(default)))
+
+
+def _upstream_base() -> str:
+    # A real DashScope API key cannot select Baidu by accident.
+    baidu_key = _env("QIANFAN_API_KEY") or _env("DASHSCOPE_API_KEY").startswith("bce-v3/")
+    return _env("UPSTREAM_BASE", QIANFAN_BASE if baidu_key else "https://dashscope.aliyuncs.com/compatible-mode/v1")
 
 
 def _models_from_env() -> tuple[ModelSpec, ...]:
@@ -418,6 +574,28 @@ def _model_aliases_from_env() -> dict[str, str]:
     return {**LEGACY_MODEL_IDS, **aliases}
 
 
+def _qianfan_chat_limits(raw: str) -> dict[str, int]:
+    if not raw:
+        return {}
+    message = f"CHAT_MODEL_CONCURRENCY must map {QIANFAN_CHAT} and {QIANFAN_GUI} to positive integers"
+
+    def unique_keys(pairs: list[tuple[str, object]]) -> dict:
+        result = dict(pairs)
+        if len(result) != len(pairs):
+            raise ValueError(message)
+        return result
+
+    try:
+        limits = json.loads(raw, object_pairs_hook=unique_keys)
+    except json.JSONDecodeError as e:
+        raise ValueError(message) from e
+    if not isinstance(limits, dict) or set(limits) != {QIANFAN_CHAT, QIANFAN_GUI}:
+        raise ValueError(message)
+    if any(type(value) is not int or value <= 0 for value in limits.values()):
+        raise ValueError(message)
+    return limits
+
+
 def menu_warnings(models: tuple[ModelSpec, ...]) -> list[str]:
     """What is odd about a menu — for the log at start, not an error: the clients pick the
     recommended model of each lane as a default, so there should be exactly one."""
@@ -440,7 +618,7 @@ class Settings:
     # What the app should put in the provider's base URL, without /v1.
     public_base: str = field(default_factory=lambda: _env("PUBLIC_BASE", "http://127.0.0.1:8787"))
 
-    upstream_base: str = field(default_factory=lambda: _env("UPSTREAM_BASE", "https://dashscope.aliyuncs.com/compatible-mode/v1"))
+    upstream_base: str = field(default_factory=_upstream_base)
     upstream_key: str = field(default_factory=lambda: _env("UPSTREAM_KEY"))
     # DashScope's native host, for drawing (its OpenAI-compatible host has no
     # images endpoint). Empty keeps using UPSTREAM_KEY for backwards compatibility.
@@ -451,8 +629,9 @@ class Settings:
     # queue the rest in the relay; retry only a refusal received before any answer starts.
     # Zero disables either guard for an operator whose upstream already queues for itself.
     chat_concurrency: int = field(default_factory=lambda: _int("CHAT_CONCURRENCY", 12))
-    chat_retries: int = field(default_factory=lambda: _int("CHAT_RETRIES", 2))
-    chat_retry_base_s: float = field(default_factory=lambda: float(_env("CHAT_RETRY_BASE_S", "0.5")))
+    chat_model_concurrency: dict[str, int] = field(init=False, default_factory=dict)
+    chat_retries: int = field(default_factory=lambda: _int("CHAT_RETRIES", 3))
+    chat_retry_base_s: float = field(default_factory=lambda: float(_env("CHAT_RETRY_BASE_S", "1.0")))
     # 0.28: how long the per-request telemetry rows (`calls`: timings, how a request ended,
     # its shape — never its words) are kept for the console's live page and drill-downs.
     calls_keep_days: int = field(default_factory=lambda: _int("CALLS_KEEP_DAYS", 90))
@@ -533,6 +712,9 @@ class Settings:
     # a value set there is kept in the database and wins over the environment
     # until it is cleared — what is here is the starting point.
     allowance_cny: float = field(default_factory=lambda: float(_env("ALLOWANCE_CNY", "10")))
+    # When ALLOWANCE_CNY=0 (unlimited while "Help improve nanoMuse" is on), accounts that
+    # turn "Help improve nanoMuse" off revert to this standard free allowance (CNY).
+    non_contribute_allowance_cny: float = field(default_factory=lambda: float(_env("NON_CONTRIBUTE_ALLOWANCE_CNY", "10")))
     invite_bonus_cny: float = field(default_factory=lambda: float(_env("INVITE_BONUS_CNY", "5")))
     # Minimum cumulative successful provider spend (in micro-yuan) by an invited account
     # before its invite bonus is settled; default 200 micro-yuan refuses single-line
@@ -605,6 +787,26 @@ class Settings:
     signup_per_domain_day: int = field(default_factory=lambda: _int("SIGNUP_PER_DOMAIN_DAY", 5))
     signup_domain_allow: str = field(default_factory=lambda: _env("SIGNUP_DOMAIN_ALLOW"))
     signup_domain_block: str = field(default_factory=lambda: _env("SIGNUP_DOMAIN_BLOCK"))
+    # Per-IP rolling new-account creation limits for public IPs (0 = off). Carrier-verified
+    # mainland phone sign-ups and official mobile/desktop apps on major mail providers get
+    # 2x headroom so shared campus/office NATs are unaffected.
+    signup_per_ip_day: int = field(default_factory=lambda: _int("SIGNUP_PER_IP_DAY", 5))
+    signup_per_ip_7d: int = field(default_factory=lambda: _int("SIGNUP_PER_IP_7D", 12))
+    # Per-account daily hosted-media (image + video) spend cap in CNY for non-members
+    # (0 = off). Prevents a single account from draining hundreds of yuan in video tasks
+    # even during open free-allowance periods.
+    daily_media_cap_cny: float = field(default_factory=lambda: float(_env("DAILY_MEDIA_CAP_CNY", "30")))
+    # Automated black-market detection & auto-disable (anti_abuse.py). Rejects explicit
+    # script/bulk-registrar UAs on new sign-ups and auto-disables confirmed IP farms,
+    # wildcard subdomain-rotation rings, invite-farming rings, and headless bot cohorts.
+    auto_abuse_guard: bool = field(default_factory=lambda: _env("AUTO_ABUSE_GUARD", "1") not in ("0", "false", "no"))
+    auto_ip_farm_24h: int = field(default_factory=lambda: _int("AUTO_IP_FARM_24H", 6))
+    auto_ip_farm_7d: int = field(default_factory=lambda: _int("AUTO_IP_FARM_7D", 10))
+    auto_subdomain_min_accounts: int = field(default_factory=lambda: _int("AUTO_SUBDOMAIN_MIN_ACCOUNTS", 4))
+    auto_subdomain_min_distinct: int = field(default_factory=lambda: _int("AUTO_SUBDOMAIN_MIN_DISTINCT", 3))
+    auto_domain_burst_7d: int = field(default_factory=lambda: _int("AUTO_DOMAIN_BURST_7D", 8))
+    auto_invite_farm_24h: int = field(default_factory=lambda: _int("AUTO_INVITE_FARM_24H", 6))
+    auto_invite_farm_7d: int = field(default_factory=lambda: _int("AUTO_INVITE_FARM_7D", 10))
     # One phone/e-mail = one grant; a second device signing in with the same
     # identifier shares the account and gets a second key, not a second grant.
 
@@ -622,10 +824,13 @@ class Settings:
     aliyun_sms_api: str = field(default_factory=lambda: _env("ALIYUN_SMS_API", "dypns"))
 
     models: tuple[ModelSpec, ...] = field(default_factory=_models_from_env)
-    # Self-hosted relays may deliberately keep the historical native media proxy. The
-    # project-hosted default is off; with it off every media route returns an actionable
-    # retirement error before an upstream request or charge.
-    media_enabled: bool = field(default_factory=lambda: _env("CLOUD_MEDIA_ENABLED", "0") in ("1", "true", "yes"))
+    # Qianfan serves hosted media; other installations explicitly opt in to their
+    # native proxy. Disabling it refuses media before an upstream request or charge.
+    media_enabled: bool = field(
+        default_factory=lambda: (
+            _env("CLOUD_MEDIA_ENABLED", "1" if _upstream_base().rstrip("/") == QIANFAN_BASE else "0") in ("1", "true", "yes")
+        )
+    )
     # Old clients can keep a saved model id while an operator changes provider.
     # This JSON object is merged over the aliases built into the relay.
     model_aliases: dict[str, str] = field(default_factory=_model_aliases_from_env)
@@ -682,6 +887,27 @@ class Settings:
     # above; empty = the rule writes its audit line and the log says there was nobody to tell.
     admin_email: str = field(default_factory=lambda: _env("ADMIN_EMAIL"))
 
+    def __post_init__(self) -> None:
+        if self.qianfan_enabled:
+            object.__setattr__(self, "chat_model_concurrency", _qianfan_chat_limits(_env("CHAT_MODEL_CONCURRENCY")))
+            # Never reuse the displaced provider's UPSTREAM_KEY. A Baidu credential
+            # is valid only for the official endpoint; other relays keep their own key.
+            object.__setattr__(self, "upstream_key", _env("QIANFAN_API_KEY", _env("DASHSCOPE_API_KEY")))
+            if self.models is DEFAULT_MODELS:
+                object.__setattr__(self, "models", QIANFAN_MODELS)
+            elif sorted((m.id, m.kind, m.upstream, m.lanes) for m in self.models) != sorted(
+                (m.id, m.kind, m.upstream, m.lanes) for m in QIANFAN_MODELS
+            ):
+                raise ValueError("Reset CLOUD_MODELS or supply the four Qianfan models with their original IDs and lanes")
+            # Paid members keep their balances and permissions. This provider serves
+            # just the configured menu; never substitute an arbitrary upstream ID.
+            object.__setattr__(self, "any_model_members", False)
+            object.__setattr__(self, "catalog_enabled", False)
+
+    @property
+    def qianfan_enabled(self) -> bool:
+        return self.upstream_base.rstrip("/") == QIANFAN_BASE
+
     @property
     def trusted_proxy_list(self) -> list[str]:
         """TRUSTED_PROXIES as a list, else the non-global networks (client.py agrees)."""
@@ -731,7 +957,7 @@ class Settings:
                 return m
         # Phones from before 0.4 still ask for the model the menu used to carry;
         # operators may also keep saved ids working after changing provider.
-        alias = self.model_aliases.get(model_id)
+        alias = (QIANFAN_ALIASES.get(model_id) if self.qianfan_enabled else None) or self.model_aliases.get(model_id)
         if alias and alias != model_id:
             return next((m for m in self.models if m.id == alias), None)
         return None
@@ -743,7 +969,7 @@ class Settings:
         operator's page errs on the high side rather than showing nothing. None when
         the id is not shaped like one, or the kind is unknown."""
         model_id = model_id.strip()
-        if kind not in _UNLISTED_MODALITIES or not MODEL_ID_RE.match(model_id):
+        if self.qianfan_enabled or kind not in _UNLISTED_MODALITIES or not MODEL_ID_RE.match(model_id):
             return None
         inputs, outputs = _UNLISTED_MODALITIES[kind]
         spec = ModelSpec(
@@ -801,6 +1027,14 @@ class Settings:
     def allowance_uy(self) -> int:
         return self.cny_to_uy(self.allowance_cny)
 
+    @property
+    def non_contribute_allowance_uy(self) -> int:
+        return self.cny_to_uy(self.non_contribute_allowance_cny)
+
+    @property
+    def daily_media_cap_uy(self) -> int:
+        return self.cny_to_uy(self.daily_media_cap_cny)
+
     def cny_to_usd(self, cny: float) -> float:
         return round(cny / self.usd_cny, 4) if self.usd_cny > 0 else 0.0
 
@@ -817,3 +1051,9 @@ class Settings:
         """32 bytes for AES-GCM over the stored phone numbers / addresses,
         derived from the same secret so one value keeps the whole database."""
         return hashlib.sha256(b"nanomuse-cloud/identifier:" + self.hmac_key).digest()
+
+    @property
+    def provider_sync_key(self) -> bytes:
+        """32 bytes for AES-256-GCM over synced own-key API provider payloads,
+        domain-separated from identifier_key."""
+        return hashlib.sha256(b"nanomuse-cloud/provider-sync:" + self.hmac_key).digest()

@@ -125,6 +125,7 @@ fun NanoMuseHome(
     var newChatPickerOpen by rememberSaveable { mutableStateOf(false) }
     val hubDevices by Hub.devices.collectAsState()
     val deviceChatTargets = remember(hubDevices) { hubDevices.filter { it.id != Hub.deviceId(context) && it.kind != "web" } }
+    val onlineDeviceChatTargets = remember(deviceChatTargets) { deviceChatTargets.filter { it.online } }
     val mainSessionId by MainChat.sessionId.collectAsState()
 
     val directCfg by io.github.nanomuse.server.HermesServerConfig.snapshot.collectAsState()
@@ -169,6 +170,7 @@ fun NanoMuseHome(
             if (event == androidx.lifecycle.Lifecycle.Event.ON_START) {
                 io.github.nanomuse.community.Nudges.refreshIfStale(context)
                 io.github.nanomuse.community.StarPrompt.dayOpened(context)
+                io.github.nanomuse.feed.PublicWatchJob.catchUp(context)
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -355,12 +357,14 @@ fun NanoMuseHome(
     fun discussPost(post: io.github.nanomuse.feed.FeedPost) {
         scope.launch {
             val app = context.applicationContext as? com.openminis.app.MinisApp ?: return@launch
+            if (!io.github.nanomuse.feed.FeedPreparationRunner.mayDiscuss(app, post)) return@launch
             val id = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 io.github.nanomuse.goals.GoalSessions.create(app, post.title.take(40))
             } ?: run {
                 Toast.makeText(context, R.string.nm_feed_routine_needs_model, Toast.LENGTH_SHORT).show()
                 return@launch
             }
+            if (!io.github.nanomuse.feed.FeedPreparationRunner.mayDiscuss(app, post)) return@launch
             showSession(id)
             val opener = context.getString(R.string.nm_feed_discuss_opener, post.title, post.body.take(1200))
             com.openminis.app.debug.HeadlessChatRunner.prompt(
@@ -419,6 +423,8 @@ fun NanoMuseHome(
                         if (directCfg.enabled) {
                             io.github.nanomuse.server.HermesServerStore.createThread()
                             tab = HomeTab.CHAT
+                        } else if (onlineDeviceChatTargets.isEmpty()) {
+                            showSession("__new__${UUID.randomUUID()}")
                         } else {
                             newChatPickerOpen = true
                         }
@@ -426,6 +432,15 @@ fun NanoMuseHome(
                     onAllChats = { closeDrawer(); navController.safeNavigate(ROUTE_ALL_CHATS) },
                     onSettings = { closeDrawer(); navController.safeNavigate(Routes.SETTINGS) },
                     onSetMain = { id -> MainChat.set(context, id); closeDrawer(); showSession(id) },
+                    onDeleteSession = { id ->
+                        scope.launch {
+                            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                                chatRepository.deleteSession(id)
+                            }
+                            ChatViewModelStore.release(id)
+                            if (chatSessionId == id) showMain()
+                        }
+                    },
                     onSystemFiles = { closeDrawer(); navController.safeNavigate(io.github.nanomuse.ui.sysfiles.ROUTE_SYSTEM_FILES) },
                     onDevices = { closeDrawer(); navController.safeNavigate(io.github.nanomuse.ui.cloud.ROUTE_CLOUD_ACCOUNT) },
                     onCoding = { closeDrawer(); navController.safeNavigate(io.github.nanomuse.ui.coding.ROUTE_CODING) },
@@ -496,32 +511,40 @@ fun NanoMuseHome(
                             onOpenAgentProfile = { navController.safeNavigate(io.github.nanomuse.ui.profile.ROUTE_AGENT_PROFILE) },
                         )
                     } else if (sid != null && deviceChatId == null) {
-                        ChatScreen(
-                            sessionId = sid,
-                            chatRepository = chatRepository,
-                            providerRepository = providerRepository,
-                            memoryRepository = memoryRepository,
-                            skillRepository = skillRepository,
-                            mcpRepository = mcpRepository,
-                            onBack = { if (!isMainChat) showMain() },
-                            onNewChat = { newChatPickerOpen = true },
-                            onOpenTerminal = { navController.safeNavigate(Routes.terminal(sessionId = sid)) },
-                            onOpenTerminalWithCommand = { command ->
-                                navController.safeNavigate(Routes.terminal(initCommand = command, sessionId = sid))
-                            },
-                            onMoveToSession = { targetId -> showSession(targetId) },
-                            onBrowseChatFiles = { navController.safeNavigate(Routes.chatFiles(sid)) },
-                            onPreviewAttachment = { item ->
-                                FilePreviewHolder.currentItem = item
-                                navController.safeNavigate(Routes.FILE_PREVIEW)
-                            },
-                            onModelGroupsClick = { navController.safeNavigate(Routes.MODEL_GROUPS) },
-                            nmHome = NmHomeChrome(isMainChat = isMainChat, onOpenDrawer = { openDrawer() }),
-                            // nanoMuse: preserve the full-size blur source, but keep
-                            // the chat footer above the bar measured by Scaffold.
-                            nmBottomOverlay = bottom,
-                            nmConversationVisible = chatVisible,
-                        )
+                        androidx.compose.runtime.key(sid) {
+                            ChatScreen(
+                                sessionId = sid,
+                                chatRepository = chatRepository,
+                                providerRepository = providerRepository,
+                                memoryRepository = memoryRepository,
+                                skillRepository = skillRepository,
+                                mcpRepository = mcpRepository,
+                                onBack = { if (!isMainChat) showMain() },
+                                onNewChat = {
+                                    if (onlineDeviceChatTargets.isEmpty()) {
+                                        showSession("__new__${UUID.randomUUID()}")
+                                    } else {
+                                        newChatPickerOpen = true
+                                    }
+                                },
+                                onOpenTerminal = { navController.safeNavigate(Routes.terminal(sessionId = sid)) },
+                                onOpenTerminalWithCommand = { command ->
+                                    navController.safeNavigate(Routes.terminal(initCommand = command, sessionId = sid))
+                                },
+                                onMoveToSession = { targetId -> showSession(targetId) },
+                                onBrowseChatFiles = { navController.safeNavigate(Routes.chatFiles(sid)) },
+                                onPreviewAttachment = { item ->
+                                    FilePreviewHolder.currentItem = item
+                                    navController.safeNavigate(Routes.FILE_PREVIEW)
+                                },
+                                onModelGroupsClick = { navController.safeNavigate(Routes.MODEL_GROUPS) },
+                                nmHome = NmHomeChrome(isMainChat = isMainChat, onOpenDrawer = { openDrawer() }),
+                                // nanoMuse: preserve the full-size blur source, but keep
+                                // the chat footer above the bar measured by Scaffold.
+                                nmBottomOverlay = bottom,
+                                nmConversationVisible = chatVisible,
+                            )
+                        }
                     }
                 }
 
@@ -580,6 +603,7 @@ fun NanoMuseHome(
                                         )
                                         tab = HomeTab.CHAT
                                     },
+                                    onOpenGoal = { goal -> goal.sessionId?.let { showSession(it) } ?: run { tab = HomeTab.GOALS } },
                                     onEditRoutine = { navController.safeNavigate(Routes.scheduledTaskEdit(it)) },
                                     bottomInset = bottom,
                                 )
@@ -652,7 +676,7 @@ fun NanoMuseHome(
     }
     if (newChatPickerOpen && phase == HomePhase.HOME) {
         DeviceChatStartDialog(
-            devices = deviceChatTargets,
+            devices = onlineDeviceChatTargets,
             onLocal = { newChatPickerOpen = false; showSession("__new__${UUID.randomUUID()}") },
             onDevice = { target: Device ->
                 newChatPickerOpen = false

@@ -24,7 +24,7 @@ A tool can raise the level for a particular call in `assess()`: `shell` attaches
 Subprocesses started by `shell` and `python_execute` get a scrubbed environment: variables whose names look like credentials (`*KEY*`, `*TOKEN*`, `*SECRET*`, `*PASSW*`, `*CREDENTIAL*`, `*AUTH*`, `*COOKIE*`, `*SESSION*`), everything under `NANOMUSE_`, `AWS_`, `AZURE_`, `GOOGLE_`, `GH_`, `GITHUB_`, `NPM_`, plus `SSH_AUTH_SOCK`, are removed before the child starts, so code the model wrote cannot read the model's own API key or the vault key out of `os.environ`. Neither tool takes `{{vault:NAME}}` placeholders: a command that carries one is refused with the reason instead of running with the literal text; the vault's values reach only the connectors configured with them. The coding CLIs (`coding_tool`: Codex, Claude Code, Cursor) get the same scrubbed environment plus their own account variables (`OPENAI_*`/`CODEX_*`, `ANTHROPIC_*`/`CLAUDE_*` with the cloud credentials when `CLAUDE_CODE_USE_BEDROCK`/`_VERTEX` says so, `CURSOR_*`), nothing else of the runtime's.
 
 The recursive deletion warning recognizes combined flags such as `rm -rf` and separate flags such as `rm -r -f` or `rm --recursive --force`. A flag in a later command, a different long option or a filename after `--` does not complete that combination. Before checking dangerous patterns, the scan joins backslash-newline continuations, including those splitting a command name or an option. The command shown for approval and sent to the shell stays unchanged. These checks identify common command patterns, not every possible shell program; quoted literal text can also trigger a warning.
-Directory removal through `Path(...).rmdir()` carries the same deletion warning as `Path(...).unlink()` and `os.rmdir()`. Inside a working sandbox, this raises the Python call to `sensitive`; a standing grant does not bypass the warning.
+Directory removal through `Path(...).rmdir()` carries the same deletion warning as `Path(...).unlink()` and `os.rmdir()`. Inside a working sandbox, this raises the Python call to `sensitive`; a standing grant does not bypass the warning. The Python scan also checks comma-separated and `from` imports, deletion through a variable such as `path.unlink()`, and workspace-prefixed absolute paths containing `..`. It recognizes common syntax; static checks do not replace the operating-system sandbox.
 
 ## The sandbox
 
@@ -35,11 +35,11 @@ Meta Muse gives each user's agent a VM of its own. nanoMuse runs on your machine
 - there is **no network** unless the call was assessed as needing it: a `shell` command that runs a network program (`curl`, `wget`, `pip`, `git`, `ssh`, `npm`, `docker` …) or contains a URL or hostname, or says `network=true`; a `python_execute` script that imports a network module (`requests`, `httpx`, `socket`, `urllib` …) or starts other programs. Everything else runs with only the loopback interface. A command that fails for want of the network gets a note in its result saying so, and the model can run it again with `network=true`, which is then an egress call and goes through the same review as any other;
 - the process tree, IPC, UTS and cgroup namespaces are separate; `HOME` and `TMPDIR` point into the private `/tmp`; `NANOMUSE_SANDBOX=bwrap` is set so a script can tell.
 
-This changes what *egress* means for `shell`: without a sandbox every shell command is treated as one that may reach the network (and after private data has been read, asks); with one, only commands that have the network are. A boxed `ls` after reading mail cannot send anything anywhere, so it does not ask on that ground; it is still `sensitive` and still asks in `ask` mode, as every shell command does.
+This changes what *egress* means for `shell` and `python_execute`: without a sandbox, or when the sandbox cannot isolate the network, every call is treated as one that may reach the network. After private data has been read, it asks even in `auto` mode or with `always_allow_tools`, and unknown-destination code cannot receive a lasting grant. With working network isolation, only calls that are given network access count as egress. A boxed `ls` after reading mail cannot send anything anywhere, so it does not ask on that ground; it is still `sensitive` and still asks in `ask` mode, as every shell command does.
 
 `[sandbox] mode` is `auto` (the default: use bubblewrap when it is installed and can create a namespace here), `bwrap` (insist: `nanomuse doctor` fails and the log says why when it cannot) or `off`. Where it does not work, on macOS, Windows and most Docker containers (the default seccomp profile blocks unprivileged user namespaces, which is fine: the container is the box), commands run as before, with the scrubbed environment and the workspace as working directory, and *Settings → Safety* says so. `nanomuse doctor` prints the sandbox line; the settings API has it under `sandbox`.
 
-**Ubuntu 24.04 and its derivatives** restrict unprivileged user namespaces with AppArmor: `kernel.apparmor_restrict_unprivileged_userns=1` leaves a namespace made by a program with no AppArmor profile of its own without capabilities. Depending on the machine, bubblewrap then fails outright (`bwrap: setting up uid map: Permission denied`) or makes the box but cannot set up its network namespace (`bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted`). In the second case nanoMuse keeps the box for the file system and gives up on the network: the status line says *the network is not blocked*, and `shell` commands are judged as they are without a box: every one may reach out. In both cases the fix is the stock profile for `/usr/bin/bwrap`, which Ubuntu 25.04 ships in `apparmor` and 24.04 has in `apparmor-profiles` (it was pulled from the default set after a Flatpak regression):
+**Ubuntu 24.04 and its derivatives** restrict unprivileged user namespaces with AppArmor: `kernel.apparmor_restrict_unprivileged_userns=1` leaves a namespace made by a program with no AppArmor profile of its own without capabilities. Depending on the machine, bubblewrap then fails outright (`bwrap: setting up uid map: Permission denied`) or makes the box but cannot set up its network namespace (`bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted`). In the second case nanoMuse keeps the box for the file system and gives up on the network: the status line says *the network is not blocked*, and `shell` and `python_execute` calls are judged as they are without network isolation: every one may reach out. In both cases the fix is the stock profile for `/usr/bin/bwrap`, which Ubuntu 25.04 ships in `apparmor` and 24.04 has in `apparmor-profiles` (it was pulled from the default set after a Flatpak regression):
 
 ```bash
 sudo apt install apparmor-profiles
@@ -63,6 +63,8 @@ For each call, the first of steps 1 to 4 that matches sets the decision; steps 5
 | `ask` (default) | allow | allow | ask |
 | `strict` | allow | ask | ask |
 | `auto` | allow | allow | allow |
+| `unattended_local` | allow | allow | skip routine approval for a locally requested task |
+| `unattended` (previous setting) | allow | allow | stop if a new approval is needed |
 
 5. **Taint**: the conversation is tainted **and** the call has egress to a host not in `egress_allowlist` (or to an unknown destination) → ask, whatever steps 1–4 said (the mode, `always_allow_tools`, `always_ask_tools` or a rule). The approval card shows the destination when it is known.
 6. **Warnings**: a call that carries a warning (`rm -rf`, `sudo`, `curl | sh`, code that reads the environment or deletes files) is never waved through by the mode or by `always_allow_tools`; it asks. Only an explicit `allow` rule can override this.
@@ -80,7 +82,45 @@ after loading a conversation, but do not restore these approval fingerprints.
 
 `auto` still honours `deny_tools`, deny rules, step 5 and step 6. The taint rule holds in every mode: once a conversation has read mail, a calendar, contacts or another private source, a call that would send data to a host outside `egress_allowlist` asks, and `auto` does not turn that question into an allow. It is what `nanomuse daemon`, `--auto` and the app's "Hands-off" setting use, and background goal passes too, which is why a dangerous command or a tainted send in an unattended run turns into a card in the Feed instead of just running. `nanomuse daemon` has nobody at the keyboard: a step that still asks there is declined with a note, and the model goes on with what it can.
 
+### Unattended mode
+
+In the web app, open **Settings → Safety · Sentinel** and choose **Unattended**.
+Tasks started here can use tools and interact with an application for the first
+time without a routine approval card. Screen input needs a verified application
+window. Protected steps, such as writing outside the workspace, sending private
+data to an unapproved destination or changing a saved skill, still need explicit
+permission and stop with a reason in the chat. Device and background tasks use
+their own authorization. Essential user cooperation, such as handing over the
+browser or screen for account sign-in, 2FA, or CAPTCHA, and questions for
+missing required information still reach you in a local chat; if you already
+provided non-payment login credentials upfront in that chat, the agent can use
+them directly without interrupting.
+
+If you enabled Unattended in an earlier build, select it again to enable
+first-use actions. Switching modes closes pending approval cards.
+
+## Bounded workspace write retries
+
+The Python runtime retries a failed `files.write` at most twice (after short pauses of
+200 ms and 500 ms) when its target is an ordinary file inside the workspace, or is still
+absent. Every attempt passes through Sentinel and the current task budget. The tool
+result and reply report the retry count and outcome. This does not add retries to the
+phones' native agent loops.
+
+Append operations, links in the target or its workspace parents, hardlinked files,
+special files, outward actions and sensitive calls are excluded. The target and parent
+directory identities and the target's file metadata must still match before a retry and
+after any approval wait. If a failed attempt created a previously absent file or changed
+an existing file, automatic retry stops. A denied call is never retried. These are filesystem
+checks, not isolation from another process changing the workspace during a write.
+
 ## Approvals
+
+When you decline an approval, you can add a short reason. The agent gets that
+reason with the failed step. With memory enabled, the runtime saves it under
+**Memory → Approval notes** and brings it back for a later matching request.
+You can remove it from Memory. The note supplies context to a future decision.
+Automatically skipped approvals create no notes.
 
 When the decision is *ask*, the UI (console, or an approval card in the app) shows the tool, the summarised call, what you asked for that led to it (the *purpose*), the exact arguments, the risk level and the reasons. You can deny, or allow with a scope:
 
