@@ -1549,7 +1549,7 @@ private object LinkPreviewCache {
     }
 }
 
-private val URL_REGEX = Regex("https?://[^\s<>()\[\]{}]+")
+private val URL_REGEX = Regex("https?://[^\\s<>()\\[\\]{}]+")
 
 private fun firstUrlIn(text: String): String? =
     URL_REGEX.find(text)?.value?.trimEnd('.', ',', ';', ':', '!', '?', ')', ']', '"', '\'')
@@ -1646,7 +1646,7 @@ private fun fetchLinkPreview(url: String): LinkPreviewData? {
     val host = parsed.host.lowercase()
     // Never fetch loopback/private addresses from a message link.
     if (host == "localhost" || host.endsWith(".local") ||
-        Regex("^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|0\.)").containsMatchIn(host)
+        Regex("^(127\\.|10\\.|192\\.168\\.|172\\.(1[6-9]|2\\d|3[01])\\.|0\\.)").containsMatchIn(host)
     ) {
         return null
     }
