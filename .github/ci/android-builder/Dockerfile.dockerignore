@@ -1,0 +1,9 @@
+# Builder-image context: only what the prewarm stage copies.
+*
+!android
+!android/**
+!scripts
+!scripts/**
+**/node_modules
+**/.gradle
+**/build
