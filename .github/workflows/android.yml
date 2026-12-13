@@ -1,8 +1,8 @@
 name: Android
 
 # A debug APK (arm64-v8a) for every push and pull request that touches the
-# Android tree. Debug-signed only: no keystore and no secrets are involved;
-# release builds happen on a developer machine with scripts/release-apk.sh.
+# Android tree. Runs in the prebuilt builder image; unit tests live in
+# android-tests.yml so the APK does not wait on them.
 
 on:
   push:
@@ -17,6 +17,7 @@ concurrency:
 permissions:
   contents: read
   pull-requests: read
+  packages: read
 
 env:
   NDK_VERSION: 27.2.12479018
@@ -49,29 +50,22 @@ jobs:
     needs: changes
     if: needs.changes.outputs.android == 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    timeout-minutes: 45
+    # Base image with JDK/Android SDK/NDK/Go preinstalled (see
+    # .github/ci/android-builder/Dockerfile); no setup actions needed.
+    container:
+      image: ghcr.io/heheboi-22/nanomuse-android-builder:ndk27.2.12479018-go1.26-jdk21
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: recursive # android/deps/proot (our fork)
 
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: temurin
-          java-version: "21"
-
-      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          # gomobile@latest wants the current Go; GOTOOLCHAIN=auto below lets `go` fetch a
-          # newer one when it asks for it (setup-go v6+ pins the toolchain otherwise).
-          go-version: "1.26"
-          cache-dependency-path: android/deps/rclone-mobile/go.sum
-
-      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
-        with:
-          packages: platforms;android-36 build-tools;35.0.0 cmake;3.22.1 ndk;${{ env.NDK_VERSION }}
-
       - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-read-only: ${{ github.event_name == 'pull_request' }}
 
       - name: Test the shared mobile HTTPS reader
         working-directory: android/deps/rclone-mobile
@@ -86,31 +80,32 @@ jobs:
           export PATH="$GOPATH/bin:$PATH" # gomobile / gobind land there
           bash scripts/android/build-natives.sh
 
+      # nanoMuse fork: restore the persistent signing keystore from secrets
+      # so debug APKs share one signature and update in place. Absent on
+      # upstream/PRs from forks, where the ephemeral debug key is used.
+      - name: Restore signing keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.NANOMUSE_KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.NANOMUSE_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > android/nanomuse.jks
+            {
+              echo "storeFile=../../../nanomuse.jks"
+              echo "storePassword=$KEYSTORE_PASSWORD"
+              echo "keyAlias=nanomuse"
+              echo "keyPassword=$KEYSTORE_PASSWORD"
+            } > android/keystore.properties
+            echo "persistent signing key restored"
+          else
+            echo "no signing secret; ephemeral debug key"
+          fi
+
       - name: assembleDebug
         working-directory: android/src/android
         run: |
           export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION"
-          ./gradlew :app:assembleDebug --console=plain --no-daemon
-
-      # Our unit tests (io.github.nanomuse.*: the guards, the hub client, the sandbox paths, the
-      # strings' parity), plus the upstream provider and sandbox tests, the two OpenMinis packages
-      # our edits touch (#333, #334, #335). Same Gradle invocation as AGENTS.md; the compiled
-      # classes are warm.
-      - name: Unit tests
-        working-directory: android/src/android
-        run: |
-          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION"
-          ./gradlew :app:testDebugUnitTest --tests 'io.github.nanomuse.*' \
-            --tests 'com.openminis.app.provider.*' --tests 'com.openminis.app.sandbox.*' \
-            --console=plain --no-daemon
-
-      # The on-device tests cannot run here (no emulator), but the source set must keep
-      # compiling or io.github.nanomuse.reach.ReachHubInstrumentedTest never runs anywhere (#332).
-      - name: androidTest compiles
-        working-directory: android/src/android
-        run: |
-          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION"
-          ./gradlew :app:compileDebugAndroidTestKotlin --console=plain --no-daemon
+          ./gradlew :app:assembleDebug -Pnm.versionCode=$((1000 + GITHUB_RUN_NUMBER)) --console=plain --no-daemon --build-cache
 
       - name: Badging
         run: |
