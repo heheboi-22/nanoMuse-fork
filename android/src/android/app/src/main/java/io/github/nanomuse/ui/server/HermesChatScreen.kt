@@ -85,7 +85,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateListOf
@@ -93,7 +92,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -329,66 +327,34 @@ fun HermesChatScreen(
     }
     val stream = state.activeStream
 
-    val nearBottom by remember {
-        derivedStateOf {
-            val info = listState.layoutInfo
-            val lastVisible = info.visibleItemsInfo.lastOrNull()?.index ?: return@derivedStateOf true
-            lastVisible >= info.totalItemsCount - 2
-        }
-    }
     val queued = state.activeQueued
-    // Stick-to-bottom: only follow new content while the reader is parked at
-    // the bottom. The moment they drag/fling away we detach, and no
-    // programmatic scroll may fight the fling (that was the "nyangkut"
-    // stall: per-token scrollToItem cancelled the fling mid-flight).
-    var stickToBottom by remember { mutableStateOf(true) }
-    LaunchedEffect(listState) {
-        snapshotFlow { listState.isScrollInProgress to nearBottom }
-            .collect { (scrolling, near) -> if (scrolling) stickToBottom = near }
-    }
-    // Reset the anchor when switching threads: land at the newest message.
+    // Scroll architecture (rewritten): LazyColumn reverseLayout=true, newest
+    // item at index 0 — the same pattern upstream ChatScreen uses. The list
+    // anchors its bottom edge natively, so streaming growth, the stream ->
+    // final swap and new messages need NO programmatic scroll at all, and
+    // nothing can cancel a fling or yank the reader upward. The previous
+    // stick-to-bottom state machine called scrollToItem/animateScrollToItem
+    // from effects; those calls fought fling momentum (scroll stalled
+    // mid-flight) and re-anchored to a stale index when the stream item was
+    // replaced by the final event (view jumped up while the answer landed
+    // below). Only direct user intent scrolls now: sending a message and
+    // switching threads, both to index 0 (the visual bottom).
     var landedThread by remember { mutableStateOf<String?>(null) }
-    LaunchedEffect(state.activeThread, visibleEvents.size) {
+    LaunchedEffect(state.activeThread, visibleEvents.isNotEmpty()) {
         if (landedThread != state.activeThread && visibleEvents.isNotEmpty()) {
             landedThread = state.activeThread
-            stickToBottom = true
-            val total = visibleEvents.size + queued.size +
-                (if (stream != null) 1 else 0) + (if (state.activeHasMore) 1 else 0)
-            if (total > 0) listState.scrollToItem(total - 1, Int.MAX_VALUE)
+            listState.scrollToItem(0)
         }
     }
-    var lastEventCount by remember { mutableStateOf(0) }
-    LaunchedEffect(visibleEvents.size, queued.size) {
-        val grew = visibleEvents.size > lastEventCount
-        lastEventCount = visibleEvents.size
-        if (!grew || landedThread != state.activeThread) return@LaunchedEffect
-        val total = visibleEvents.size + queued.size + (if (stream != null) 1 else 0) +
-            (if (state.activeHasMore) 1 else 0)
-        if (total <= 0) return@LaunchedEffect
-        val ownMessage = visibleEvents.lastOrNull() is HermesTimelineEvent.User
-        if (ownMessage) {
-            // The reader just sent this: always bring it into view.
-            stickToBottom = true
-            listState.animateScrollToItem(total - 1, Int.MAX_VALUE)
-        } else if (stickToBottom && !listState.isScrollInProgress) {
-            listState.animateScrollToItem(total - 1, Int.MAX_VALUE)
-        }
-    }
-    LaunchedEffect(stream?.text?.length, stream?.reasoning?.length) {
-        if (stream == null || !stickToBottom || listState.isScrollInProgress) {
-            return@LaunchedEffect
-        }
-        val total = visibleEvents.size + queued.size +
-            (if (state.activeHasMore) 1 else 0) + 1
-        // Skip the scroll call entirely when the stream bubble's bottom is
-        // already inside the viewport: a no-op scrollToItem still cancels
-        // any running fling animation.
-        val info = listState.layoutInfo
-        val last = info.visibleItemsInfo.lastOrNull { it.index == total - 1 }
-        val alreadyVisible = last != null &&
-            last.offset + last.size <= info.viewportEndOffset + 8
-        if (!alreadyVisible) {
-            listState.scrollToItem(total - 1, Int.MAX_VALUE)
+    var lastOwnEventId by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(visibleEvents.lastOrNull()?.id) {
+        val last = visibleEvents.lastOrNull()
+        if (last is HermesTimelineEvent.User && last.id != lastOwnEventId) {
+            val first = lastOwnEventId == null
+            lastOwnEventId = last.id
+            if (!first && landedThread == state.activeThread) {
+                listState.animateScrollToItem(0)
+            }
         }
     }
 
@@ -452,6 +418,7 @@ fun HermesChatScreen(
             } else {
                 LazyColumn(
                     state = listState,
+                    reverseLayout = true,
                     contentPadding = PaddingValues(
                         start = 16.dp,
                         end = 16.dp,
@@ -461,26 +428,39 @@ fun HermesChatScreen(
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                     modifier = Modifier.fillMaxSize(),
                 ) {
-                    if (state.activeHasMore) {
-                        item(key = "load_more", contentType = "load_more") {
-                            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                                TextButton(onClick = {
-                                    val firstTs = events.firstOrNull()?.ts
-                                    HermesServerStore.loadThreadEvents(state.activeThread, before = firstTs)
-                                }) {
-                                    Text(stringResource(R.string.nm_server_load_older))
-                                }
+                    // Index 0 is the visual bottom: queued first, then the
+                    // streaming/typing bubble, then events newest -> oldest,
+                    // load-older at the visual top.
+                    items(queued.asReversed(), key = { it.id }, contentType = { "queued" }) { queuedMessage ->
+                        Box(Modifier.animateItem()) {
+                            HermesQueuedBubble(
+                                queued = queuedMessage,
+                                onCancel = {
+                                    HermesServerStore.cancelQueued(state.activeThread, queuedMessage.id)
+                                },
+                            )
+                        }
+                    }
+                    if (stream != null && (stream.text.isNotBlank() || stream.reasoning.isNotBlank())) {
+                        // Same key the final assistant event will carry, so the
+                        // swap is an in-place update, never a re-anchor.
+                        item(key = stream.id, contentType = "stream") {
+                            Box(Modifier.animateItem()) {
+                                HermesStreamingBubble(stream = stream)
                             }
+                        }
+                    } else if (state.isActiveThreadWorking && pendingCount == 0) {
+                        item(key = "typing_indicator", contentType = "typing") {
+                            HermesTypingIndicatorBubble()
                         }
                     }
                     itemsIndexed(
-                        visibleEvents,
+                        visibleEvents.asReversed(),
                         key = { _, ev -> ev.id },
                         contentType = { _, ev -> ev::class.simpleName ?: "event" },
-                    ) { idx, ev ->
+                    ) { revIdx, ev ->
+                        val idx = visibleEvents.lastIndex - revIdx
                         val prev = visibleEvents.getOrNull(idx - 1)
-                        // Smooth in/out for the just-sent bubble and the
-                        // stream -> final swap instead of a hard cut.
                         Box(Modifier.animateItem()) {
                         Column {
                         val divider = formatDividerIfNeeded(prev?.ts, ev.ts)
@@ -528,22 +508,17 @@ fun HermesChatScreen(
                         }
                         }
                     }
-                    if (stream != null && (stream.text.isNotBlank() || stream.reasoning.isNotBlank())) {
-                        item(key = "stream:${stream.id}", contentType = "stream") {
-                            HermesStreamingBubble(stream = stream)
+                    if (state.activeHasMore) {
+                        item(key = "load_more", contentType = "load_more") {
+                            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                                TextButton(onClick = {
+                                    val firstTs = events.firstOrNull()?.ts
+                                    HermesServerStore.loadThreadEvents(state.activeThread, before = firstTs)
+                                }) {
+                                    Text(stringResource(R.string.nm_server_load_older))
+                                }
+                            }
                         }
-                    } else if (state.isActiveThreadWorking && pendingCount == 0) {
-                        item(key = "typing_indicator", contentType = "typing") {
-                            HermesTypingIndicatorBubble()
-                        }
-                    }
-                    items(queued, key = { it.id }, contentType = { "queued" }) { queuedMessage ->
-                        HermesQueuedBubble(
-                            queued = queuedMessage,
-                            onCancel = {
-                                HermesServerStore.cancelQueued(state.activeThread, queuedMessage.id)
-                            },
-                        )
                     }
                 }
             }
