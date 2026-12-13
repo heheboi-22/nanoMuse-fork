@@ -61,7 +61,9 @@ RUN cd /opt/nm-prewarm \
           /opt/nm-natives/jniLibs/arm64-v8a/ 2>/dev/null || true \
     && cp android/src/android/app/libs/rclone.aar /opt/nm-natives/libs/ \
     && cd android/src/android \
-    && ./gradlew :app:assembleDebug --console=plain --no-daemon --build-cache \
+    && # Compile only: packaging in the image would bake a debug-signed APK into
+    # the build cache and CI would reuse it, ignoring the real signing key.
+    && ./gradlew :app:compileDebugKotlin :app:compileDebugJavaWithJavac --console=plain --no-daemon --build-cache \
     && cd /opt/nm-prewarm \
     && rm -rf android/src/android/app/build android/src/android/build \
               android/src/android/.gradle \
