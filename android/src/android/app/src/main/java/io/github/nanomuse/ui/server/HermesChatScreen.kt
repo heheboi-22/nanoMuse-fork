@@ -93,6 +93,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -336,16 +337,57 @@ fun HermesChatScreen(
         }
     }
     val queued = state.activeQueued
+    // Stick-to-bottom: only follow new content while the reader is parked at
+    // the bottom. The moment they drag/fling away we detach, and no
+    // programmatic scroll may fight the fling (that was the "nyangkut"
+    // stall: per-token scrollToItem cancelled the fling mid-flight).
+    var stickToBottom by remember { mutableStateOf(true) }
+    LaunchedEffect(listState) {
+        snapshotFlow { listState.isScrollInProgress to nearBottom }
+            .collect { (scrolling, near) -> if (scrolling) stickToBottom = near }
+    }
+    // Reset the anchor when switching threads: land at the newest message.
+    var landedThread by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(state.activeThread, visibleEvents.size) {
+        if (landedThread != state.activeThread && visibleEvents.isNotEmpty()) {
+            landedThread = state.activeThread
+            stickToBottom = true
+            val total = visibleEvents.size + queued.size +
+                (if (stream != null) 1 else 0) + (if (state.activeHasMore) 1 else 0)
+            if (total > 0) listState.scrollToItem(total - 1, Int.MAX_VALUE)
+        }
+    }
+    var lastEventCount by remember { mutableStateOf(0) }
     LaunchedEffect(visibleEvents.size, queued.size) {
+        val grew = visibleEvents.size > lastEventCount
+        lastEventCount = visibleEvents.size
+        if (!grew || landedThread != state.activeThread) return@LaunchedEffect
         val total = visibleEvents.size + queued.size + (if (stream != null) 1 else 0) +
             (if (state.activeHasMore) 1 else 0)
-        if (total > 0 && (nearBottom || visibleEvents.lastOrNull() is HermesTimelineEvent.User)) {
-            listState.animateScrollToItem(total - 1)
+        if (total <= 0) return@LaunchedEffect
+        val ownMessage = visibleEvents.lastOrNull() is HermesTimelineEvent.User
+        if (ownMessage) {
+            // The reader just sent this: always bring it into view.
+            stickToBottom = true
+            listState.animateScrollToItem(total - 1, Int.MAX_VALUE)
+        } else if (stickToBottom && !listState.isScrollInProgress) {
+            listState.animateScrollToItem(total - 1, Int.MAX_VALUE)
         }
     }
     LaunchedEffect(stream?.text?.length, stream?.reasoning?.length) {
-        if (stream != null && nearBottom) {
-            val total = visibleEvents.size + 1
+        if (stream == null || !stickToBottom || listState.isScrollInProgress) {
+            return@LaunchedEffect
+        }
+        val total = visibleEvents.size + queued.size +
+            (if (state.activeHasMore) 1 else 0) + 1
+        // Skip the scroll call entirely when the stream bubble's bottom is
+        // already inside the viewport: a no-op scrollToItem still cancels
+        // any running fling animation.
+        val info = listState.layoutInfo
+        val last = info.visibleItemsInfo.lastOrNull { it.index == total - 1 }
+        val alreadyVisible = last != null &&
+            last.offset + last.size <= info.viewportEndOffset + 8
+        if (!alreadyVisible) {
             listState.scrollToItem(total - 1, Int.MAX_VALUE)
         }
     }
@@ -420,7 +462,7 @@ fun HermesChatScreen(
                     modifier = Modifier.fillMaxSize(),
                 ) {
                     if (state.activeHasMore) {
-                        item(key = "load_more") {
+                        item(key = "load_more", contentType = "load_more") {
                             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                                 TextButton(onClick = {
                                     val firstTs = events.firstOrNull()?.ts
@@ -431,7 +473,11 @@ fun HermesChatScreen(
                             }
                         }
                     }
-                    itemsIndexed(visibleEvents, key = { _, ev -> ev.id }) { idx, ev ->
+                    itemsIndexed(
+                        visibleEvents,
+                        key = { _, ev -> ev.id },
+                        contentType = { _, ev -> ev::class.simpleName ?: "event" },
+                    ) { idx, ev ->
                         val prev = visibleEvents.getOrNull(idx - 1)
                         val divider = formatDividerIfNeeded(prev?.ts, ev.ts)
                         if (divider != null) {
@@ -477,15 +523,15 @@ fun HermesChatScreen(
                         )
                     }
                     if (stream != null && (stream.text.isNotBlank() || stream.reasoning.isNotBlank())) {
-                        item(key = "stream:${stream.id}") {
+                        item(key = "stream:${stream.id}", contentType = "stream") {
                             HermesStreamingBubble(stream = stream)
                         }
                     } else if (state.isActiveThreadWorking && pendingCount == 0) {
-                        item(key = "typing_indicator") {
+                        item(key = "typing_indicator", contentType = "typing") {
                             HermesTypingIndicatorBubble()
                         }
                     }
-                    items(queued, key = { it.id }) { queuedMessage ->
+                    items(queued, key = { it.id }, contentType = { "queued" }) { queuedMessage ->
                         HermesQueuedBubble(
                             queued = queuedMessage,
                             onCancel = {
@@ -750,7 +796,12 @@ fun HermesChatScreen(
                         ) {
                             if (input.isEmpty()) {
                                 Text(
-                                    text = stringResource(R.string.nm_composer_placeholder),
+                                    text = sideChatTitle?.replace(Regex("^\\[[^\\]]+\\]\\s*"), "")?.takeIf { it.isNotBlank() }?.let {
+                                        stringResource(R.string.nm_server_message_in, it)
+                                    } ?: stringResource(
+                                        R.string.nm_server_message_in,
+                                        agentName,
+                                    ),
                                     color = ChatColors.secondaryText,
                                     fontSize = 16.sp,
                                 )
@@ -979,8 +1030,9 @@ private fun HermesEventItem(
                 if (event.text.isNotBlank()) {
                     Box {
                         Surface(
-                            color = ChatColors.userBubble,
-                            shape = RoundedCornerShape(18.dp),
+                            // Muse-original user bubble: dark maroon, white ink.
+                            color = Color(0xFF571E24),
+                            shape = RoundedCornerShape(20.dp),
                             modifier = Modifier
                                 .widthIn(max = 316.dp)
                                 .combinedClickable(
@@ -990,12 +1042,12 @@ private fun HermesEventItem(
                         ) {
                             Text(
                                 text = event.text,
-                                color = ChatColors.onUserBubble,
+                                color = Color.White,
                                 style = MaterialTheme.typography.bodyMedium.copy(
                                     fontSize = 16.5.sp,
                                     lineHeight = 23.sp,
                                 ),
-                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
                             )
                         }
                         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
@@ -1049,7 +1101,17 @@ private fun HermesEventItem(
                 }
                 if (event.text.isNotBlank()) {
                     Box {
-                        StreamingMarkdownText(content = event.text, isStreaming = false)
+                        // Muse-original assistant bubble: dark grey (#1C1C1E
+                        // in dark theme), full width, generous padding.
+                        Surface(
+                            color = ChatColors.assistantBubble,
+                            shape = RoundedCornerShape(20.dp),
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Box(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
+                                StreamingMarkdownText(content = event.text, isStreaming = false)
+                            }
+                        }
                         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.chat_longpress_copy)) },
@@ -1722,10 +1784,20 @@ private fun HermesStreamingBubble(stream: HermesStream) {
         if (stream.reasoning.isNotBlank()) {
             ReasoningFold(reasoning = stream.reasoning, initiallyExpanded = !stream.ended && stream.text.isBlank())
         }
-        if (stream.text.isNotBlank()) {
-            StreamingMarkdownText(content = stream.text, isStreaming = !stream.ended)
-        } else {
-            TypingDotsRow()
+        // Streaming text grows inside the same assistant bubble it will
+        // settle in, so the turn does not jump when it finalises.
+        Surface(
+            color = ChatColors.assistantBubble,
+            shape = RoundedCornerShape(20.dp),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Box(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
+                if (stream.text.isNotBlank()) {
+                    StreamingMarkdownText(content = stream.text, isStreaming = !stream.ended)
+                } else {
+                    TypingDotsRow()
+                }
+            }
         }
     }
 }
@@ -1733,10 +1805,17 @@ private fun HermesStreamingBubble(stream: HermesStream) {
 @Composable
 private fun HermesTypingIndicatorBubble() {
     Box(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+        modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
         contentAlignment = Alignment.CenterStart,
     ) {
-        TypingDotsRow()
+        Surface(
+            color = ChatColors.assistantBubble,
+            shape = RoundedCornerShape(20.dp),
+        ) {
+            Box(Modifier.padding(horizontal = 16.dp, vertical = 14.dp)) {
+                TypingDotsRow()
+            }
+        }
     }
 }
 
@@ -1821,7 +1900,7 @@ private fun ApprovalCard(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
-                text = event.summary.ifBlank { event.tool },
+                text = io.github.nanomuse.server.HermesToolText.clean(event.summary).ifBlank { event.tool },
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSecondaryContainer,
             )
@@ -1839,9 +1918,11 @@ private fun ApprovalCard(
                     color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.85f),
                 )
             }
-            if (event.argsJson.isNotBlank()) {
+            val approvalArgs = io.github.nanomuse.server.HermesToolText
+                .parseArgs(event.argsJson).body
+            if (approvalArgs.isNotBlank()) {
                 Text(
-                    text = event.argsJson,
+                    text = approvalArgs,
                     style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
                     color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.8f),
                 )
