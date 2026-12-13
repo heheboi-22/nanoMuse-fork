@@ -118,12 +118,12 @@ jobs:
           export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION"
           # No --build-cache here: a cached package task would reuse an APK
           # signed with whatever key the cache was warmed with.
-          ./gradlew :app:signingReport :app:assembleDebug -Pnm.versionCode=$((1000 + GITHUB_RUN_NUMBER)) --console=plain --no-daemon --no-configuration-cache
+          ./gradlew :app:signingReport :app:assembleDebug -Pnm.versionCode=$((1000 + GITHUB_RUN_NUMBER)) --console=plain --no-daemon --no-configuration-cache --no-build-cache
 
       - name: Badging
         run: |
           bt="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
-          "$bt/aapt" dump badging android/src/android/app/build/outputs/apk/debug/app-debug.apk | grep -E "^package:|application-label:|native-code"
+          "$bt/apksigner" verify --print-certs android/src/android/app/build/outputs/apk/debug/app-debug.apk | grep -i "SHA-256"; "$bt/aapt" dump badging android/src/android/app/build/outputs/apk/debug/app-debug.apk | grep -E "^package:|application-label:|native-code"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
