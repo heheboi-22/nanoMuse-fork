@@ -31,6 +31,8 @@ import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Devices
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.ExpandLess
+import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.Forum
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Search
@@ -50,6 +52,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -317,7 +320,7 @@ fun SideChatDrawer(
             }
         }
 
-        Row(
+        if (!directServerEnabled) Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.padding(start = 26.dp, end = 12.dp, top = 14.dp, bottom = 4.dp),
         ) {
@@ -337,6 +340,13 @@ fun SideChatDrawer(
                     .filter { !it.isMain }
                     .filter { query.isBlank() || it.title.contains(query, ignoreCase = true) || it.id.contains(query, ignoreCase = true) }
             }
+            // nanoMuse: group Hermes threads by channel like the web sidebar
+            // (web/src/components/sidebar-groups.ts): Side Chats, Telegram,
+            // Cron, then the rest alphabetically.
+            val threadGroups = remember(filteredThreads) { groupHermesThreads(filteredThreads) }
+            val collapsedGroups = remember { mutableStateMapOf<String, Boolean>() }
+            val expandedGroups = remember { mutableStateMapOf<String, Boolean>() }
+            val searching = query.isNotBlank()
             if (filteredThreads.isEmpty()) {
                 Column(
                     modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = 32.dp),
@@ -359,35 +369,95 @@ fun SideChatDrawer(
                 }
             } else {
                 LazyColumn(modifier = Modifier.weight(1f).fillMaxWidth(), contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 4.dp)) {
-                    items(filteredThreads, key = { it.id }) { thread ->
-                        var menu by remember { mutableStateOf(false) }
-                        Box {
+                    threadGroups.forEach { group ->
+                        val collapsed = !searching && collapsedGroups[group.key] == true
+                        val expanded = searching || expandedGroups[group.key] == true
+                        val visible = when {
+                            collapsed -> emptyList()
+                            expanded -> group.items
+                            else -> group.items.take(HERMES_GROUP_VISIBLE)
+                        }
+                        item(key = "group:${group.key}") {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
                                 modifier = Modifier
-                                    .padding(horizontal = 12.dp, vertical = 1.dp)
                                     .fillMaxWidth()
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(if (thread.id == activeHermesThread) nmRowSelected else Color.Transparent)
-                                    .combinedClickable(
-                                        onClick = { onOpenHermesThread(thread.id) },
-                                        onLongClick = { menu = true },
-                                    )
-                                    .padding(horizontal = 14.dp, vertical = 11.dp),
+                                    .clickable { collapsedGroups[group.key] = !collapsed }
+                                    .padding(start = 26.dp, end = 16.dp, top = 14.dp, bottom = 4.dp),
                             ) {
                                 Text(
-                                    text = thread.title.ifBlank { thread.id },
-                                    fontSize = 15.sp,
-                                    color = nmInk,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
+                                    text = group.label.uppercase(),
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    letterSpacing = 1.sp,
+                                    color = nmMuted,
                                     modifier = Modifier.weight(1f),
                                 )
+                                Text(
+                                    text = group.items.size.toString(),
+                                    fontSize = 12.sp,
+                                    color = nmMuted,
+                                )
+                                Spacer(Modifier.size(4.dp))
+                                Icon(
+                                    imageVector = if (collapsed) Icons.Outlined.ExpandMore else Icons.Outlined.ExpandLess,
+                                    contentDescription = null,
+                                    tint = nmMuted,
+                                    modifier = Modifier.size(16.dp),
+                                )
                             }
-                            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.nm_server_delete_thread)) },
-                                    onClick = { menu = false; onDeleteHermesThread(thread.id) },
+                        }
+                        items(visible, key = { it.id }) { thread ->
+                            var menu by remember { mutableStateOf(false) }
+                            Box {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    modifier = Modifier
+                                        .padding(horizontal = 12.dp, vertical = 1.dp)
+                                        .fillMaxWidth()
+                                        .clip(RoundedCornerShape(12.dp))
+                                        .background(if (thread.id == activeHermesThread) nmRowSelected else Color.Transparent)
+                                        .combinedClickable(
+                                            onClick = { onOpenHermesThread(thread.id) },
+                                            onLongClick = { menu = true },
+                                        )
+                                        .padding(horizontal = 14.dp, vertical = 11.dp),
+                                ) {
+                                    Text(
+                                        text = cleanHermesThreadTitle(thread, group.key),
+                                        fontSize = 15.sp,
+                                        color = nmInk,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier.weight(1f),
+                                    )
+                                }
+                                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                                    DropdownMenuItem(
+                                        text = { Text(stringResource(R.string.nm_server_delete_thread)) },
+                                        onClick = { menu = false; onDeleteHermesThread(thread.id) },
+                                    )
+                                }
+                            }
+                        }
+                        if (!collapsed && !searching && group.items.size > HERMES_GROUP_VISIBLE) {
+                            item(key = "more:${group.key}") {
+                                Text(
+                                    text = if (expanded) {
+                                        stringResource(R.string.nm_risk_preview_show_less)
+                                    } else {
+                                        stringResource(
+                                            R.string.nm_models_show_more,
+                                            group.items.size - HERMES_GROUP_VISIBLE,
+                                        )
+                                    },
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    color = nmMuted,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clickable { expandedGroups[group.key] = !expanded }
+                                        .padding(start = 26.dp, end = 16.dp, top = 6.dp, bottom = 8.dp),
                                 )
                             }
                         }
@@ -650,4 +720,137 @@ internal fun relativeDay(context: android.content.Context, ms: Long): String {
         diff < 7L * 24 * 3600_000L -> java.text.SimpleDateFormat("EEE", java.util.Locale.getDefault()).format(Date(ms))
         else -> DateFormat.getDateInstance(DateFormat.SHORT).format(Date(ms))
     }
+}
+
+// ---------------------------------------------------------------------------
+// Hermes thread grouping, ported from web/src/components/sidebar-groups.ts so
+// the drawer and the web sidebar agree on channels, order and clean titles.
+
+private const val HERMES_GROUP_VISIBLE = 5
+
+private data class HermesThreadGroup(
+    val key: String,
+    val label: String,
+    val items: List<io.github.nanomuse.server.HermesThreadMeta>,
+)
+
+private val HERMES_CHANNEL_ALIASES = mapOf(
+    "side" to "side_chats", "side_chat" to "side_chats", "side_chats" to "side_chats",
+    "web" to "side_chats", "tui" to "side_chats", "hermes" to "side_chats",
+    "app" to "side_chats", "nanomuse" to "side_chats", "direct" to "side_chats",
+    "chat" to "side_chats", "local" to "side_chats",
+    "telegram" to "telegram", "tg" to "telegram",
+    "cron" to "cron", "cronjob" to "cron", "cron_job" to "cron",
+    "schedule" to "cron", "scheduled" to "cron",
+    "discord" to "discord",
+    "whatsapp" to "whatsapp", "wa" to "whatsapp",
+    "cli" to "cli", "terminal" to "cli", "shell" to "cli",
+    "slack" to "slack", "signal" to "signal",
+    "email" to "email", "mail" to "email", "matrix" to "matrix",
+)
+
+private val HERMES_CHANNEL_LABELS = mapOf(
+    "side_chats" to "Side Chats",
+    "telegram" to "Telegram",
+    "cron" to "Cron",
+    "discord" to "Discord",
+    "whatsapp" to "WhatsApp",
+    "cli" to "CLI",
+    "slack" to "Slack",
+    "signal" to "Signal",
+    "email" to "Email",
+    "matrix" to "Matrix",
+)
+
+private val HERMES_GENERIC_SOURCES = setOf(
+    "", "hermes", "unknown", "default", "web", "tui", "app", "nanomuse",
+    "direct", "chat", "local",
+)
+
+private fun normalizeChannelToken(raw: String): String =
+    raw.trim().lowercase()
+        .replace(Regex("[^a-z0-9_-]+"), "_")
+        .trim('_')
+
+private fun resolveHermesChannel(
+    thread: io.github.nanomuse.server.HermesThreadMeta,
+): String {
+    val rawChan = normalizeChannelToken(thread.channel)
+    if (rawChan.isNotEmpty() && rawChan !in HERMES_GENERIC_SOURCES) {
+        return HERMES_CHANNEL_ALIASES[rawChan] ?: rawChan
+    }
+    val rawSrc = normalizeChannelToken(thread.source)
+    if (rawSrc.isNotEmpty() && rawSrc !in HERMES_GENERIC_SOURCES) {
+        return HERMES_CHANNEL_ALIASES[rawSrc] ?: rawSrc
+    }
+    val title = thread.title.trim()
+    Regex("^\\s*\\[([a-zA-Z0-9_-]+)]").find(title)?.let { match ->
+        val tok = normalizeChannelToken(match.groupValues[1])
+        if (tok.isNotEmpty()) return HERMES_CHANNEL_ALIASES[tok] ?: tok
+    }
+    Regex("^\\s*([a-zA-Z0-9_-]+)\\s*[:·]").find(title)?.let { match ->
+        val mapped = HERMES_CHANNEL_ALIASES[normalizeChannelToken(match.groupValues[1])]
+        if (mapped != null && mapped != "side_chats") return mapped
+    }
+    val lowerTitle = title.lowercase()
+    val lowerId = thread.id.trim().lowercase()
+    val prefixes = listOf(
+        "cron" to "cron", "telegram" to "telegram", "tg_" to "telegram",
+        "tg:" to "telegram", "discord" to "discord", "whatsapp" to "whatsapp",
+        "wa_" to "whatsapp", "wa:" to "whatsapp", "cli_" to "cli",
+        "cli:" to "cli", "slack" to "slack", "signal" to "signal",
+        "matrix" to "matrix",
+    )
+    for ((prefix, chan) in prefixes) {
+        if (lowerId.startsWith(prefix) || lowerId.startsWith("h_$prefix")) return chan
+        if (lowerTitle.startsWith(prefix) &&
+            (lowerTitle.length == prefix.length ||
+                lowerTitle[prefix.length] in " \t:-_/·")
+        ) {
+            return chan
+        }
+    }
+    if (rawChan.isNotEmpty()) return HERMES_CHANNEL_ALIASES[rawChan] ?: rawChan
+    if (rawSrc.isNotEmpty()) return HERMES_CHANNEL_ALIASES[rawSrc] ?: rawSrc
+    return "side_chats"
+}
+
+private fun hermesChannelLabel(channel: String): String =
+    HERMES_CHANNEL_LABELS[channel]
+        ?: channel.replace(Regex("[_-]+"), " ")
+            .split(" ")
+            .joinToString(" ") { word ->
+                word.replaceFirstChar { it.uppercase() }
+            }
+
+private fun cleanHermesThreadTitle(
+    thread: io.github.nanomuse.server.HermesThreadMeta,
+    channel: String,
+): String {
+    val raw = thread.title.trim()
+    if (raw.isEmpty()) return thread.id
+    // Drop the "[telegram]" style prefix the group header already says.
+    val stripped = raw.replace(Regex("^(?:\\s*\\[[a-zA-Z0-9_-]+]\\s*)+"), "").trim()
+    return stripped.ifEmpty { raw }
+}
+
+private fun groupHermesThreads(
+    threads: List<io.github.nanomuse.server.HermesThreadMeta>,
+): List<HermesThreadGroup> {
+    val priority = mapOf("side_chats" to 0, "telegram" to 1, "cron" to 2)
+    return threads
+        .filterNot { it.isMain }
+        .groupBy { resolveHermesChannel(it) }
+        .map { (key, items) ->
+            HermesThreadGroup(
+                key = key,
+                label = hermesChannelLabel(key),
+                items = items.sortedByDescending { it.updatedAt },
+            )
+        }
+        .filter { it.items.isNotEmpty() }
+        .sortedWith(
+            compareBy<HermesThreadGroup> { priority[it.key] ?: 3 }
+                .thenBy { it.label.lowercase() },
+        )
 }
