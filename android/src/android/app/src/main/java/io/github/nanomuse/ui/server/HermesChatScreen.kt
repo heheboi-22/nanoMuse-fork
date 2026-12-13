@@ -612,29 +612,6 @@ fun HermesChatScreen(
                     },
                 )
 
-                if (!sideChatTitle.isNullOrBlank()) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(bottom = 4.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Surface(
-                            shape = RoundedCornerShape(999.dp),
-                            color = MuseTones.fill.copy(alpha = 0.92f),
-                        ) {
-                            Text(
-                                text = sideChatTitle,
-                                fontSize = 11.5.sp,
-                                fontWeight = FontWeight.Medium,
-                                color = ChatColors.secondaryText,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
-                            )
-                        }
-                    }
-                }
 
                 if (state.authError) {
                     Surface(
