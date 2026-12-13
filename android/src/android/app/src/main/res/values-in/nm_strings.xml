@@ -969,7 +969,7 @@
     <string name="nm_cloud_allowance_used">Terpakai ¥%1$s · $%2$s</string>
     <string name="nm_cloud_allowance_of">dari ¥%1$s · $%2$s, tanpa kedaluwarsa</string>
     <string name="nm_cloud_allowance_left">Tersisa ¥%1$s · $%2$s</string>
-    <string name="nm_cloud_allowance_why">¥%1$s untuk mulai, +¥%2$s per teman yang diundang.</string>
+    <string name="nm_cloud_allowance_why">¥%1$s untuk mulai, +¥%2$s per teman yang diundang, +¥%2$s untuk mereka.</string>
     <string name="nm_cloud_tokens_line">%1$s token seluruhnya · %2$s hari ini</string>
     <string name="nm_cloud_notice_title">Gratis, open source, nirlaba</string>
     <string name="nm_cloud_notice_closing">Menemukan bug, ingin fitur, punya patch? Repositori GitHub tempatnya.</string>

@@ -960,7 +960,7 @@
     <string name="nm_cloud_allowance_used">Used ¥%1$s · $%2$s</string>
     <string name="nm_cloud_allowance_of">of ¥%1$s · $%2$s, for good</string>
     <string name="nm_cloud_allowance_left">¥%1$s · $%2$s left</string>
-    <string name="nm_cloud_allowance_why">¥%1$s to start, +¥%2$s per invited friend.</string>
+    <string name="nm_cloud_allowance_why">¥%1$s to start, +¥%2$s per invited friend, +¥%2$s for them.</string>
     <string name="nm_cloud_tokens_line">%1$s tokens in all · %2$s today</string>
     <string name="nm_cloud_notice_title">Free, open source, non-profit</string>
     <string name="nm_cloud_notice_closing">Found a bug, want a feature, have a patch? The GitHub repository is the place.</string>
